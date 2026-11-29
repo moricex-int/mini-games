@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>奶茶店分杯</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f7e8d4;color:#5b3a1e;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px}
+h1{font-size:22px;margin:6px 0 2px}
+.sub{font-size:13px;color:#8a6a45;margin-bottom:10px}
+#hud{width:100%;max-width:430px;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+#hud button{background:#c98a4b;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
+#hud button:disabled{opacity:.4}
+#cups{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:430px;min-height:180px;align-items:flex-end}
+.cup{width:64px;height:158px;border:3px solid #8a6a45;border-top:none;border-radius:0 0 16px 16px;display:flex;flex-direction:column-reverse;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.55);transition:transform .15s;position:relative}
+.cup.sel{transform:translateY(-14px);outline:3px solid #e67e22;box-shadow:0 6px 14px rgba(230,126,34,.4)}
+.cup.pulse{animation:pulse .3s}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+.layer{height:34px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.layer.f0{background:#ff6b9d}.layer.f1{background:#7bc950}.layer.f2{background:#8b5a2b}.layer.f3{background:#5b8def}.layer.f4{background:#3d3d3d}.layer.f5{background:#ff9f1c}
+.layer.empty{background:transparent}
+#tip{margin-top:14px;font-size:13px;color:#8a6a45;text-align:center;min-height:18px;max-width:430px}
+#legend{margin-top:10px;font-size:12px;color:#8a6a45;text-align:center;line-height:1.8}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:10}
+.overlay.show{display:flex}
+.card{background:#fff;color:#333;border-radius:16px;padding:24px 28px;text-align:center;max-width:300px}
+.card h2{font-size:22px;margin-bottom:8px}
+.card p{font-size:14px;color:#666;margin-bottom:16px}
+.card button{background:#e67e22;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:16px;cursor:pointer;margin:0 4px}
+</style>
+</head>
+<body>
+<h1>🧋 奶茶店分杯</h1>
+<div class="sub">奶茶做乱了，点一杯再点另一杯倒水，把每种口味倒回自己的杯子</div>
+<div id="hud"><span id="levelLabel">第 1 关</span><span id="moveLabel">步数 0</span><span><button id="undoBtn">↩ 撤销</button> <button id="restartBtn">↻ 重玩</button></span></div>
+<div id="cups"></div>
+<div id="tip">先点一杯奶茶，再点要倒进的那杯</div>
+<div id="legend"></div>
+<div class="overlay" id="winOv"><div class="card"><h2>🎉 分好啦！</h2><p id="winText">每杯都是一种口味，客人很满意</p><button id="nextBtn">下一关 →</button><button id="replayBtn">再玩一次</button></div></div>
+<div class="overlay" id="stuckOv"><div class="card"><h2>😖 卡住了</h2><p>没有能倒的地方了，撤销一步或者重玩这关</p><button id="undoBtn2">↩ 撤销一步</button><button id="retryBtn">重玩这关</button></div></div>
+<script>
+const FLAVORS=[
+ {name:"草莓",emoji:"🍓"},{name:"抹茶",emoji:"🍵"},{name:"巧克力",emoji:"🍫"},
+ {name:"蓝莓",emoji:"🫐"},{name:"珍珠",emoji:"🧋"},{name:"布丁",emoji:"🍮"}];
+const CAP=4;
+const LEVELS=[
+ {flavors:[0,1],empty:1,note:"新口味：草莓、抹茶"},
+ {flavors:[0,1,2],empty:1,note:"新口味：巧克力"},
+ {flavors:[0,1,2],empty:2,note:"多一个空杯，松口气"},
+ {flavors:[0,1,2,3,4],empty:1,note:"新口味：蓝莓、珍珠"},
+ {flavors:[0,1,2,3,5],empty:1,note:"新口味：布丁"}];
+let level=0,cups=[],selected=-1,moves=0,history=[],status="playing";
+const cupsEl=document.getElementById("cups"),tip=document.getElementById("tip");
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function clone(c){return c.map(x=>x.slice())}
+function solved(c){return c.every(cup=>{const s=new Set(cup);return s.size<=1})}
+function legalMoves(c){
+ const out=[];
+ for(let i=0;i<c.length;i++){
+  if(!c[i].length)continue;
+  const top=c[i][c[i].length-1];let run=1;
+  for(let k=c[i].length-2;k>=0&&c[i][k]===top;k--)run++;
+  for(let j=0;j<c.length;j++){
+   if(i===j||c[j].length>=CAP)continue;
+   if(c[j].length&&c[j][c[j].length-1]!==top)continue;
+   out.push([i,j,Math.min(run,CAP-c[j].length)]);
+  }
+ }
+ return out;
+}
+function bfs(start,maxNodes){
+ const key=s=>s.map(c=>c.join(",")).join("|");
+ const q=[[clone(start),[]]],seen=new Set([key(start)]);let n=0;
+ while(q.length){
+  const [s,path]=q.shift();n++;
+  if(n>maxNodes)return null;
+  for(const [i,j,k] of legalMoves(s)){
+   const ns=clone(s),top=ns[i][ns[i].length-1];
+   ns[i]=ns[i].slice(0,ns[i].length-k);for(let t=0;t<k;t++)ns[j].push(top);
+   if(solved(ns))return path.concat([[i,j]]);
+   const kk=key(ns);if(seen.has(kk))continue;seen.add(kk);q.push([ns,path.concat([[i,j]])]);
+  }
+ }
+ return null;
+}
+function genLevel(li){
+ const cfg=LEVELS[li];
+ for(let extra=0;extra<2;extra++){
+  const nempty=cfg.empty+extra;
+  for(let seed=0;seed<80;seed++){
+   const rng=mulberry32(987+li*131+seed*17);
+   const units=[];cfg.flavors.forEach(f=>{for(let t=0;t<CAP;t++)units.push(f)});
+   for(let i=units.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[units[i],units[j]]=[units[j],units[i]]}
+   const cs=[];cfg.flavors.forEach((_,k)=>cs.push(units.slice(k*CAP,(k+1)*CAP)));
+   for(let e=0;e<nempty;e++)cs.push([]);
+   if(solved(cs))continue;
+   const sol=bfs(cs,100000);
+   if(sol&&sol.length>=4&&sol.length<=20)return cs;
+  }
+ }
+ return null;
+}
+function render(){
+ const cfg=LEVELS[level];
+ document.getElementById("levelLabel").textContent="第 "+(level+1)+" 关 · "+cfg.flavors.map(f=>FLAVORS[f].name).join("、");
+ document.getElementById("moveLabel").textContent="步数 "+moves;
+ document.getElementById("legend").textContent=cfg.note+"　·　"+cfg.flavors.map(f=>FLAVORS[f].emoji+FLAVORS[f].name).join(" ");
+ cupsEl.innerHTML="";
+ cups.forEach((cup,i)=>{
+  const d=document.createElement("div");
+  d.className="cup"+(selected===i?" sel":"");d.dataset.idx=i;
+  for(let k=0;k<CAP;k++){
+   const l=document.createElement("div");
+   if(k<cup.length){l.className="layer f"+cup[k];l.textContent=FLAVORS[cup[k]].emoji;}
+   else{l.className="layer empty";}
+   d.appendChild(l);
+  }
+  d.addEventListener("click",()=>onCup(i));
+  cupsEl.appendChild(d);
+ });
+ document.getElementById("undoBtn").disabled=history.length===0;
+}
+function onCup(i){
+ if(status!=="playing")return;
+ if(selected===-1){
+  if(!cups[i].length){tip.textContent="这杯是空的，点一杯有奶茶的";return;}
+  selected=i;tip.textContent="已选第 "+(i+1)+" 杯，再点要倒进的那杯";render();return;
+ }
+ if(selected===i){selected=-1;tip.textContent="已取消选择";render();return;}
+ const ok=pour(selected,i);
+ if(ok){moves++;selected=-1;render();afterMove();}
+ else{tip.textContent="倒不进去：目标杯满了或顶层口味不一样";selected=-1;render();}
+}
+function pour(i,j){
+ const src=cups[i],dst=cups[j];
+ if(!src.length||dst.length>=CAP)return false;
+ const top=src[src.length-1];
+ if(dst.length&&dst[dst.length-1]!==top)return false;
+ let run=1;for(let k=src.length-2;k>=0&&src[k]===top;k--)run++;
+ const n=Math.min(run,CAP-dst.length);
+ history.push(clone(cups));
+ for(let t=0;t<n;t++){dst.push(src.pop());}
+ const el=cupsEl.children[j];if(el){el.classList.add("pulse");setTimeout(()=>el.classList.remove("pulse"),320);}
+ tip.textContent="倒了 "+n+" 层"+FLAVORS[top].name+"，步数 "+moves;
+ return true;
+}
+function afterMove(){
+ if(solved(cups)){status="win";setTimeout(()=>{document.getElementById("winText").textContent=level===LEVELS.length-1?"五关全通，你是分杯大师！":"每杯都是一种口味，客人很满意";document.getElementById("nextBtn").style.display=level===LEVELS.length-1?"none":"";document.getElementById("winOv").classList.add("show");},300);return;}
+ if(legalMoves(cups).length===0){status="stuck";setTimeout(()=>document.getElementById("stuckOv").classList.add("show"),300);}
+}
+function undo(){
+ if(!history.length)return;
+ cups=history.pop();moves=Math.max(0,moves-1);selected=-1;status="playing";
+ document.getElementById("stuckOv").classList.remove("show");
+ tip.textContent="已撤销一步";render();
+}
+function loadLevel(){
+ cups=genLevel(level)||LEVELS[level].flavors.map(()=>[]); // genLevel 几乎必有解
+ selected=-1;moves=0;history=[];status="playing";
+ document.getElementById("winOv").classList.remove("show");
+ document.getElementById("stuckOv").classList.remove("show");
+ tip.textContent="先点一杯奶茶，再点要倒进的那杯";
+ render();
+}
+document.getElementById("undoBtn").addEventListener("click",undo);
+document.getElementById("undoBtn2").addEventListener("click",undo);
+document.getElementById("restartBtn").addEventListener("click",loadLevel);
+document.getElementById("retryBtn").addEventListener("click",loadLevel);
+document.getElementById("nextBtn").addEventListener("click",()=>{level=Math.min(level+1,LEVELS.length-1);loadLevel();});
+document.getElementById("replayBtn").addEventListener("click",loadLevel);
+loadLevel();
+window.__game={get state(){return{level:level+1,cups:clone(cups),selected,moves,status,flavors:LEVELS[level].flavors,empty:LEVELS[level].empty}},pour:(i,j)=>{const s=selected;selected=i;const ok=pour(i,j);if(ok){moves++;}selected=-1;render();afterMove();return ok}};
+</script>
+</body>
+</html>
