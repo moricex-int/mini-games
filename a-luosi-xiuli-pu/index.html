@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>螺丝修理铺</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#2b2118;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px}
+h1{font-size:22px;margin:6px 0 2px}
+.sub{font-size:13px;color:#d8c9b0;margin-bottom:10px}
+#hud{width:100%;max-width:420px;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:10px}
+#hud button{background:#8b5a2b;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
+#appliance{position:relative;width:100%;max-width:420px;height:300px;background:linear-gradient(160deg,#6b4a2f,#4a3520);border-radius:16px;border:3px solid #8b5a2b;overflow:hidden}
+#appliance .dev{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:.9}
+#appliance .dev .pic{font-size:96px;line-height:1}
+#appliance .dev .name{font-size:16px;color:#f5e6c8;margin-top:6px}
+.screw{position:absolute;width:44px;height:44px;border-radius:50%;border:3px solid rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:0 3px 6px rgba(0,0,0,.4),inset 0 -3px 5px rgba(0,0,0,.25),inset 0 3px 5px rgba(255,255,255,.35);transition:transform .12s;z-index:2}
+.screw:active{transform:scale(.88)}
+.screw.red{background:#e74c3c}.screw.blue{background:#3498db}.screw.yellow{background:#e6b800}.screw.green{background:#27ae60}.screw.purple{background:#8e44ad}
+.screw.locked::after{content:"🔒";position:absolute;top:-9px;right:-7px;font-size:15px}
+.screw.unlocked{outline:3px dashed #fff}
+#boxWrap{width:100%;max-width:420px;margin-top:14px}
+#boxWrap .label{font-size:14px;color:#d8c9b0;margin-bottom:6px;text-align:center}
+#box{display:flex;gap:6px;justify-content:center}
+.slot{width:44px;height:44px;border-radius:10px;background:#1d140d;border:2px dashed #6b4a2f;display:flex;align-items:center;justify-content:center;font-size:22px}
+.slot.filled{border-style:solid;border-color:#8b5a2b}
+.slot .mini{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:rgba(255,255,255,.9);font-size:18px;border:2px solid rgba(0,0,0,.3)}
+.mini.red{background:#e74c3c}.mini.blue{background:#3498db}.mini.yellow{background:#e6b800}.mini.green{background:#27ae60}.mini.purple{background:#8e44ad}
+#tip{margin-top:12px;font-size:13px;color:#d8c9b0;text-align:center;min-height:18px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:10}
+.overlay.show{display:flex}
+.card{background:#fff;color:#333;border-radius:16px;padding:24px 28px;text-align:center;max-width:300px}
+.card h2{font-size:22px;margin-bottom:8px}
+.card p{font-size:14px;color:#666;margin-bottom:16px}
+.card button{background:#e67e22;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:16px;cursor:pointer;margin:0 4px}
+</style>
+</head>
+<body>
+<h1>🔧 螺丝修理铺</h1>
+<div class="sub">点螺丝拧进工具盒，三颗同色就消除，拆光这台旧电器过关</div>
+<div id="hud"><span id="levelLabel">第 1 关 · 旧收音机</span><span id="countLabel">剩余 6 颗</span><button id="restartBtn">↻ 重玩</button></div>
+<div id="appliance"><div class="dev"><div class="pic" id="devPic">📻</div><div class="name" id="devName">旧收音机</div></div></div>
+<div id="boxWrap"><div class="label">🧰 工具盒（满 7 颗没凑够三同色就卡住了）</div><div id="box"></div></div>
+<div id="tip">点一颗螺丝，把它拧下来放进工具盒</div>
+<div class="overlay" id="winOv"><div class="card"><h2>🎉 拆光啦！</h2><p id="winText">这台旧电器修好了</p><button id="nextBtn">下一关 →</button><button id="replayBtn">再玩一次</button></div></div>
+<div class="overlay" id="failOv"><div class="card"><h2>😖 盒子满了</h2><p>工具盒塞满 7 颗也没凑出三同色，卡住了</p><button id="retryBtn">重新拆这关</button></div></div>
+<script>
+const LEVELS=[
+ {name:"旧收音机",pic:"📻",screws:[["red",18,22],["red",50,16],["red",82,22],["blue",18,72],["blue",50,78],["blue",82,72]]},
+ {name:"旧电视机",pic:"📺",screws:[["red",18,18],["blue",50,14],["yellow",82,18],["yellow",18,48],["red",50,44],["blue",82,48],["blue",18,76],["yellow",50,80],["red",82,76]]},
+ {name:"旧电风扇",pic:"🌀",screws:[["red",50,10],["blue",78,24],["green",82,58],["yellow",64,82],["red",32,82],["blue",14,58],["green",18,26],["yellow",50,38],["red",68,52],["blue",36,60],["green",50,66],["yellow",78,72]]},
+ {name:"旧洗衣机",pic:"🧺",screws:[["red",16,16],["blue",50,12],["yellow",84,16],["green",84,44],["red",50,40],["blue",16,44],["yellow",16,72],["green",50,76],["red",84,72],["blue",84,84],["yellow",50,56],["green",20,58],["red",66,24,"locked"]]},
+ {name:"旧冰箱",pic:"🧊",screws:[["red",16,14],["blue",38,12],["yellow",62,12],["green",84,14],["purple",84,40],["red",16,40],["blue",62,40],["yellow",38,44],["green",50,64],["purple",16,66],["red",84,66],["blue",38,76],["yellow",84,80],["green",62,80],["purple",38,58],["red",50,26,"locked"],["blue",72,56,"locked"]]}
+];
+let level=0, box=[], screwsLeft=0, status="playing";
+const app=document.getElementById("appliance"), boxEl=document.getElementById("box"),
+ levelLabel=document.getElementById("levelLabel"), countLabel=document.getElementById("countLabel"),
+ tip=document.getElementById("tip");
+function beep(f){try{const c=new (window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.09);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.1);}catch(e){}}
+function render(){
+ const L=LEVELS[level];
+ document.getElementById("devPic").textContent=L.pic;
+ document.getElementById("devName").textContent=L.name;
+ levelLabel.textContent="第 "+(level+1)+" 关 · "+L.name;
+ app.querySelectorAll(".screw").forEach(e=>e.remove());
+ box=[]; screwsLeft=L.screws.length; status="playing";
+ countLabel.textContent="剩余 "+screwsLeft+" 颗";
+ tip.textContent="点一颗螺丝，把它拧下来放进工具盒";
+ drawBox();
+ L.screws.forEach((s,i)=>{
+  const d=document.createElement("div");
+  d.className="screw "+s[0]+(s[3]==="locked"?" locked":"");
+  d.textContent="✕"; d.dataset.color=s[0]; d.dataset.locked=s[3]==="locked"?"1":"0"; d.dataset.idx=i;
+  d.style.left="calc("+s[1]+"% - 22px)"; d.style.top="calc("+s[2]+"% - 22px)";
+  d.addEventListener("click",()=>onScrew(d));
+  app.appendChild(d);
+ });
+}
+function drawBox(){
+ boxEl.innerHTML="";
+ for(let i=0;i<7;i++){
+  const s=document.createElement("div"); s.className="slot"+(box[i]?" filled":"");
+  if(box[i]){const m=document.createElement("div"); m.className="mini "+box[i]; m.textContent="✕"; s.appendChild(m);}
+  boxEl.appendChild(s);
+ }
+}
+function onScrew(d){
+ if(status!=="playing")return;
+ if(d.dataset.locked==="1"){d.dataset.locked="0";d.classList.remove("locked");d.classList.add("unlocked");tip.textContent="🔓 锁解开了，再点一次把它拧下来";beep(300);return;}
+ const color=d.dataset.color;
+ d.remove(); box.push(color); screwsLeft--; beep(520);
+ countLabel.textContent="剩余 "+screwsLeft+" 颗";
+ const n=box.filter(c=>c===color).length;
+ if(n===3){box=box.filter(c=>c!==color);tip.textContent="✨ 三颗 "+{red:"红",blue:"蓝",yellow:"黄",green:"绿",purple:"紫"}[color]+"螺丝消除！";beep(880);}
+ else tip.textContent="已拧下 1 颗"+{red:"红",blue:"蓝",yellow:"黄",green:"绿",purple:"紫"}[color]+"螺丝";
+ drawBox();
+ if(screwsLeft===0){status="win";setTimeout(()=>{document.getElementById("winText").textContent=level===LEVELS.length-1?"五台旧电器全修好了，你是金牌修理工！":"这台"+LEVELS[level].name+"修好了";document.getElementById("nextBtn").style.display=level===LEVELS.length-1?"none":"";document.getElementById("winOv").classList.add("show");},250);return;}
+ if(box.length>=7){status="fail";setTimeout(()=>document.getElementById("failOv").classList.add("show"),250);}
+}
+document.getElementById("nextBtn").addEventListener("click",()=>{document.getElementById("winOv").classList.remove("show");level=Math.min(level+1,LEVELS.length-1);render();});
+document.getElementById("replayBtn").addEventListener("click",()=>{document.getElementById("winOv").classList.remove("show");render();});
+document.getElementById("retryBtn").addEventListener("click",()=>{document.getElementById("failOv").classList.remove("show");render();});
+document.getElementById("restartBtn").addEventListener("click",render);
+render();
+window.__game={get state(){return{level:level+1,screwsLeft,box:[...box],status}}};
+</script>
+</body>
+</html>
