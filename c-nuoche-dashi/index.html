@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>挪车大师</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#2f3a4a;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px}
+h1{font-size:22px;margin:6px 0 2px}
+.sub{font-size:13px;color:#b9c4d4;margin-bottom:10px}
+#hud{width:100%;max-width:430px;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+#hud button{background:#4a6a8a;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
+#board{position:relative;width:330px;height:330px;background:#ecf0f1;border:4px solid #1c2733;border-radius:10px;touch-action:none}
+.cell{position:absolute;width:54px;height:54px;border:1px solid #d5dbdb}
+.car{position:absolute;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:0 3px 6px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.2);cursor:grab;touch-action:none;user-select:none;z-index:2;font-size:18px}
+.car.sel{outline:3px solid #ffd93b;z-index:3}
+.car.red{background:#e74c3c}
+.car.c1{background:#e67e22}.car.c2{background:#1abc9c}.car.c3{background:#9b59b6}.car.c4{background:#27ae60}.car.c5{background:#f1c40f;color:#7a5b00;text-shadow:none}.car.c6{background:#fd79a8}
+.car.blue{background:#3498db}
+.gate{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900}
+#gateRed{right:-4px;top:108px;width:8px;height:54px;background:#e74c3c;border-radius:4px}
+#gateBlue{top:-4px;height:8px;width:54px;background:#3498db;border-radius:4px;display:none}
+#tip{margin-top:12px;font-size:13px;color:#b9c4d4;text-align:center;min-height:18px;max-width:430px}
+#legend{margin-top:6px;font-size:12px;color:#b9c4d4;text-align:center}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:10}
+.overlay.show{display:flex}
+.card{background:#fff;color:#333;border-radius:16px;padding:24px 28px;text-align:center;max-width:300px}
+.card h2{font-size:22px;margin-bottom:8px}
+.card p{font-size:14px;color:#666;margin-bottom:16px}
+.card button{background:#e67e22;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:16px;cursor:pointer;margin:0 4px}
+</style>
+</head>
+<body>
+<h1>🚗 挪车大师</h1>
+<div class="sub">停车场堵死了，拖动车辆让路，把红车开出右边的红门</div>
+<div id="hud"><span id="levelLabel">第 1 关</span><span id="moveLabel">步数 0</span><button id="restartBtn">↻ 重玩</button></div>
+<div id="board"><div class="gate" id="gateRed">🚪</div><div class="gate" id="gateBlue">🚪</div></div>
+<div id="tip">点一辆车选中，再点它那行/那列的空格子，就能滑过去；也可以直接拖</div>
+<div id="legend">🚗 红车 → 右边红门　·　L4/L5 蓝车 → 顶上蓝门</div>
+<div class="overlay" id="winOv"><div class="card"><h2>🎉 开出来啦！</h2><p id="winText">红车开出停车场</p><button id="nextBtn">下一关 →</button><button id="replayBtn">再玩一次</button></div></div>
+<script>
+const CELL=54,N=6;
+const LEVELS=[
+ {name:"小停车场",cars:[["h",2,2,0],["v",2,1,3],["v",3,0,4],["h",2,4,1],["v",2,3,5]],blue:-1},
+ {name:"双子楼",cars:[["h",2,2,0],["v",2,0,2],["v",2,1,3],["h",3,0,3],["v",2,3,1],["h",2,5,3]],blue:-1},
+ {name:"大卡车",cars:[["h",2,2,0],["v",3,0,3],["v",2,1,4],["h",2,4,0],["v",2,3,2],["h",2,5,3],["v",2,0,5]],blue:-1},
+ {name:"双门",cars:[["h",2,2,0],["v",2,1,3],["v",3,0,4],["h",2,4,1],["v",2,3,5],["v",2,3,0]],blue:5},
+ {name:"终极堵局",cars:[["h",2,2,0],["v",3,0,3],["v",2,1,4],["h",2,4,0],["v",2,3,2],["h",2,5,3],["v",2,2,5]],blue:6}];
+const COLORS=["red","c1","c2","c3","c4","c5","c6"];
+let level=0,cars=[],selected=-1,moves=0,status="playing";
+const board=document.getElementById("board"),
+ levelLabel=document.getElementById("levelLabel"),moveLabel=document.getElementById("moveLabel"),
+ tip=document.getElementById("tip");
+function clone(c){return c.map(x=>x.slice())}
+function occupied(skip){
+ const occ=new Set();
+ cars.forEach((c,i)=>{if(i===skip)return;for(let k=0;k<c[1];k++){occ.add(c[2]+","+ (c[0]==="h"?c[3]+k:c[3]));if(c[0]==="v")occ.add((c[2]+k)+","+c[3]);}});
+ return occ;
+}
+function maxSlide(i,dir){
+ const c=cars[i],occ=occupied(i);
+ if(c[0]==="h"){
+  if(dir>0){let s=0;while(c[3]+c[1]+s<N&&!occ.has(c[2]+","+(c[3]+c[1]+s)))s++;return s;}
+  let s=0;while(c[3]-1-s>=0&&!occ.has(c[2]+","+(c[3]-1-s)))s++;return s;
+ }
+ if(dir>0){let s=0;while(c[2]+c[1]+s<N&&!occ.has((c[2]+c[1]+s)+","+c[3]))s++;return s;}
+ let s=0;while(c[2]-1-s>=0&&!occ.has((c[2]-1-s)+","+c[3]))s++;return s;
+}
+function render(){
+ levelLabel.textContent="第 "+(level+1)+" 关 · "+LEVELS[level].name;
+ moveLabel.textContent="步数 "+moves;
+ board.querySelectorAll(".cell,.car").forEach(e=>e.remove());
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+  const d=document.createElement("div");d.className="cell";d.style.left=c*CELL+"px";d.style.top=r*CELL+"px";d.dataset.r=r;d.dataset.c=c;
+  d.addEventListener("click",()=>onCell(r,c));board.appendChild(d);
+ }
+ const gb=document.getElementById("gateBlue");
+ if(LEVELS[level].blue>=0){const bc=cars[LEVELS[level].blue][3];gb.style.display="flex";gb.style.left=bc*CELL+"px";}
+ else gb.style.display="none";
+ cars.forEach((c,i)=>{
+  const d=document.createElement("div");
+  d.className="car "+(i===0?"red":i===LEVELS[level].blue?"blue":COLORS[i%COLORS.length])+(selected===i?" sel":"");
+  d.dataset.idx=i;
+  const w=c[0]==="h"?c[1]*CELL-4:CELL-4,h=c[0]==="v"?c[1]*CELL-4:CELL-4;
+  d.style.width=w+"px";d.style.height=h+"px";
+  d.style.left=(c[3]*CELL+2)+"px";d.style.top=(c[2]*CELL+2)+"px";
+  d.textContent=(i===0?"🚗":i===LEVELS[level].blue?"🚙":c[0]==="h"?"↔":"↕");
+  d.addEventListener("pointerdown",e=>onDragStart(e,i,d));
+  d.addEventListener("click",e=>{e.stopPropagation();if(Date.now()-lastPointerDown<500)return;onCar(i)});
+  board.appendChild(d);
+ });
+}
+function onCar(i){
+ if(status!=="playing")return;
+ selected=selected===i?-1:i;
+ tip.textContent=selected===-1?"已取消选择":(i===0?"红车已选中，点右边空格子让它开出去":"已选中这辆车，点它那行/那列的空格子滑动");
+ render();
+}
+function onCell(r,c){
+ if(status!=="playing"||selected===-1)return;
+ const car=cars[selected];
+ if(car[0]==="h"&&r!==car[2]){tip.textContent="横着的车只能在同一行滑";return;}
+ if(car[0]==="v"&&c!==car[3]){tip.textContent="竖着的车只能在同一列滑";return;}
+ let target,dir;
+ if(car[0]==="h"){
+  if(c>=car[3]&&c<car[3]+car[1]){tip.textContent="点的是车身，占着呢";return;}
+  dir=c>car[3]?1:-1;
+  const edge=dir>0?car[3]+car[1]-1:car[3];
+  const want=dir>0?c-(car[1]-1):c;
+  const max=maxSlide(selected,dir);
+  const steps=dir>0?Math.min(want-car[3],max):Math.min(car[3]-want,max);
+  if(steps<=0){tip.textContent="那边被堵住了，滑不过去";return;}
+  slide(selected,dir,steps);
+ }else{
+  if(r>=car[2]&&r<car[2]+car[1]){tip.textContent="点的是车身，占着呢";return;}
+  dir=r>car[2]?1:-1;
+  const want=dir>0?r-(car[1]-1):r;
+  const max=maxSlide(selected,dir);
+  const steps=dir>0?Math.min(want-car[2],max):Math.min(car[2]-want,max);
+  if(steps<=0){tip.textContent="那边被堵住了，滑不过去";return;}
+  slide(selected,dir,steps);
+ }
+}
+function slide(i,dir,steps){
+ if(status!=="playing")return;
+ const car=cars[i];
+ if(car[0]==="h")car[3]+=dir*steps;else car[2]+=dir*steps;
+ moves++;selected=-1;render();afterMove();
+}
+function afterMove(){
+ const red=cars[0];
+ const redOut=red[2]===2&&red[3]===4;
+ let blueOut=true;
+ if(LEVELS[level].blue>=0){blueOut=cars[LEVELS[level].blue][2]===0;}
+ if(redOut&&blueOut){status="win";setTimeout(()=>{document.getElementById("winText").textContent=LEVELS[level].blue>=0?"红车和蓝车都开出来了":"红车开出停车场";document.getElementById("nextBtn").style.display=level===LEVELS.length-1?"none":"";document.getElementById("winOv").classList.add("show");},350);}
+ else if(redOut){tip.textContent="红车到门口了，蓝车还没顶到顶部门";}
+ else tip.textContent="挪了 1 步，共 "+moves+" 步";
+}
+let drag=null,lastPointerDown=0;
+function onDragStart(e,i,d){
+ if(status!=="playing")return;
+ e.preventDefault();lastPointerDown=Date.now();d.setPointerCapture(e.pointerId);
+ const car=cars[i];
+ drag={i,startX:e.clientX,startY:e.clientY,origR:car[2],origC:car[3],moved:0,el:d};
+ selected=i;render();
+ const el=board.querySelector('[data-idx="'+i+'"]');
+ if(el){el.setPointerCapture(e.pointerId);drag.el=el;}
+}
+board.addEventListener("pointermove",e=>{
+ if(!drag)return;
+ const car=cars[drag.i];
+ const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+ let cells=0;
+ if(car[0]==="h")cells=Math.round(dx/CELL);else cells=Math.round(dy/CELL);
+ const dir=cells>0?1:cells<0?-1:0;
+ let clamped=0;
+ if(dir!==0){const max=maxSlide(drag.i,dir);clamped=Math.max(-max,Math.min(max,cells));}
+ drag.moved=clamped;
+ const el=drag.el;
+ if(car[0]==="h")el.style.transform="translateX("+clamped*CELL+"px)";
+ else el.style.transform="translateY("+clamped*CELL+"px)";
+});
+board.addEventListener("pointerup",e=>{
+ if(!drag)return;
+ const {i,moved}=drag;drag=null;
+ if(moved!==0){slide(i,moved>0?1:-1,Math.abs(moved));}
+ else render();
+});
+function loadLevel(){
+ cars=clone(LEVELS[level].cars);selected=-1;moves=0;status="playing";
+ document.getElementById("winOv").classList.remove("show");
+ tip.textContent="点一辆车选中，再点它那行/那列的空格子，就能滑过去；也可以直接拖";
+ render();
+}
+document.getElementById("restartBtn").addEventListener("click",loadLevel);
+document.getElementById("nextBtn").addEventListener("click",()=>{level=Math.min(level+1,LEVELS.length-1);loadLevel();});
+document.getElementById("replayBtn").addEventListener("click",loadLevel);
+loadLevel();
+window.__game={get state(){return{level:level+1,cars:clone(cars),selected,moves,status,blue:LEVELS[level].blue}}};
+</script>
+</body>
+</html>
