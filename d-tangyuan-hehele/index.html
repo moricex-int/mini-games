@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>汤圆合合乐</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#3d2b1f;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px}
+h1{font-size:22px;margin:6px 0 2px}
+.sub{font-size:13px;color:#e8cfa8;margin-bottom:10px}
+#hud{width:100%;max-width:380px;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:10px}
+#hud button{background:#a9805a;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
+#wrap{position:relative;width:320px;height:480px}
+canvas{display:block;width:320px;height:480px;background:linear-gradient(180deg,#fff3d6,#ffe3b3);border-radius:14px;border:4px solid #a9805a;touch-action:none}
+#tip{margin-top:10px;font-size:13px;color:#e8cfa8;text-align:center;min-height:18px;max-width:380px}
+#tiers{margin-top:8px;font-size:12px;color:#e8cfa8;text-align:center;line-height:1.9}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:10}
+.overlay.show{display:flex}
+.card{background:#fff;color:#333;border-radius:16px;padding:24px 28px;text-align:center;max-width:300px}
+.card h2{font-size:22px;margin-bottom:8px}
+.card p{font-size:14px;color:#666;margin-bottom:16px}
+.card button{background:#e67e22;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:16px;cursor:pointer;margin:0 4px}
+</style>
+</head>
+<body>
+<h1>🍡 汤圆合合乐</h1>
+<div class="sub">点一下掉一颗汤圆，两个一样的碰到就合成更大的，合出汤圆王</div>
+<div id="hud"><span id="scoreLabel">分数 0</span><span id="bestLabel">最高 0</span><button id="restartBtn">↻ 重玩</button></div>
+<div id="wrap"><canvas id="cv" width="320" height="480"></canvas></div>
+<div id="tip">点屏幕掉汤圆，别堆过顶上的红线</div>
+<div id="tiers">芝麻 → 花生 → 红豆 → 绿豆 → 黑芝麻 → 👑汤圆王</div>
+<div class="overlay" id="overOv"><div class="card"><h2>🍡 堆到顶啦</h2><p id="overText">本局分数 0</p><button id="againBtn">再来一局</button></div></div>
+<script>
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+const W=320,H=480,LINE_Y=140,GRAV=1500;
+const TIERS=[
+ {name:"芝麻",r:14,color:"#f7f1de",edge:"#d8c9a3",txt:"芝麻",score:1},
+ {name:"花生",r:20,color:"#f6d8a8",edge:"#d9a75f",txt:"花生",score:3},
+ {name:"红豆",r:28,color:"#e07856",edge:"#b65438",txt:"红豆",score:6},
+ {name:"绿豆",r:39,color:"#a8d5a2",edge:"#6da866",txt:"绿豆",score:10},
+ {name:"黑芝麻",r:55,color:"#5b5b6b",edge:"#3a3a48",txt:"黑芝麻",score:15},
+ {name:"汤圆王",r:77,color:"#ffd93b",edge:"#d9a400",txt:"汤圆王",score:25}];
+let balls=[],score=0,best=0,status="playing",
+    nextTier=randNext(),aimX=W/2,cool=0,overTimer=0;
+try{best=+(localStorage.getItem("ty_best")||0)}catch(e){}
+const scoreLabel=document.getElementById("scoreLabel"),bestLabel=document.getElementById("bestLabel"),
+ tip=document.getElementById("tip");
+function randNext(){return Math.floor(Math.random()*3)}
+function updateHud(){scoreLabel.textContent="分数 "+score;bestLabel.textContent="最高 "+best;}
+function drop(x){
+ if(status!=="playing"||cool>0)return;
+ const t=TIERS[nextTier];
+ balls.push({x:Math.max(t.r+2,Math.min(W-t.r-2,x)),y:t.r+8,vx:0,vy:0,r:t.r,tier:nextTier,over:0});
+ nextTier=randNext();cool=0.45;
+}
+cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();aimX=(e.clientX-r.left)*(W/r.width)});
+cv.addEventListener("pointerdown",e=>{const r=cv.getBoundingClientRect();aimX=(e.clientX-r.left)*(W/r.width);drop(aimX)});
+function step(dt){
+ cool=Math.max(0,cool-dt);
+ for(const b of balls){
+  b.vy+=GRAV*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=0.995;
+  const sp=Math.hypot(b.vx,b.vy);
+  if(sp>600){b.vx*=600/sp;b.vy*=600/sp;} // 限速：防重叠弹射
+  if(sp<40){ // 有支撑的慢速球强阻尼，堆叠尽快静止
+   let supported=b.y+b.r>=H-1;
+   if(!supported)for(const o of balls){if(o!==b&&o.y>b.y&&Math.hypot(o.x-b.x,o.y-b.y)<b.r+o.r+4){supported=true;break;}}
+   if(supported){b.vx*=0.5;b.vy*=0.5;}
+  }
+  if(b.x<b.r){b.x=b.r;b.vx*=-0.3}
+  if(b.x>W-b.r){b.x=W-b.r;b.vx*=-0.3}
+  if(b.y>H-b.r){b.y=H-b.r;b.vy*=-0.35;b.vx*=0.97}
+ }
+ for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){
+  const a=balls[i],b=balls[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=a.r+b.r;
+  if(d>0&&d<min){
+   const nx=dx/d,ny=dy/d,ov=(min-d)/2,w1=a.r*a.r,w2=b.r*b.r,tot=w1+w2;
+   const push=(min-d)/2;
+   a.x-=nx*push*(w2/tot);a.y-=ny*push*(w2/tot);
+   b.x+=nx*push*(w1/tot);b.y+=ny*push*(w1/tot);
+   const rvx=b.vx-a.vx,rvy=b.vy-a.vy,vn=rvx*nx+rvy*ny;
+   if(vn<0){const imp=-(1+0.15)*vn/2;a.vx-=imp*nx;a.vy-=imp*ny;b.vx+=imp*nx;b.vy+=imp*ny;}
+  }
+ }
+ // 合成：同档相碰变大一档
+ for(let i=balls.length-1;i>=0;i--)for(let j=i-1;j>=0;j--){
+  const a=balls[i],b=balls[j];
+  if(a.tier===b.tier&&a.tier<TIERS.length-1){
+   const dx=b.x-a.x,dy=b.y-a.y;
+   if(Math.hypot(dx,dy)<a.r+b.r-2){
+    const nt=a.tier+1,t=TIERS[nt];
+    balls.splice(i,1);balls.splice(j,1);
+    balls.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,vx:0,vy:-40,r:t.r,tier:nt,over:0});
+    score+=t.score;if(score>best){best=score;try{localStorage.setItem("ty_best",best)}catch(e){}}
+    tip.textContent="✨ 合成"+t.name+"！+ "+t.score+" 分";
+    updateHud();return;
+   }
+  }
+ }
+ // 顶线判定：静止且顶部过线 1.2 秒
+ let anyOver=false;
+ for(const b of balls){
+  const still=Math.hypot(b.vx,b.vy)<45;
+  if(still&&b.y-b.r<LINE_Y){b.over+=dt;if(b.over>1.2)anyOver=true;}
+  else b.over=0;
+ }
+ if(anyOver&&status==="playing"){status="over";document.getElementById("overText").textContent="本局分数 "+score+"，最高 "+best;document.getElementById("overOv").classList.add("show");}
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ ctx.strokeStyle="#e74c3c";ctx.setLineDash([8,6]);ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(6,LINE_Y);ctx.lineTo(W-6,LINE_Y);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle="#e74c3c";ctx.font="12px sans-serif";ctx.fillText("顶线",8,LINE_Y-6);
+ if(status==="playing"){
+  const t=TIERS[nextTier];
+  ctx.strokeStyle="rgba(0,0,0,.25)";ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(aimX,10);ctx.lineTo(aimX,H-6);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.arc(aimX,26,t.r,0,Math.PI*2);
+  ctx.fillStyle=t.color;ctx.fill();ctx.strokeStyle=t.edge;ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle="#7a5b00";ctx.font="bold 11px sans-serif";ctx.textAlign="center";ctx.fillText(t.txt,aimX,30);
+ }
+ for(const b of balls){
+  const g=ctx.createRadialGradient(b.x-b.r*0.3,b.y-b.r*0.35,b.r*0.2,b.x,b.y,b.r);
+  g.addColorStop(0,"#ffffff");g.addColorStop(0.45,TIERS[b.tier].color);g.addColorStop(1,TIERS[b.tier].edge);
+  ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle=TIERS[b.tier].edge;ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle=b.tier===4?"#fff":"#7a5b00";
+  ctx.font="bold "+(b.r>30?13:11)+"px sans-serif";ctx.textAlign="center";
+  ctx.fillText(TIERS[b.tier].txt,b.x,b.y+4);
+  if(b.tier===5){ctx.font="16px sans-serif";ctx.fillText("👑",b.x,b.y-b.r*0.45);}
+ }
+}
+let last=performance.now();
+function loop(now){
+ const dt=Math.min(0.033,(now-last)/1000);last=now;
+ if(status==="playing"){step(dt/2);step(dt/2);}
+ draw();requestAnimationFrame(loop);
+}
+function restart(){
+ balls=[];score=0;status="playing";nextTier=randNext();overTimer=0;
+ document.getElementById("overOv").classList.remove("show");
+ tip.textContent="点屏幕掉汤圆，别堆过顶上的红线";updateHud();
+}
+document.getElementById("restartBtn").addEventListener("click",restart);
+document.getElementById("againBtn").addEventListener("click",restart);
+updateHud();requestAnimationFrame(loop);
+window.__game={get state(){return{score,best,balls:balls.length,status,nextTier}},drop:(x)=>{aimX=x;drop(x)}};
+</script>
+</body>
+</html>
