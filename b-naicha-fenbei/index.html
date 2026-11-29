@@ -6,39 +6,167 @@
 <title>奶茶店分杯</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f7e8d4;color:#5b3a1e;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px}
-h1{font-size:22px;margin:6px 0 2px}
-.sub{font-size:13px;color:#8a6a45;margin-bottom:10px}
-#hud{width:100%;max-width:430px;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:12px;flex-wrap:wrap;gap:6px}
-#hud button{background:#c98a4b;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
-#hud button:disabled{opacity:.4}
-#cups{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:430px;min-height:180px;align-items:flex-end}
-.cup{width:64px;height:158px;border:3px solid #8a6a45;border-top:none;border-radius:0 0 16px 16px;display:flex;flex-direction:column-reverse;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.55);transition:transform .15s;position:relative}
-.cup.sel{transform:translateY(-14px);outline:3px solid #e67e22;box-shadow:0 6px 14px rgba(230,126,34,.4)}
-.cup.pulse{animation:pulse .3s}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
-.layer{height:34px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-.layer.f0{background:#ff6b9d}.layer.f1{background:#7bc950}.layer.f2{background:#8b5a2b}.layer.f3{background:#5b8def}.layer.f4{background:#3d3d3d}.layer.f5{background:#ff9f1c}
-.layer.empty{background:transparent}
-#tip{margin-top:14px;font-size:13px;color:#8a6a45;text-align:center;min-height:18px;max-width:430px}
-#legend{margin-top:10px;font-size:12px;color:#8a6a45;text-align:center;line-height:1.8}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:10}
+html,body{min-height:100%}
+body{
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#5b3a1e;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 12px 28px;
+  background:
+    radial-gradient(120% 60% at 50% -10%, #fff8ea 0%, rgba(255,248,234,0) 60%),
+    linear-gradient(180deg,#fdeeda 0%,#fbe3c2 55%,#f6d3a4 100%);
+}
+/* ---------- 店招 ---------- */
+.shop-sign{
+  width:100%;max-width:430px;text-align:center;color:#fff8ea;
+  background:linear-gradient(180deg,#9c6b3f 0%,#7c4f27 55%,#6b4226 100%);
+  border-radius:16px;padding:12px 16px 10px;position:relative;
+  box-shadow:0 6px 0 #5a3a20,0 12px 24px rgba(90,58,32,.35);
+  border:2px solid #c99a63;
+}
+.shop-sign::before,.shop-sign::after{
+  content:"";position:absolute;top:8px;width:8px;height:8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffe9a8,#c98a2e 70%);box-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+.shop-sign::before{left:12px}.shop-sign::after{right:12px}
+.shop-sign h1{font-size:23px;letter-spacing:3px;display:flex;align-items:center;justify-content:center;gap:8px;text-shadow:0 2px 3px rgba(0,0,0,.35)}
+.shop-sign h1 svg{flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.shop-sign .sub{font-size:12.5px;color:#f3ddba;margin-top:4px;letter-spacing:.5px}
+.shop-sign .awning{
+  position:absolute;left:0;right:0;bottom:-11px;height:11px;border-radius:0 0 14px 14px;
+  background:repeating-linear-gradient(90deg,#fff3da 0 22px,#e2574c 22px 44px);
+  box-shadow:0 3px 6px rgba(90,58,32,.25);
+}
+/* ---------- HUD ---------- */
+#hud{width:100%;max-width:430px;display:flex;justify-content:space-between;align-items:center;gap:6px;margin:22px 0 4px;flex-wrap:wrap}
+.pill{
+  background:linear-gradient(180deg,#fffdf6,#ffefd6);border:1px solid #ecd3ac;border-radius:999px;
+  padding:7px 13px;font-size:13.5px;font-weight:700;color:#6b4226;
+  box-shadow:0 2px 6px rgba(122,84,40,.18), inset 0 1px 0 #fff;
+}
+#hud .btns{display:flex;gap:6px}
+#hud button,#winOv button,#stuckOv button{
+  background:linear-gradient(180deg,#e8a85c,#cf7f2e);color:#fff;border:none;border-radius:999px;
+  padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 3px 0 #a8651d,0 4px 8px rgba(122,84,40,.3);transition:transform .1s, box-shadow .1s;
+}
+#hud button:active,#winOv button:active,#stuckOv button:active{transform:translateY(2px);box-shadow:0 1px 0 #a8651d,0 2px 4px rgba(122,84,40,.3)}
+#hud button:disabled{opacity:.45;box-shadow:0 3px 0 #a8651d}
+#winOv button.primary,#stuckOv button.primary{background:linear-gradient(180deg,#f07f8a,#d94f63);box-shadow:0 3px 0 #a83a4b,0 4px 8px rgba(122,84,40,.3)}
+/* ---------- 舞台：木质柜台 ---------- */
+#stage{width:100%;max-width:430px;position:relative;margin-top:10px}
+#fx{position:absolute;inset:-40px 0 0 0;pointer-events:none;z-index:6;overflow:visible}
+#cups{
+  display:flex;flex-wrap:wrap;gap:12px 10px;justify-content:center;align-items:flex-end;
+  min-height:170px;position:relative;z-index:2;padding:6px 2px 0;
+}
+#cups.many{gap:12px 8px}
+#cups.many .cup{width:52px}
+#cups.many .cup.sel{transform:translateY(-12px) scale(1.06)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.counter{
+  height:30px;margin-top:-12px;border-radius:14px;position:relative;z-index:1;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 2px, rgba(0,0,0,0) 2px 74px),
+    linear-gradient(180deg,#c98f56 0%,#a96f3a 45%,#8a5a2b 100%);
+  box-shadow:0 8px 16px rgba(90,58,32,.35), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.18);
+}
+.counter::after{
+  content:"";position:absolute;left:0;right:0;top:9px;height:2px;
+  background:repeating-linear-gradient(90deg, rgba(90,50,20,.35) 0 26px, rgba(90,50,20,0) 26px 74px);
+  opacity:.5;
+}
+/* ---------- 奶茶杯 ---------- */
+.cup{width:72px;cursor:pointer;position:relative;transition:transform .18s cubic-bezier(.34,1.56,.64,1);animation:cupIn .3s ease both}
+@keyframes cupIn{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.cup svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 5px rgba(90,58,32,.28))}
+.cup::after{
+  content:"";position:absolute;left:8%;right:8%;bottom:-4px;height:9px;border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(60,35,10,.35), rgba(60,35,10,0) 70%);
+}
+.cup:active{transform:scale(.93)}
+.cup.sel{transform:translateY(-16px) scale(1.06);z-index:3}
+.cup.sel svg{filter:drop-shadow(0 10px 10px rgba(230,126,34,.4)) drop-shadow(0 0 0 rgba(0,0,0,0))}
+.cup.sel::before{
+  content:"";position:absolute;left:50%;top:-16px;margin-left:-8px;
+  border:8px solid transparent;border-top:11px solid #e2574c;animation:bob .7s ease-in-out infinite alternate;z-index:4;
+}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(4px)}}
+.cup.tilt{animation:tilt .55s ease}
+@keyframes tilt{0%{transform:rotate(0)}30%{transform:rotate(-16deg) translateY(-8px)}70%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+.cup.done{animation:doneBounce .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes doneBounce{0%{transform:scale(1)}35%{transform:scale(1.14) translateY(-8px)}65%{transform:scale(.96)}100%{transform:scale(1)}}
+.cup.done svg{filter:drop-shadow(0 0 12px rgba(255,190,60,.9)) drop-shadow(0 5px 5px rgba(90,58,32,.28))}
+/* 倒水弧线 */
+.pourfx{position:absolute;left:-14px;top:-52px;width:64px;height:72px;pointer-events:none;z-index:5;overflow:visible}
+.pourfx path.stream{fill:none;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:stream .55s ease forwards}
+@keyframes stream{to{stroke-dashoffset:0}}
+.pourfx circle.bub{opacity:0;animation:bubUp .55s ease forwards}
+.pourfx circle.bub:nth-child(2){animation-delay:.08s}
+.pourfx circle.bub:nth-child(3){animation-delay:.16s}
+@keyframes bubUp{0%{opacity:0;transform:translateY(0)}30%{opacity:.95}100%{opacity:0;transform:translateY(16px)}}
+/* 粒子与飘字 */
+.burst{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:burst .75s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+.float-txt{
+  position:absolute;transform:translate(-50%,-50%);font-size:17px;font-weight:900;color:#d94f63;
+  text-shadow:0 1px 0 #fff,0 2px 6px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none;
+  animation:rise 1s ease-out forwards;z-index:7;
+}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
+/* ---------- 提示与图例 ---------- */
+#tip{
+  margin-top:16px;font-size:13.5px;color:#6b4226;text-align:center;min-height:20px;max-width:430px;
+  background:rgba(255,253,246,.75);border:1px solid #ecd3ac;border-radius:999px;padding:7px 16px;
+  box-shadow:0 2px 6px rgba(122,84,40,.12);
+}
+#legend{margin-top:12px;font-size:12.5px;color:#8a6a45;text-align:center;line-height:2;max-width:430px}
+#legend .note{color:#a08050}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fffdf6;border:1px solid #ecd3ac;border-radius:999px;padding:2px 9px 2px 4px;margin:0 3px;box-shadow:0 1px 3px rgba(122,84,40,.12);font-weight:600;color:#6b4226}
+.chip .dot{width:15px;height:15px;border-radius:50%;box-shadow:inset -2px -3px 4px rgba(0,0,0,.22), inset 2px 3px 4px rgba(255,255,255,.5);border:1px solid rgba(0,0,0,.12)}
+/* ---------- 底部店面装饰 ---------- */
+.shop-foot{margin-top:auto;padding:34px 0 4px;text-align:center;opacity:.55}
+.shop-foot .mini-cups{display:flex;gap:14px;justify-content:center;align-items:flex-end;margin-bottom:8px}
+.shop-foot .mini-cups svg{filter:drop-shadow(0 2px 2px rgba(90,58,32,.25))}
+.shop-foot p{font-size:11px;letter-spacing:4px;color:#8a6a45;font-weight:700}
+/* ---------- 结算弹层 ---------- */
+.overlay{position:fixed;inset:0;background:rgba(60,35,10,.55);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;z-index:10;padding:20px}
 .overlay.show{display:flex}
-.card{background:#fff;color:#333;border-radius:16px;padding:24px 28px;text-align:center;max-width:300px}
-.card h2{font-size:22px;margin-bottom:8px}
-.card p{font-size:14px;color:#666;margin-bottom:16px}
-.card button{background:#e67e22;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:16px;cursor:pointer;margin:0 4px}
+.card{background:linear-gradient(180deg,#fffdf6,#ffefd6);color:#5b3a1e;border-radius:22px;padding:26px 26px 22px;text-align:center;max-width:320px;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid #e8c9a0;animation:cardIn .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cardIn{from{opacity:0;transform:scale(.85) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.card h2{font-size:23px;margin-bottom:6px}
+.card h2 .grad{background:linear-gradient(90deg,#e2574c,#f5a623);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card p{font-size:14px;color:#8a6a45;margin-bottom:18px;line-height:1.6}
+.card .row{display:flex;gap:10px;justify-content:center}
+.card button{padding:11px 20px;font-size:15px}
+.stars{font-size:0;letter-spacing:6px;margin-bottom:4px}
+.stars i{display:inline-block;width:26px;height:26px;background:linear-gradient(180deg,#ffe066,#f5a623);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 </style>
 </head>
 <body>
-<h1>🧋 奶茶店分杯</h1>
-<div class="sub">奶茶做乱了，点一杯再点另一杯倒水，把每种口味倒回自己的杯子</div>
-<div id="hud"><span id="levelLabel">第 1 关</span><span id="moveLabel">步数 0</span><span><button id="undoBtn">↩ 撤销</button> <button id="restartBtn">↻ 重玩</button></span></div>
-<div id="cups"></div>
+<header class="shop-sign">
+  <h1><svg width="26" height="30" viewBox="0 0 26 30"><g><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#ff8fb3"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#d9a066" stroke="#fff3da" stroke-width="1.4"/><circle cx="10" cy="25" r="1.6" fill="#3a2415"/><circle cx="14" cy="26" r="1.6" fill="#3a2415"/><circle cx="17" cy="24.6" r="1.6" fill="#3a2415"/></g></svg>奶茶店分杯</h1>
+  <div class="sub">奶茶做乱了，点一杯再点另一杯倒水，把每种口味倒回自己的杯子</div>
+  <div class="awning"></div>
+</header>
+<div id="hud"><span class="pill" id="levelLabel">第 1 关</span><span class="pill" id="moveLabel">步数 0</span><span class="btns"><button id="undoBtn">↩ 撤销</button> <button id="restartBtn">↻ 重玩</button></span></div>
+<div id="stage"><div id="fx"></div><div id="cups"></div><div class="counter"></div></div>
 <div id="tip">先点一杯奶茶，再点要倒进的那杯</div>
 <div id="legend"></div>
-<div class="overlay" id="winOv"><div class="card"><h2>🎉 分好啦！</h2><p id="winText">每杯都是一种口味，客人很满意</p><button id="nextBtn">下一关 →</button><button id="replayBtn">再玩一次</button></div></div>
-<div class="overlay" id="stuckOv"><div class="card"><h2>😖 卡住了</h2><p>没有能倒的地方了，撤销一步或者重玩这关</p><button id="undoBtn2">↩ 撤销一步</button><button id="retryBtn">重玩这关</button></div></div>
+<footer class="shop-foot"><div class="mini-cups">
+<svg width="20" height="26" viewBox="0 0 26 30"><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#e2574c"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#ff8fb3" stroke="#fff3da" stroke-width="1.2"/></svg>
+<svg width="24" height="31" viewBox="0 0 26 30"><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#f5a623"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#a8c686" stroke="#fff3da" stroke-width="1.2"/><circle cx="11" cy="25" r="1.6" fill="#3a2415"/><circle cx="16" cy="25.5" r="1.6" fill="#3a2415"/></svg>
+<svg width="20" height="26" viewBox="0 0 26 30"><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#5b8def"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#c08a56" stroke="#fff3da" stroke-width="1.2"/></svg>
+</div><p>MILK TEA · FRESHLY BREWED</p></footer>
+<!-- SVG 渐变定义（共享） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3c8"/><stop offset="1" stop-color="#ff5e8a"/></linearGradient>
+<linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2d996"/><stop offset="1" stop-color="#6da34a"/></linearGradient>
+<linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08a56"/><stop offset="1" stop-color="#5e3a1a"/></linearGradient>
+<linearGradient id="lg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab8f2"/><stop offset="1" stop-color="#5b6fd6"/></linearGradient>
+<linearGradient id="lg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0aa6e"/><stop offset="1" stop-color="#8a5a2b"/></linearGradient>
+<linearGradient id="lg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe082"/><stop offset="1" stop-color="#f5a623"/></linearGradient>
+</defs></svg>
+<div class="overlay" id="winOv"><div class="card"><div class="stars"><i></i><i></i><i></i></div><h2><span class="grad">分好啦！</span></h2><p id="winText">每杯都是一种口味，客人很满意</p><div class="row"><button class="primary" id="nextBtn">下一关 →</button><button id="replayBtn">再玩一次</button></div></div></div>
+<div class="overlay" id="stuckOv"><div class="card"><h2><span class="grad">卡住啦</span></h2><p>没有能倒的地方了，撤销一步或者重玩这关</p><div class="row"><button class="primary" id="undoBtn2">↩ 撤销一步</button><button id="retryBtn">重玩这关</button></div></div></div>
 <script>
 const FLAVORS=[
  {name:"草莓",emoji:"🍓"},{name:"抹茶",emoji:"🍵"},{name:"巧克力",emoji:"🍫"},
@@ -101,25 +229,158 @@ function genLevel(li){
  }
  return null;
 }
+/* ================= 纯视觉层：SVG 杯 / 音效 / 粒子（不碰游戏逻辑） ================= */
+const FLAVOR_ART=[
+ {c1:"#ff8fb3",c2:"#ff5e8a",surf:"#ffd0de",ch:"草",dot:"#ff6b9d"},
+ {c1:"#a8c686",c2:"#6da34a",surf:"#d8e8b8",ch:"抹",dot:"#7bc950"},
+ {c1:"#a06b3f",c2:"#5e3a1a",surf:"#d9a86c",ch:"巧",dot:"#8b5a2b"},
+ {c1:"#8fa8e8",c2:"#5b6fd6",surf:"#cdd6f7",ch:"蓝",dot:"#5b8def"},
+ {c1:"#d9a066",c2:"#8a5a2b",surf:"#f0c795",ch:"珍",dot:"#b5773a"},
+ {c1:"#ffd66b",c2:"#f5a623",surf:"#ffecb0",ch:"布",dot:"#ff9f1c"}];
+const LAYER_H=34, CUP_TOP=40, CUP_BOT=176; // 液体区 y 40..176，每层 34
+function cupSVG(cup,idx){
+ const clipId="clip-cup-"+idx+"-"+Math.random().toString(36).slice(2,7);
+ const bodyPath="M7,38 L93,38 L87,164 Q86,176 78,176 L22,176 Q14,176 13,164 Z";
+ let inner="";
+ // 液体层（k=0 在最底）
+ for(let k=0;k<cup.length;k++){
+  const f=cup[k], art=FLAVOR_ART[f];
+  const y=CUP_BOT-(k+1)*LAYER_H;
+  inner+='<rect x="7" y="'+y+'" width="86" height="'+LAYER_H+'" fill="url(#lg'+f+')"/>';
+  // 层间分界高光
+  inner+='<rect x="7" y="'+y+'" width="86" height="2.5" fill="rgba(255,255,255,.45)"/>';
+  // 杯壁高光条
+  inner+='<rect x="15" y="'+(y+5)+'" width="6" height="'+(LAYER_H-10)+'" rx="3" fill="rgba(255,255,255,.30)"/>';
+  // 液面小气泡
+  const bx1=24+((k*13+idx*7)%44), bx2=58+((k*7+idx*11)%22);
+  inner+='<circle cx="'+bx1+'" cy="'+(y+10)+'" r="2.2" fill="rgba(255,255,255,.5)"/><circle cx="'+bx2+'" cy="'+(y+22)+'" r="1.7" fill="rgba(255,255,255,.4)"/>';
+  // 顶层液面
+  if(k===cup.length-1){
+   inner+='<ellipse cx="50" cy="'+(y+2)+'" rx="41" ry="5" fill="'+art.surf+'" opacity=".92"/>';
+   inner+='<ellipse cx="50" cy="'+(y+2)+'" rx="30" ry="3" fill="rgba(255,255,255,.55)"/>';
+  }
+ }
+ // 杯底珍珠
+ if(cup.length){
+  const py=[164,167,163,166], px=[26,42,58,73];
+  for(let p=0;p<4;p++){
+   inner+='<circle cx="'+px[p]+'" cy="'+py[p]+'" r="4.6" fill="#2e1a0e"/><circle cx="'+(px[p]-1.5)+'" cy="'+(py[p]-1.5)+'" r="1.4" fill="rgba(255,255,255,.35)"/>';
+  }
+ }
+ // 空位虚线
+ for(let k=cup.length;k<CAP;k++){
+  const y=CUP_BOT-(k+1)*LAYER_H;
+  inner+='<rect x="10" y="'+(y+4)+'" width="80" height="'+(LAYER_H-8)+'" rx="6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-dasharray="5 5"/>';
+ }
+ // 杯贴：顶层口味字
+ let label="";
+ if(cup.length){
+  const top=cup[cup.length-1];
+  label='<g><circle cx="50" cy="108" r="15" fill="#fff8ec" stroke="#e3c79b" stroke-width="1.6"/>'
+   +'<circle cx="50" cy="108" r="11.5" fill="none" stroke="'+FLAVOR_ART[top].dot+'" stroke-width="1.2" stroke-dasharray="3 2"/>'
+   +'<text x="50" y="113.5" text-anchor="middle" font-size="14" font-weight="700" fill="#6b4226" font-family="inherit">'+FLAVOR_ART[top].ch+'</text></g>';
+ }
+ const straw = cup.length
+  ? '<g transform="rotate(14 64 26)"><rect x="59" y="0" width="10" height="52" rx="5" fill="#ff7fa5"/>'
+    +'<rect x="59" y="7" width="10" height="5" fill="#fff" opacity=".85"/><rect x="59" y="19" width="10" height="5" fill="#fff" opacity=".85"/>'
+    +'<rect x="59" y="31" width="10" height="5" fill="#fff" opacity=".85"/><rect x="59" y="43" width="10" height="5" fill="#fff" opacity=".85"/></g>'
+  : '<g transform="rotate(14 64 26)"><rect x="59" y="0" width="10" height="52" rx="5" fill="#d98aa5"/>'
+    +'<rect x="59" y="7" width="10" height="5" fill="#fff" opacity=".7"/><rect x="59" y="19" width="10" height="5" fill="#fff" opacity=".7"/>'
+    +'<rect x="59" y="31" width="10" height="5" fill="#fff" opacity=".7"/></g>';
+ return '<svg viewBox="0 0 100 188" aria-label="奶茶杯">'
+  +'<defs><clipPath id="'+clipId+'"><path d="'+bodyPath+'"/></clipPath></defs>'
+  +straw
+  +'<rect x="5" y="32" width="90" height="10" rx="5" fill="#fffdf6" stroke="#d8c3a5" stroke-width="1"/>'
+  +'<g clip-path="url(#'+clipId+')">'+inner+'</g>'
+  +'<path d="'+bodyPath+'" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.95)" stroke-width="2.5" stroke-linejoin="round"/>'
+  +'<path d="M12,44 L17,168" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round"/>'
+  +label
+  +'</svg>';
+}
+let AC=null, prevCups=null, prevMoves=0;
+function audio(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } if(AC&&AC.state==="suspended")AC.resume(); return AC; }
+document.addEventListener("pointerdown",()=>audio(),{once:true});
+function tone(f0,f1,dur,type,vol,delay){
+ const ac=audio(); if(!ac)return;
+ const t=ac.currentTime+(delay||0);
+ const o=ac.createOscillator(), g=ac.createGain();
+ o.type=type||"sine"; o.frequency.setValueAtTime(f0,t);
+ if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||.18,t+.015); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+dur+.05);
+}
+function sfx(kind){
+ if(kind==="pour"){ tone(620,300,.28,"triangle",.16); tone(880,520,.18,"sine",.07,.05); }
+ else if(kind==="done"){ [523,659,784].forEach((f,i)=>tone(f,f,.16,"sine",.16,i*.07)); }
+ else if(kind==="win"){ [523,659,784,1047,1319].forEach((f,i)=>tone(f,f,.22,"triangle",.16,i*.09)); }
+ else if(kind==="bad"){ tone(180,140,.16,"square",.1); }
+}
+function burstAt(cupEl,color){
+ const fx=document.getElementById("fx"); if(!fx||!cupEl)return;
+ const stage=document.getElementById("stage").getBoundingClientRect();
+ const r=cupEl.getBoundingClientRect();
+ const cx=r.left-stage.left+r.width/2, cy=r.top-stage.top+r.height*0.35;
+ for(let i=0;i<16;i++){
+  const s=document.createElement("span"); s.className="burst";
+  const ang=(i/16)*Math.PI*2+Math.random()*.5, dist=34+Math.random()*36;
+  s.style.left=cx+"px"; s.style.top=cy+"px";
+  s.style.setProperty("--dx",Math.cos(ang)*dist+"px"); s.style.setProperty("--dy",(Math.sin(ang)*dist-22)+"px");
+  s.style.background=i%3?color:"#ffd66b";
+  fx.appendChild(s); setTimeout(()=>s.remove(),800);
+ }
+ const t=document.createElement("div"); t.className="float-txt"; t.textContent="完成！+100";
+ t.style.left=cx+"px"; t.style.top=(cy-14)+"px"; fx.appendChild(t); setTimeout(()=>t.remove(),1050);
+}
+/* ================= render（只改画法；状态/胜负逻辑不动） ================= */
 function render(){
  const cfg=LEVELS[level];
- document.getElementById("levelLabel").textContent="第 "+(level+1)+" 关 · "+cfg.flavors.map(f=>FLAVORS[f].name).join("、");
+ document.getElementById("levelLabel").textContent="第 "+(level+1)+" 关";
  document.getElementById("moveLabel").textContent="步数 "+moves;
- document.getElementById("legend").textContent=cfg.note+"　·　"+cfg.flavors.map(f=>FLAVORS[f].emoji+FLAVORS[f].name).join(" ");
+ // 图例：色点芯片（不用 emoji）
+ const lg=document.getElementById("legend");
+ lg.innerHTML='<span class="note">'+cfg.note+'</span><br>'+cfg.flavors.map(f=>'<span class="chip"><span class="dot" style="background:'+FLAVOR_ART[f].dot+'"></span>'+FLAVORS[f].name+'</span>').join("");
+ // 视觉差分：只在“成功倒水那一步”（moves 恰好 +1）播动画/音效
+ let pourSrc=-1, pourDst=-1, pourFlavor=-1;
+ const doneIdx=[];
+ if(prevCups && moves===prevMoves+1){
+  for(let i=0;i<cups.length;i++){
+   if(!prevCups[i])continue;
+   if(cups[i].length>prevCups[i].length){ pourDst=i; pourFlavor=cups[i][cups[i].length-1]; }
+   if(cups[i].length<prevCups[i].length){ pourSrc=i; }
+   if(cups[i].length===CAP && new Set(cups[i]).size===1 && !(prevCups[i].length===CAP && new Set(prevCups[i]).size===1)) doneIdx.push(i);
+  }
+ }
+ const wasSolved = prevCups ? solved(prevCups) : false;
+ const isIllegal = prevCups && moves===prevMoves && tip.textContent.indexOf("倒不进去")===0;
  cupsEl.innerHTML="";
+ cupsEl.classList.toggle("many",cups.length>=6);
  cups.forEach((cup,i)=>{
   const d=document.createElement("div");
-  d.className="cup"+(selected===i?" sel":"");d.dataset.idx=i;
-  for(let k=0;k<CAP;k++){
-   const l=document.createElement("div");
-   if(k<cup.length){l.className="layer f"+cup[k];l.textContent=FLAVORS[cup[k]].emoji;}
-   else{l.className="layer empty";}
-   d.appendChild(l);
+  d.className="cup"+(selected===i?" sel":"")+(i===pourSrc?" tilt":"")+(doneIdx.indexOf(i)>=0?" done":"");
+  d.dataset.idx=i;
+  d.innerHTML=cupSVG(cup,i);
+  if(i===pourDst){
+   const art=FLAVOR_ART[pourFlavor];
+   const p=document.createElement("div"); p.className="pourfx";
+   p.innerHTML='<svg viewBox="0 0 64 72"><path class="stream" d="M4,2 C30,12 42,32 32,66" stroke="'+art.c2+'" stroke-width="9"/>'
+    +'<circle class="bub" cx="32" cy="52" r="3" fill="rgba(255,255,255,.85)"/>'
+    +'<circle class="bub" cx="38" cy="44" r="2.2" fill="rgba(255,255,255,.85)"/>'
+    +'<circle class="bub" cx="28" cy="40" r="1.8" fill="rgba(255,255,255,.85)"/></svg>';
+   d.appendChild(p);
   }
   d.addEventListener("click",()=>onCup(i));
   cupsEl.appendChild(d);
  });
  document.getElementById("undoBtn").disabled=history.length===0;
+ // 动画/音效（渲染后播）
+ if(pourDst>=0){
+  if(solved(cups)&&!wasSolved){ sfx("win"); }
+  else if(doneIdx.length){ sfx("done"); }
+  else sfx("pour");
+  doneIdx.forEach(i=>{ const el=cupsEl.children[i]; if(el)burstAt(el,FLAVOR_ART[cups[i][0]].c2); });
+ }
+ if(isIllegal){ sfx("bad"); cupsEl.classList.add("shake"); setTimeout(()=>cupsEl.classList.remove("shake"),380); }
+ prevCups=clone(cups); prevMoves=moves;
 }
 function onCup(i){
  if(status!=="playing")return;
