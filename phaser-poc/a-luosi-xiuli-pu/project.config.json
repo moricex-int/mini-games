@@ -1,0 +1,10 @@
+{
+  "appid": "待填写",
+  "compileType": "game",
+  "condition": {},
+  "projectname": "a-luosi-xiuli-pu",
+  "setting": {
+    "es6": true,
+    "minified": false
+  }
+}

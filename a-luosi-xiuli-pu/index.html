@@ -75,16 +75,33 @@ h1 .wrench{display:inline-block;vertical-align:-3px;margin-right:6px}
 .card p{font-size:14px;color:#666;margin-bottom:16px}
 .card button{background:linear-gradient(180deg,#f0a13e,#d97d16);color:#fff;border:1px solid #a85c08;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .card button:active{transform:scale(.95)}
+/* ---- v3 系统层：皮肤 / 主题（商店装备后由胶水代码切 body 属性） ---- */
+body[data-skin="gold"] .screw{background:radial-gradient(circle at 32% 26%,#fff6c8,#f2c200 42%,#b8900a 78%,#7a5f00)}
+body[data-skin="gold"] .screw .cross::before,body[data-skin="gold"] .screw .cross::after{background:rgba(90,60,0,.55)}
+body[data-theme="cherry"] #appliance{background:radial-gradient(320px 130px at 50% 18%, rgba(255,180,150,.28), transparent 70%),repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 2px, transparent 2px 74px),linear-gradient(180deg,#7a3b2e 0%,#5e2a20 55%,#47201a 100%);border-color:#c96a4a}
+body[data-theme="cherry"] #box{background:linear-gradient(180deg,#5e2a20,#3d1a12);border-color:#c96a4a}
+#mg3Bar{width:100%;max-width:420px}
 </style>
 </head>
 <body>
 <h1><svg class="wrench" width="24" height="24" viewBox="0 0 24 24"><path d="M21.7 18.3l-6.4-6.4a5.5 5.5 0 0 1-7.4-7.4l3.3 3.3 2.1-.6.6-2.1-3.3-3.3a5.5 5.5 0 0 1 7.4 7.4l6.4 6.4-2.7 2.7z" fill="#ffd94a" stroke="#a85c08" stroke-width="1"/></svg>螺丝修理铺</h1>
 <div class="sub">点螺丝拧进工具盒，三颗同色就消除，拆光这台旧电器过关</div>
 <div id="hud"><span class="pill" id="levelLabel">第 1 关 · 旧收音机</span><span class="pill" id="countLabel">剩余 6 颗</span><button id="restartBtn">↻ 重玩</button></div>
+<!-- v3 系统层顶栏：金币 / 体力 / 商店 / 签到 / 排行 / 分享 / 广告 -->
+<div id="mg3Bar" class="mg3-topbar">
+  <span class="mg3-pill" id="mg3Coins">🪙 100</span>
+  <span class="mg3-pill" id="mg3Stamina">⚡ 10/10</span>
+  <button class="mg3-btn" id="mg3ShopBtn" title="商店">🛒</button>
+  <button class="mg3-btn" id="mg3CheckinBtn" title="每日签到">📅</button>
+  <button class="mg3-btn" id="mg3RankBtn" title="排行榜">🏆</button>
+  <button class="mg3-btn" id="mg3ShareBtn" title="分享">↗</button>
+</div>
 <div id="appliance"><div class="dev"><div id="devPic"></div><div class="name" id="devName">旧收音机</div></div><div id="fx"></div></div>
 <div id="boxWrap"><div class="label">工具盒（满 7 颗没凑够三同色就卡住了）</div><div id="box"></div></div>
 <div id="tip">点一颗螺丝，把它拧下来放进工具盒</div>
-<div class="overlay" id="winOv"><div class="card"><h2>拆光啦！</h2><p id="winText">这台旧电器修好了</p><button id="nextBtn">下一关 →</button><button id="replayBtn">再玩一次</button></div></div>
+<div id="mg3Banner"></div>
+<div id="mg3Footer"></div>
+<div class="overlay" id="winOv"><div class="card"><h2>拆光啦！</h2><p id="winText">这台旧电器修好了</p><button id="nextBtn">下一关 →</button><button id="replayBtn">再玩一次</button><div style="margin-top:12px"><button class="mg3-btn" id="mg3WinAdBtn">▶ 看广告 +50 金币</button></div></div></div>
 <div class="overlay" id="failOv"><div class="card"><h2>盒子满了</h2><p>工具盒塞满 7 颗也没凑出三同色，卡住了</p><button id="retryBtn">重新拆这关</button></div></div>
 <script>
 const LEVELS=[
@@ -192,6 +209,74 @@ document.getElementById("retryBtn").addEventListener("click",()=>{document.getEl
 document.getElementById("restartBtn").addEventListener("click",render);
 render();
 window.__game={get state(){return{level:level+1,screwsLeft,box:[...box],status}}};
+</script>
+<!-- v3 共享系统层（相对路径引入） -->
+<script src="../systems.js"></script>
+<script>
+/* ---- v3 胶水代码（约 10 行核心 + 钩子，玩法逻辑、关卡数据逐字未动） ---- */
+(function(){
+var SYS=window.MG3Systems;
+if(!SYS){console.error('MG3Systems 未加载');return;}
+/* 皮肤/主题应用：商店装备后回调；幸运扳手=每赢一关多 +10 金币 */
+function applySkin(id){
+  document.body.dataset.skin=(id==='gold-screw')?'gold':'';
+  document.body.dataset.theme=(id==='cherry-box')?'cherry':'';
+  window.__mg3WinBonus=(id==='lucky-wrench')?10:0;
+}
+SYS.init({
+  gameId:'a', gameName:'螺丝修理铺',
+  theme:{primary:'#f0a13e',accent:'#d97d16',dark:'#4a3220',card:'#fff8ea',cardText:'#333'},
+  shopItems:[
+    {id:'gold-screw',name:'金螺丝皮肤',desc:'螺丝全部变成金色，闪闪发光。',price:80},
+    {id:'cherry-box',name:'樱桃木工具盒',desc:'电器台面与工具盒换成樱桃木红棕主题。',price:150},
+    {id:'lucky-wrench',name:'幸运扳手',desc:'装备后每赢一关多得 +10 金币。',price:200}
+  ],
+  onEquip:applySkin
+});
+SYS.ui.bindTopbar('mg3Coins','mg3Stamina');
+SYS.ads.renderBanner(document.getElementById('mg3Banner'));
+SYS.compliance.renderFooter(document.getElementById('mg3Footer'));
+document.getElementById('mg3ShopBtn').addEventListener('click',function(){SYS.ui.showShop();});
+document.getElementById('mg3CheckinBtn').addEventListener('click',function(){SYS.ui.showCheckin();});
+document.getElementById('mg3RankBtn').addEventListener('click',function(){SYS.ui.showLeaderboard();});
+document.getElementById('mg3ShareBtn').addEventListener('click',function(){SYS.share.doShare({title:'螺丝修理铺 · 六个小游戏'});});
+document.getElementById('mg3WinAdBtn').addEventListener('click',function(){SYS.ads.showRewarded();});
+/* 体力：开一关扣 1（开局扣，不是胜利扣）。按关卡首次开局扣，重玩/重试同一关不重复扣。 */
+var chargedLevel=window.__game.state.level, failedThisAttempt=false;
+/* 扣费成功才放行当前关；体力为 0 时只弹提示、不盖住玩法区，看广告恢复后再扣费放行。 */
+function staminaReady(){
+  if(SYS.stamina.consume()){chargedLevel=window.__game.state.level;return true;}
+  return false;
+}
+if(!staminaReady()){SYS.ui.showStaminaModal(staminaReady);}
+var _render=window.render;
+window.render=function(){
+  var lvl=window.__game.state.level;
+  if(lvl!==chargedLevel){
+    if(SYS.stamina.consume()){chargedLevel=lvl;failedThisAttempt=false;}
+    else{SYS.ui.showStaminaModal(function(){if(staminaReady())_render();});return;} /* 体力不足：看广告恢复后自动开新关 */
+  }
+  _render();
+};
+/* 胜利钩子：赢关 +30，首尝试通关（完美）+20，幸运扳手 +10；记最佳成绩 */
+function onWin(){
+  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS;
+  if(!failedThisAttempt)gain+=SYS.constants.PERFECT_COINS;
+  gain+=bonus;
+  SYS.coins.add(gain,'通关奖励');
+  SYS.best.record({level:st.level,score:st.level*100});
+  SYS.ui.toast('通关！+'+gain+' 金币'+(!failedThisAttempt?'（含完美 +20）':'')+(bonus?'（幸运扳手 +'+bonus+'）':''));
+}
+new MutationObserver(function(){
+  if(document.getElementById('winOv').classList.contains('show'))onWin();
+}).observe(document.getElementById('winOv'),{attributes:true,attributeFilter:['class']});
+new MutationObserver(function(){
+  if(document.getElementById('failOv').classList.contains('show'))failedThisAttempt=true;
+}).observe(document.getElementById('failOv'),{attributes:true,attributeFilter:['class']});
+/* 首次启动：合规横条（不弹窗）→ 当日签到每天最多自动弹一次 */
+SYS.compliance.showIfNeeded(function(){SYS.checkin.maybeAutoShow();});
+window.__mg3={sys:SYS};
+})();
 </script>
 </body>
 </html>

@@ -74,16 +74,32 @@ h1{font-size:23px;margin:8px 0 2px;color:#6b4a26;letter-spacing:2px;text-shadow:
 .card p{font-size:14px;color:#8a6f52;margin-bottom:18px}
 .card button{background:linear-gradient(180deg,#e89b4d,#d97f2b);color:#fff;border:1px solid #b96a1e;border-radius:12px;padding:11px 20px;font-size:16px;font-weight:600;cursor:pointer;margin:0 4px;box-shadow:0 4px 8px rgba(180,110,40,.4),inset 0 1px 0 rgba(255,255,255,.5)}
 .card button.ghost{background:linear-gradient(180deg,#fffaf0,#f3e4c8);color:#7a5a34;border-color:#ddc49c;box-shadow:0 3px 6px rgba(122,90,52,.25)}
+/* ---- v3 系统层：皮肤 / 主题（商店装备后由胶水代码切 body 属性） ---- */
+body[data-theme="walnut"] #drawer{background:repeating-linear-gradient(90deg,rgba(40,20,5,.18) 0 2px,transparent 2px 46px),repeating-linear-gradient(0deg,rgba(40,20,5,.10) 0 1px,transparent 1px 9px),linear-gradient(180deg,#6b4423,#4e3016 55%,#3a2210);border-color:#2e1a08}
+body[data-skin="embroidered"] #drawer .inner{background:radial-gradient(140% 120% at 30% 20%,rgba(255,255,255,.3),transparent 55%),repeating-linear-gradient(45deg,rgba(214,120,140,.14) 0 2px,transparent 2px 7px),repeating-linear-gradient(-45deg,rgba(214,120,140,.14) 0 2px,transparent 2px 7px),linear-gradient(180deg,#f2c9b8,#e8b39e)}
+body[data-skin="embroidered"] .item{border-color:#d4a017}
+#mg3Bar{width:100%;max-width:430px}
 </style>
 </head>
 <body>
 <h1>收纳抽屉</h1>
 <div class="sub">乱糟糟的抽屉，点三个一样的收走，收光抽屉神清气爽</div>
 <div id="hud"><span class="pill" id="levelLabel">第 1 关 · 卧室抽屉</span><span class="pill" id="countLabel">剩余 9 件</span><span class="pill">得分 <b id="scoreLabel">0</b></span><span class="btns"><button id="hintBtn">提示(3)</button> <button id="restartBtn" class="ghost">重玩</button></span></div>
+<!-- v3 系统层顶栏：金币 / 体力 / 商店 / 签到 / 排行 / 分享 / 广告 -->
+<div id="mg3Bar" class="mg3-topbar">
+  <span class="mg3-pill" id="mg3Coins">🪙 100</span>
+  <span class="mg3-pill" id="mg3Stamina">⚡ 10/10</span>
+  <button class="mg3-btn" id="mg3ShopBtn" title="商店">🛒</button>
+  <button class="mg3-btn" id="mg3CheckinBtn" title="每日签到">📅</button>
+  <button class="mg3-btn" id="mg3RankBtn" title="排行榜">🏆</button>
+  <button class="mg3-btn" id="mg3ShareBtn" title="分享">↗</button>
+</div>
 <div id="drawer"><div class="inner" id="inner"></div></div>
 <div id="boxWrap"><div class="label">收纳盒（满 7 件没凑够三同款就塞不下了）</div><div id="box"></div></div>
 <div id="tip">点一件能拿起来的东西，放进收纳盒</div>
-<div class="overlay" id="winOv"><div class="card"><h2>收干净啦！</h2><p id="winText">抽屉整整齐齐，神清气爽</p><button id="nextBtn">下一个抽屉</button><button id="replayBtn" class="ghost">再收一次</button></div></div>
+<div id="mg3Banner"></div>
+<div id="mg3Footer"></div>
+<div class="overlay" id="winOv"><div class="card"><h2>收干净啦！</h2><p id="winText">抽屉整整齐齐，神清气爽</p><button id="nextBtn">下一个抽屉</button><button id="replayBtn" class="ghost">再收一次</button><div style="margin-top:12px"><button class="mg3-btn" id="mg3WinAdBtn">▶ 看广告 +50 金币</button></div></div></div>
 <div class="overlay" id="failOv"><div class="card"><h2>盒子满了</h2><p>收纳盒塞满 7 件也没凑出三同款</p><button id="retryBtn">重新收这关</button></div></div>
 <script>
 const TYPES=[
@@ -97,7 +113,8 @@ const LEVELS=[
  {name:"工具箱",types:[6,7,8,1,2]},
  {name:"首饰盒",types:[9,10,11,3,4,5]},
  {name:"杂物抽屉",types:[0,3,6,9,1,4]}];
-const ZONES=[[100,80],[215,80],[330,80],[100,240],[215,240],[330,240]];
+// 分区按行交错排布：slice(0,n) 永远上下行都有，第一关也不只占上排
+const ZONES=[[100,80],[215,240],[330,80],[100,240],[215,80],[330,240]];
 let level=0,items=[],tray=[],status="playing",hints=3,score=0;
 const inner=document.getElementById("inner"),boxEl=document.getElementById("box"),
  levelLabel=document.getElementById("levelLabel"),countLabel=document.getElementById("countLabel"),
@@ -231,6 +248,74 @@ document.getElementById("replayBtn").addEventListener("click",loadLevel);
 document.getElementById("retryBtn").addEventListener("click",loadLevel);
 loadLevel();
 window.__game={get state(){return{level:level+1,itemsLeft:items.length,tray:[...tray],status,hints,score,clickable:items.filter(clickable).map(it=>({id:it.id,type:it.type,emoji:TYPES[it.type].emoji}))}}};
+</script>
+<!-- v3 共享系统层（相对路径引入） -->
+<script src="../systems.js"></script>
+<script>
+/* ---- v3 胶水代码（照抄 A 的接线，玩法逻辑、关卡数据逐字未动） ---- */
+(function(){
+var SYS=window.MG3Systems;
+if(!SYS){console.error('MG3Systems 未加载');return;}
+/* 皮肤/主题应用：商店装备后回调；幸运挂件=每赢一关多 +10 金币 */
+function applySkin(id){
+  document.body.dataset.skin=(id==='embroidered-mat')?'embroidered':'';
+  document.body.dataset.theme=(id==='walnut-drawer')?'walnut':'';
+  window.__mg3WinBonus=(id==='lucky-charm')?10:0;
+}
+SYS.init({
+  gameId:'e', gameName:'收纳抽屉',
+  theme:{primary:'#c98f5a',accent:'#a96f3e',dark:'#54371d',card:'#fffaf0',cardText:'#5b4632'},
+  shopItems:[
+    {id:'embroidered-mat',name:'绣花收纳垫皮肤',desc:'抽屉绒布内衬换成粉色绣花垫，物品描金边。',price:80},
+    {id:'walnut-drawer',name:'胡桃木抽屉主题',desc:'抽屉换成深色胡桃木，木纹更深沉。',price:150},
+    {id:'lucky-charm',name:'幸运挂件',desc:'装备后每赢一关多得 +10 金币。',price:200}
+  ],
+  onEquip:applySkin
+});
+SYS.ui.bindTopbar('mg3Coins','mg3Stamina');
+SYS.ads.renderBanner(document.getElementById('mg3Banner'));
+SYS.compliance.renderFooter(document.getElementById('mg3Footer'));
+document.getElementById('mg3ShopBtn').addEventListener('click',function(){SYS.ui.showShop();});
+document.getElementById('mg3CheckinBtn').addEventListener('click',function(){SYS.ui.showCheckin();});
+document.getElementById('mg3RankBtn').addEventListener('click',function(){SYS.ui.showLeaderboard();});
+document.getElementById('mg3ShareBtn').addEventListener('click',function(){SYS.share.doShare({title:'收纳抽屉 · 六个小游戏'});});
+document.getElementById('mg3WinAdBtn').addEventListener('click',function(){SYS.ads.showRewarded();});
+/* 体力：开一关扣 1（开局扣，不是胜利扣）。按关卡首次开局扣，重玩/重试同一关不重复扣。 */
+var chargedLevel=window.__game.state.level, failedThisAttempt=false;
+/* 扣费成功才放行当前关；体力为 0 时只弹提示、不盖住玩法区，看广告恢复后再扣费放行。 */
+function staminaReady(){
+  if(SYS.stamina.consume()){chargedLevel=window.__game.state.level;return true;}
+  return false;
+}
+if(!staminaReady()){SYS.ui.showStaminaModal(staminaReady);}
+var _render=window.render;
+window.render=function(){
+  var lvl=window.__game.state.level;
+  if(lvl!==chargedLevel){
+    if(SYS.stamina.consume()){chargedLevel=lvl;failedThisAttempt=false;}
+    else{SYS.ui.showStaminaModal(function(){if(staminaReady())_render();});return;} /* 体力不足：看广告恢复后自动开新关 */
+  }
+  _render();
+};
+/* 胜利钩子：赢关 +30，首尝试通关（完美）+20，幸运挂件 +10；记最佳成绩 */
+function onWin(){
+  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS;
+  if(!failedThisAttempt)gain+=SYS.constants.PERFECT_COINS;
+  gain+=bonus;
+  SYS.coins.add(gain,'通关奖励');
+  SYS.best.record({level:st.level,score:st.level*100});
+  SYS.ui.toast('通关！+'+gain+' 金币'+(!failedThisAttempt?'（含完美 +20）':'')+(bonus?'（幸运挂件 +'+bonus+'）':''));
+}
+new MutationObserver(function(){
+  if(document.getElementById('winOv').classList.contains('show'))onWin();
+}).observe(document.getElementById('winOv'),{attributes:true,attributeFilter:['class']});
+new MutationObserver(function(){
+  if(document.getElementById('failOv').classList.contains('show'))failedThisAttempt=true;
+}).observe(document.getElementById('failOv'),{attributes:true,attributeFilter:['class']});
+/* 首次启动：合规横条（不弹窗）→ 当日签到每天最多自动弹一次 */
+SYS.compliance.showIfNeeded(function(){SYS.checkin.maybeAutoShow();});
+window.__mg3={sys:SYS};
+})();
 </script>
 </body>
 </html>

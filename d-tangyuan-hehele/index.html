@@ -36,6 +36,11 @@ canvas{display:block;width:320px;height:480px;border-radius:18px;border:4px soli
 .card h2{font-size:22px;margin-bottom:8px;color:#8a4b12}
 .card p{font-size:14px;color:#7a5b3a;margin-bottom:18px}
 .card button{background:linear-gradient(180deg,#ffb03a,#e67e22);color:#fff;border:none;border-radius:999px;padding:11px 24px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 4px 12px rgba(230,126,34,.5)}
+/* ---- v3 系统层：皮肤 / 主题（商店装备后由胶水代码切 body 属性；仅表现层） ---- */
+body[data-skin="gold"] canvas{border-color:#d9a400;box-shadow:0 0 18px rgba(255,217,59,.55)}
+body[data-theme="lantern"] #wrap{filter:drop-shadow(0 0 22px rgba(255,150,50,.45))}
+body[data-theme="lantern"] #tip{color:#ffd76a}
+#mg3Bar{width:100%;max-width:380px}
 </style>
 </head>
 <body>
@@ -44,16 +49,29 @@ canvas{display:block;width:320px;height:480px;border-radius:18px;border:4px soli
 <div id="hud">
   <span class="pill">分数 <b id="scoreLabel">0</b></span>
   <span class="pill">最高 <b id="bestLabel">0</b></span>
+  <span class="pill">剩余 <b id="leftLabel">60</b></span>
   <span class="pill" id="nextChip">下一个 <i id="nextDot"></i><span id="nextName">芝麻</span></span>
   <button id="restartBtn">↻ 重玩</button>
+</div>
+<!-- v3 系统层顶栏：金币 / 体力 / 商店 / 签到 / 排行 / 分享 / 广告 -->
+<div id="mg3Bar" class="mg3-topbar">
+  <span class="mg3-pill" id="mg3Coins">🪙 100</span>
+  <span class="mg3-pill" id="mg3Stamina">⚡ 10/10</span>
+  <button class="mg3-btn" id="mg3ShopBtn" title="商店">🛒</button>
+  <button class="mg3-btn" id="mg3CheckinBtn" title="每日签到">📅</button>
+  <button class="mg3-btn" id="mg3RankBtn" title="排行榜">🏆</button>
+  <button class="mg3-btn" id="mg3ShareBtn" title="分享">↗</button>
 </div>
 <div id="wrap"><canvas id="cv" width="320" height="480"></canvas></div>
 <div id="tip">点屏幕掉汤圆，别堆过顶上的红线</div>
 <div id="tiers"></div>
-<div class="overlay" id="overOv"><div class="card"><h2>堆到顶啦</h2><p id="overText">本局分数 0</p><button id="againBtn">再来一局</button></div></div>
+<div id="mg3Banner"></div>
+<div id="mg3Footer"></div>
+<div class="overlay" id="overOv"><div class="card"><h2>堆到顶啦</h2><p id="overText">本局分数 0</p><button id="againBtn">再来一局</button><div style="margin-top:12px"><button class="mg3-btn" id="mg3WinAdBtn">▶ 看广告 +50 金币</button></div></div></div>
 <script>
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 const W=320,H=480,LINE_Y=140,GRAV=1500;
+const MAX_DROPS=60; // 一局最多掉 60 颗汤圆：步数上限，到点结算（自娱自乐版失败条件）
 const TIERS=[
  {name:"芝麻",r:14,color:"#f7f1de",edge:"#d8c9a3",txt:"芝麻",score:1},
  {name:"花生",r:20,color:"#f6d8a8",edge:"#d9a75f",txt:"花生",score:3},
@@ -62,15 +80,15 @@ const TIERS=[
  {name:"黑芝麻",r:55,color:"#5b5b6b",edge:"#3a3a48",txt:"黑芝麻",score:15},
  {name:"汤圆王",r:77,color:"#ffd93b",edge:"#d9a400",txt:"汤圆王",score:25}];
 let balls=[],score=0,best=0,status="playing",
-    nextTier=randNext(),aimX=W/2,cool=0,overTimer=0;
+    nextTier=randNext(),aimX=W/2,cool=0,overTimer=0,dropsLeft=MAX_DROPS,endTimer=0;
 try{best=+(localStorage.getItem("ty_best")||0)}catch(e){}
 const scoreLabel=document.getElementById("scoreLabel"),bestLabel=document.getElementById("bestLabel"),
- tip=document.getElementById("tip");
+ tip=document.getElementById("tip"),leftLabel=document.getElementById("leftLabel");
 const nextDot=document.getElementById("nextDot"),nextName=document.getElementById("nextName");
 // 图鉴：每档一个彩色糯米点
 document.getElementById("tiers").innerHTML=TIERS.map(t=>'<span><i style="background:'+t.color+'"></i>'+t.name+"</span>").join("");
 function randNext(){return Math.floor(Math.random()*3)}
-function updateHud(){scoreLabel.textContent=score;bestLabel.textContent=best;const t=TIERS[nextTier];nextDot.style.background=t.color;nextDot.style.borderColor=t.edge;nextName.textContent=t.name;}
+function updateHud(){scoreLabel.textContent=score;bestLabel.textContent=best;leftLabel.textContent=dropsLeft;const t=TIERS[nextTier];nextDot.style.background=t.color;nextDot.style.borderColor=t.edge;nextName.textContent=t.name;}
 
 /* ---------- WebAudio 音效（内联，无外链） ---------- */
 let AC=null;
@@ -108,7 +126,8 @@ function updateFx(dt){
 }
 
 function drop(x){
- if(status!=="playing"||cool>0)return;
+ if(status!=="playing"||cool>0||dropsLeft<=0)return;
+ dropsLeft--;
  const t=TIERS[nextTier];
  balls.push({x:Math.max(t.r+2,Math.min(W-t.r-2,x)),y:t.r+8,vx:0,vy:0,r:t.r,tier:nextTier,over:0,sq:0,born:performance.now(),warned:false});
  nextTier=randNext();cool=0.45;sfxDrop();updateHud();
@@ -168,6 +187,8 @@ function step(dt){
   else{b.over=0;b.warned=false;}
  }
  if(anyOver&&status==="playing"){status="over";shake=10;sfxOver();document.getElementById("overText").textContent="本局分数 "+score+"，最高 "+best;document.getElementById("overOv").classList.add("show");}
+ // 步数上限：汤圆掉完后 1.2 秒结算（顶线规则仍在，先堆过线先结算）
+ if(dropsLeft<=0&&status==="playing"){endTimer+=dt;if(endTimer>1.2){status="over";shake=10;sfxOver();document.querySelector("#overOv h2").textContent="汤圆掉完了";document.getElementById("overText").textContent="本局分数 "+score+"，最高 "+best;document.getElementById("overOv").classList.add("show");}}
 }
 
 /* ---------- 渲染：夜市木碗场景 ---------- */
@@ -230,6 +251,9 @@ function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,
 
 function drawBall(b,now){
  const t=TIERS[b.tier],r=b.r;
+ // v3 金汤圆皮肤（仅表现层）：装备后非汤圆王的汤圆染成金色，物理/分数不动
+ var goldSkin=document.body.dataset.skin==='gold';
+ var mid=(goldSkin&&b.tier<5)?'#ffd93b':t.color;
  let sx=1,sy=1;
  const sp=Math.hypot(b.vx||0,b.vy||0);
  if((b.sq||0)>0){sx=1+0.12*b.sq;sy=1-0.12*b.sq;}
@@ -239,7 +263,7 @@ function drawBall(b,now){
  ctx.save();ctx.translate(b.x,b.y);ctx.scale(sx*pop,sy*pop);
  // 球体：径向渐变高光
  const g=ctx.createRadialGradient(-r*0.35,-r*0.4,r*0.15,0,0,r*1.05);
- g.addColorStop(0,"#ffffff");g.addColorStop(0.28,t.color);g.addColorStop(0.85,t.color);g.addColorStop(1,t.edge);
+ g.addColorStop(0,"#ffffff");g.addColorStop(0.28,mid);g.addColorStop(0.85,mid);g.addColorStop(1,t.edge);
  ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
  // 底部阴影带
  ctx.save();ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.clip();
@@ -350,13 +374,79 @@ function loop(now){
 }
 function restart(){
  balls=[];score=0;status="playing";nextTier=randNext();overTimer=0;parts=[];floats=[];shake=0;
+ dropsLeft=MAX_DROPS;endTimer=0;
  document.getElementById("overOv").classList.remove("show");
- tip.textContent="点屏幕掉汤圆，别堆过顶上的红线";updateHud();
+ document.querySelector("#overOv h2").textContent="堆到顶啦";
+ tip.textContent="一局 60 颗汤圆，点屏幕掉汤圆，别堆过顶上的红线";updateHud();
 }
 document.getElementById("restartBtn").addEventListener("click",restart);
 document.getElementById("againBtn").addEventListener("click",restart);
 updateHud();requestAnimationFrame(loop);
 window.__game={get state(){return{score,best,balls:balls.length,status,nextTier}},drop:(x)=>{aimX=x;drop(x)}};
+</script>
+<!-- v3 共享系统层（相对路径引入） -->
+<script src="../systems.js"></script>
+<script>
+/* ---- v3 胶水代码（照 A 的接线方式，玩法逻辑、物理参数逐字未动） ---- */
+(function(){
+var SYS=window.MG3Systems;
+if(!SYS){console.error('MG3Systems 未加载');return;}
+/* 皮肤/主题应用：商店装备后回调；福气勺子=每局结算多 +10 金币 */
+function applySkin(id){
+  document.body.dataset.skin=(id==='gold-tangyuan')?'gold':'';
+  document.body.dataset.theme=(id==='lantern-night')?'lantern':'';
+  window.__mg3WinBonus=(id==='lucky-spoon')?10:0;
+}
+SYS.init({
+  gameId:'d', gameName:'汤圆合合乐',
+  theme:{primary:'#ffb03a',accent:'#e67e22',dark:'#2a1408',card:'#fff8ea',cardText:'#333'},
+  shopItems:[
+    {id:'gold-tangyuan',name:'金汤圆皮肤',desc:'汤圆全部变成金色，颗颗闪闪发光。',price:80},
+    {id:'lantern-night',name:'暖夜灯笼主题',desc:'汤圆碗外多一圈暖夜灯笼光晕，夜市氛围更浓。',price:150},
+    {id:'lucky-spoon',name:'福气勺子',desc:'装备后每局结算多得 +10 金币。',price:200}
+  ],
+  onEquip:applySkin
+});
+SYS.ui.bindTopbar('mg3Coins','mg3Stamina');
+SYS.ads.renderBanner(document.getElementById('mg3Banner'));
+SYS.compliance.renderFooter(document.getElementById('mg3Footer'));
+document.getElementById('mg3ShopBtn').addEventListener('click',function(){SYS.ui.showShop();});
+document.getElementById('mg3CheckinBtn').addEventListener('click',function(){SYS.ui.showCheckin();});
+document.getElementById('mg3RankBtn').addEventListener('click',function(){SYS.ui.showLeaderboard();});
+document.getElementById('mg3ShareBtn').addEventListener('click',function(){SYS.share.doShare({title:'汤圆合合乐 · 六个小游戏'});});
+document.getElementById('mg3WinAdBtn').addEventListener('click',function(){SYS.ads.showRewarded();});
+/* 体力：开一局扣 1（开局扣，不是结算扣）。体力为 0 时只弹提示、不盖住玩法区，看广告恢复后再扣费放行。 */
+var settledThisGame=false;
+function staminaReady(){
+  if(SYS.stamina.consume()){return true;}
+  return false;
+}
+if(!staminaReady()){SYS.ui.showStaminaModal(staminaReady);}
+/* 包 restart：原 restart 已被“重玩 / 再来一局”两个按钮直接绑定（捕获的是旧函数引用），
+   只改 window.restart 拦不住按钮，所以先解绑旧引用、再绑包装后的 restart。 */
+var _restart=window.restart;
+window.restart=function(){
+  if(!SYS.stamina.consume()){SYS.ui.showStaminaModal(staminaReady);return;}
+  settledThisGame=false;
+  _restart();
+};
+document.getElementById('restartBtn').removeEventListener('click',_restart);
+document.getElementById('restartBtn').addEventListener('click',window.restart);
+document.getElementById('againBtn').removeEventListener('click',_restart);
+document.getElementById('againBtn').addEventListener('click',window.restart);
+/* 结算钩子：每局结算 +30，破个人最高分（新纪录）再 +20，福气勺子再 +10；记最佳成绩 */
+new MutationObserver(function(){
+  if(!document.getElementById('overOv').classList.contains('show'))return;
+  if(settledThisGame)return;settledThisGame=true;
+  var st=window.__game.state, r=SYS.best.record({level:1,score:st.score});
+  var gain=SYS.constants.WIN_COINS+(r.isNew?SYS.constants.PERFECT_COINS:0)+(window.__mg3WinBonus||0);
+  SYS.coins.add(gain,'结算奖励');
+  SYS.ui.toast('结算！+'+gain+' 金币'+(r.isNew?'（新纪录 +20）':'')+((window.__mg3WinBonus||0)?'（福气勺子 +'+window.__mg3WinBonus+'）':''));
+}).observe(document.getElementById('overOv'),{attributes:true,attributeFilter:['class']});
+/* 首次启动：合规横条（不弹窗）→ 当日签到每天最多自动弹一次 */
+SYS.compliance.showIfNeeded(function(){SYS.checkin.maybeAutoShow();});
+window.__mg3={sys:SYS};
+})();
 </script>
 </body>
 </html>

@@ -45,16 +45,34 @@ h1 svg{width:34px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 .card p{font-size:14px;color:#666;margin-bottom:16px}
 .card button{background:linear-gradient(180deg,#ff9a3d,#e67e22);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 3px 8px rgba(230,126,34,.4)}
 .card button.ghost{background:#e8ecf1;color:#555;box-shadow:none}
+/* ---- v3 系统层：皮肤 / 主题（商店装备后由胶水代码切 body 属性） ---- */
+body[data-skin="gold"] .car.red svg rect:nth-of-type(1){fill:#f2c200}
+body[data-skin="gold"] .car.red svg rect:nth-of-type(2){fill:#ffe27a}
+body[data-skin="gold"] .car.red svg rect:nth-of-type(3){fill:#b8900a}
+body[data-theme="night"]{background:radial-gradient(120% 55% at 50% 0%,#1a2436 0%,#0d1420 55%,#060a12 100%)}
+body[data-theme="night"] #board{background-color:#0e1622;border-color:#0a0f18}
+#mg3Bar{width:100%;max-width:430px}
 </style>
 </head>
 <body>
 <h1><svg viewBox="0 0 34 22" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="6" width="32" height="11" rx="4" fill="#e5322b"/><rect x="7" y="8" width="9" height="6" rx="2" fill="#22303f"/><rect x="19" y="8" width="8" height="6" rx="2" fill="#22303f"/><rect x="31" y="10" width="2" height="4" rx="1" fill="#fff6c9"/><circle cx="9" cy="18" r="3.4" fill="#14161a"/><circle cx="9" cy="18" r="1.5" fill="#c9ced6"/><circle cx="25" cy="18" r="3.4" fill="#14161a"/><circle cx="25" cy="18" r="1.5" fill="#c9ced6"/></svg>挪车大师</h1>
 <div class="sub">停车场堵死了，拖动车辆让路，把红车开出右边的红门</div>
 <div id="hud"><span class="pill" id="levelLabel">第 1 关</span><span class="pill" id="moveLabel">步数 0</span><button id="restartBtn">↻ 重玩</button></div>
+<!-- v3 系统层顶栏：金币 / 体力 / 商店 / 签到 / 排行 / 分享 / 广告 -->
+<div id="mg3Bar" class="mg3-topbar">
+  <span class="mg3-pill" id="mg3Coins">🪙 100</span>
+  <span class="mg3-pill" id="mg3Stamina">⚡ 10/10</span>
+  <button class="mg3-btn" id="mg3ShopBtn" title="商店">🛒</button>
+  <button class="mg3-btn" id="mg3CheckinBtn" title="每日签到">📅</button>
+  <button class="mg3-btn" id="mg3RankBtn" title="排行榜">🏆</button>
+  <button class="mg3-btn" id="mg3ShareBtn" title="分享">↗</button>
+</div>
 <div id="board"><div class="gate" id="gateRed"></div><div class="gate" id="gateBlue"></div></div>
 <div id="tip">点一辆车选中，再点它那行/那列的空格子，就能滑过去；也可以直接拖</div>
 <div id="legend"><span class="dot" style="background:#e5322b"></span>红车 → 右边红门　·　<span class="dot" style="background:#2b7fd4"></span>蓝车 → 顶上蓝门（L4/L5）</div>
-<div class="overlay" id="winOv"><div class="card"><div class="badge">✓</div><div class="stars">★★★</div><h2>开出来啦！</h2><p id="winText">红车开出停车场</p><button id="nextBtn">下一关 →</button><button class="ghost" id="replayBtn">再玩一次</button></div></div>
+<div id="mg3Banner"></div>
+<div id="mg3Footer"></div>
+<div class="overlay" id="winOv"><div class="card"><div class="badge">✓</div><div class="stars">★★★</div><h2>开出来啦！</h2><p id="winText">红车开出停车场</p><button id="nextBtn">下一关 →</button><button class="ghost" id="replayBtn">再玩一次</button><div style="margin-top:12px"><button class="mg3-btn" id="mg3WinAdBtn">▶ 看广告 +50 金币</button></div></div></div>
 <script>
 const CELL=54,N=6;
 const LEVELS=[
@@ -299,6 +317,71 @@ document.getElementById("nextBtn").addEventListener("click",()=>{level=Math.min(
 document.getElementById("replayBtn").addEventListener("click",loadLevel);
 loadLevel();
 window.__game={get state(){return{level:level+1,cars:clone(cars),selected,moves,status,blue:LEVELS[level].blue}}};
+</script>
+<!-- v3 共享系统层（相对路径引入） -->
+<script src="../systems.js"></script>
+<script>
+/* ---- v3 胶水代码（约 10 行核心 + 钩子，玩法逻辑、关卡数据逐字未动） ---- */
+(function(){
+var SYS=window.MG3Systems;
+if(!SYS){console.error('MG3Systems 未加载');return;}
+/* 皮肤/主题应用：商店装备后回调；幸运车钥匙=每赢一关多 +10 金币 */
+function applySkin(id){
+  document.body.dataset.skin=(id==='gold-paint')?'gold':'';
+  document.body.dataset.theme=(id==='night-lot')?'night':'';
+  window.__mg3WinBonus=(id==='lucky-key')?10:0;
+}
+SYS.init({
+  gameId:'c', gameName:'挪车大师',
+  theme:{primary:'#e67e22',accent:'#c85a17',dark:'#16202f',card:'#f2f4f7',cardText:'#333'},
+  shopItems:[
+    {id:'gold-paint',name:'鎏金车漆',desc:'红车喷上鎏金车漆，金光闪闪开出停车场。',price:80},
+    {id:'night-lot',name:'夜色停车场',desc:'停车场换成深夜主题，灯光更冷、夜色更浓。',price:150},
+    {id:'lucky-key',name:'幸运车钥匙',desc:'装备后每赢一关多得 +10 金币。',price:200}
+  ],
+  onEquip:applySkin
+});
+SYS.ui.bindTopbar('mg3Coins','mg3Stamina');
+SYS.ads.renderBanner(document.getElementById('mg3Banner'));
+SYS.compliance.renderFooter(document.getElementById('mg3Footer'));
+document.getElementById('mg3ShopBtn').addEventListener('click',function(){SYS.ui.showShop();});
+document.getElementById('mg3CheckinBtn').addEventListener('click',function(){SYS.ui.showCheckin();});
+document.getElementById('mg3RankBtn').addEventListener('click',function(){SYS.ui.showLeaderboard();});
+document.getElementById('mg3ShareBtn').addEventListener('click',function(){SYS.share.doShare({title:'挪车大师 · 六个小游戏'});});
+document.getElementById('mg3WinAdBtn').addEventListener('click',function(){SYS.ads.showRewarded();});
+/* 体力：开一关扣 1（开局扣，不是胜利扣）。按关卡首次开局扣，重玩/重试同一关不重复扣。 */
+var chargedLevel=window.__game.state.level, failedThisAttempt=false;
+/* 扣费成功才放行当前关；体力为 0 时只弹提示、不盖住玩法区，看广告恢复后再扣费放行。 */
+function staminaReady(){
+  if(SYS.stamina.consume()){chargedLevel=window.__game.state.level;return true;}
+  return false;
+}
+if(!staminaReady()){SYS.ui.showStaminaModal(staminaReady);}
+var _render=window.render;
+window.render=function(){
+  var lvl=window.__game.state.level;
+  if(lvl!==chargedLevel){
+    if(SYS.stamina.consume()){chargedLevel=lvl;failedThisAttempt=false;}
+    else{SYS.ui.showStaminaModal(function(){if(staminaReady())_render();});return;} /* 体力不足：看广告恢复后自动开新关 */
+  }
+  _render();
+};
+/* 胜利钩子：赢关 +30，C 无失败弹窗、卡住可撤销或重玩，默认完美 +20；幸运车钥匙 +10；记最佳成绩 */
+function onWin(){
+  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS;
+  if(!failedThisAttempt)gain+=SYS.constants.PERFECT_COINS;
+  gain+=bonus;
+  SYS.coins.add(gain,'通关奖励');
+  SYS.best.record({level:st.level,score:st.level*100});
+  SYS.ui.toast('通关！+'+gain+' 金币'+(!failedThisAttempt?'（含完美 +20）':'')+(bonus?'（幸运车钥匙 +'+bonus+'）':''));
+}
+new MutationObserver(function(){
+  if(document.getElementById('winOv').classList.contains('show'))onWin();
+}).observe(document.getElementById('winOv'),{attributes:true,attributeFilter:['class']});
+/* 首次启动：合规横条（不弹窗）→ 当日签到每天最多自动弹一次 */
+SYS.compliance.showIfNeeded(function(){SYS.checkin.maybeAutoShow();});
+window.__mg3={sys:SYS};
+})();
 </script>
 </body>
 </html>

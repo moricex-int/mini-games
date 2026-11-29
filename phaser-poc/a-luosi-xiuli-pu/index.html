@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>螺丝修理铺 · Phaser 抖音小游戏概念验证（浏览器测试壳）</title>
+<style>
+  html,body{margin:0;padding:0;background:#1a120a;height:100%;overflow:hidden}
+  #game{width:420px;height:800px;margin:0 auto;position:relative}
+  #game canvas{display:block}
+  #note{position:fixed;left:8px;bottom:8px;color:#8a7a5a;font-size:11px;font-family:sans-serif;z-index:10}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="note">Phaser 3.90 抖音小游戏概念验证 · 浏览器测试壳（tt 为模拟实现，真机走真 tt）</div>
+<script>
+  // 收集页面错误，供 Playwright 断言“入口无报错”
+  window.__shellErrors = [];
+  window.addEventListener('error', function (e) {
+    window.__shellErrors.push(String((e && e.message) || e));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    window.__shellErrors.push('unhandledrejection: ' + String((e && e.reason) || e));
+  });
+</script>
+<script src="js/phaser.min.js"></script>
+<script src="js/tt-adapter.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // 与抖音小游戏 game.js → app.js 完全相同的启动调用，只是 Phaser 来自 <script> 全局
+  LuosiGame.boot(Phaser);
+</script>
+</body>
+</html>

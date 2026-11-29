@@ -23,15 +23,34 @@ canvas{display:block;width:360px;height:520px;background:linear-gradient(180deg,
 .card p{font-size:14px;color:#7a6a5a;margin-bottom:18px}
 .card button{background:linear-gradient(180deg,#ff9a4d,#ff6a35);color:#fff;border:none;border-radius:12px;padding:11px 20px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 4px 12px rgba(255,106,53,.4)}
 .card button:active{transform:translateY(1px)}
+/* ---- v3 系统层：皮肤 / 主题（商店装备后由胶水代码切 body 属性） ---- */
+body[data-theme="neon"] canvas{box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 0 4px rgba(0,255,220,.35),0 0 28px rgba(255,0,180,.45)}
+body[data-theme="neon"] #tip{color:#b8fff1;border-color:rgba(0,255,220,.4)}
+body[data-theme="neon"] h1{background:linear-gradient(90deg,#37f2d4,#ff5ad0,#ffd23e);-webkit-background-clip:text;background-clip:text}
+body[data-skin="moon"]{background:linear-gradient(180deg,#050914 0%,#0d1b3d 55%,#1c2f55 100%)}
+body[data-skin="moon"] .sub{color:#b8c8ea}
+body[data-skin="moon"] #tip{color:#dfe8ff}
+#mg3Bar{width:100%;max-width:380px}
 </style>
 </head>
 <body>
 <h1>楼顶跳跳跳</h1>
 <div class="sub">按住蓄力，松手跳到下一栋楼顶，别掉下去</div>
 <div id="hud"><span id="levelLabel">第 1 关 · 目标 5 栋</span><span id="scoreLabel">已跳 0 栋</span><span id="bestLabel">最高 0</span><button id="restartBtn">重玩</button></div>
+<!-- v3 系统层顶栏：金币 / 体力 / 商店 / 签到 / 排行 / 分享 / 广告 -->
+<div id="mg3Bar" class="mg3-topbar">
+  <span class="mg3-pill" id="mg3Coins">🪙 100</span>
+  <span class="mg3-pill" id="mg3Stamina">⚡ 10/10</span>
+  <button class="mg3-btn" id="mg3ShopBtn" title="商店">🛒</button>
+  <button class="mg3-btn" id="mg3CheckinBtn" title="每日签到">📅</button>
+  <button class="mg3-btn" id="mg3RankBtn" title="排行榜">🏆</button>
+  <button class="mg3-btn" id="mg3ShareBtn" title="分享">↗</button>
+</div>
 <div id="wrap"><canvas id="cv" width="360" height="520"></canvas></div>
 <div id="tip">按住屏幕蓄力，松手起跳，落到楼顶中央是完美</div>
-<div class="overlay" id="winOv"><div class="card"><h2>过关！</h2><p id="winText">连跳 5 栋楼</p><button id="nextBtn">下一关 →</button><button id="replayBtn">再跳一次</button></div></div>
+<div id="mg3Banner"></div>
+<div id="mg3Footer"></div>
+<div class="overlay" id="winOv"><div class="card"><h2>过关！</h2><p id="winText">连跳 5 栋楼</p><button id="nextBtn">下一关 →</button><button id="replayBtn">再跳一次</button><div style="margin-top:12px"><button class="mg3-btn" id="mg3WinAdBtn">▶ 看广告 +50 金币</button></div></div></div>
 <div class="overlay" id="overOv"><div class="card"><h2>掉下去了</h2><p id="overText">跳了 0 栋楼</p><button id="againBtn">再跳一次</button></div></div>
 <script>
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
@@ -403,6 +422,86 @@ window.__game={get state(){return{level:level+1,target:TARGETS[level],score,best
   cur:curIdx,buildings:buildings.slice(0,8).map(b=>({x:Math.round(b.x),w:Math.round(b.w)})),
   power:+power.toFixed(2)}},
   jumpDist:(p)=>jumpDist(p)};
+</script>
+<!-- v3 共享系统层（相对路径引入） -->
+<script src="../systems.js"></script>
+<script>
+/* ---- v3 胶水代码（玩法逻辑、关卡数据、跳跃公式与判定逐字未动） ---- */
+(function(){
+var SYS=window.MG3Systems;
+if(!SYS){console.error('MG3Systems 未加载');return;}
+/* 皮肤/主题应用：商店装备后回调；幸运运动鞋=每赢一关多 +10 金币 */
+function applySkin(id){
+  document.body.dataset.theme=(id==='neon-roof')?'neon':'';
+  document.body.dataset.skin=(id==='moon-night')?'moon':'';
+  window.__mg3WinBonus=(id==='lucky-shoes')?10:0;
+}
+SYS.init({
+  gameId:'f', gameName:'楼顶跳跳跳',
+  theme:{primary:'#ff9a4d',accent:'#ff6a35',dark:'#2e1a4e',card:'#fffdf8',cardText:'#333'},
+  shopItems:[
+    {id:'neon-roof',name:'霓虹楼顶主题',desc:'楼顶描上霓虹光边，夜色里更亮眼。',price:80},
+    {id:'moon-night',name:'月夜皮肤',desc:'整个夜空换成深蓝月夜，小人影子更清晰。',price:150},
+    {id:'lucky-shoes',name:'幸运运动鞋',desc:'装备后每赢一关多得 +10 金币。',price:200}
+  ],
+  onEquip:applySkin
+});
+SYS.ui.bindTopbar('mg3Coins','mg3Stamina');
+SYS.ads.renderBanner(document.getElementById('mg3Banner'));
+SYS.compliance.renderFooter(document.getElementById('mg3Footer'));
+document.getElementById('mg3ShopBtn').addEventListener('click',function(){SYS.ui.showShop();});
+document.getElementById('mg3CheckinBtn').addEventListener('click',function(){SYS.ui.showCheckin();});
+document.getElementById('mg3RankBtn').addEventListener('click',function(){SYS.ui.showLeaderboard();});
+document.getElementById('mg3ShareBtn').addEventListener('click',function(){SYS.share.doShare({title:'楼顶跳跳跳 · 六个小游戏'});});
+document.getElementById('mg3WinAdBtn').addEventListener('click',function(){SYS.ads.showRewarded();});
+/* 完美落点计数：监听计分牌文本变化（+2=完美落点，+1=普通落点），只统计本关本尝试 */
+var perfectCount=0,jumpsMade=0,lastScore=0;
+function resetAttempt(){perfectCount=0;jumpsMade=0;lastScore=0;}
+new MutationObserver(function(){
+  var m=/(\d+)/.exec(document.getElementById('scoreLabel').textContent||'');
+  var s=m?+m[1]:0;
+  if(s>lastScore){var d=s-lastScore;if(d===2)perfectCount++;jumpsMade++;}
+  lastScore=s;
+}).observe(document.getElementById('scoreLabel'),{childList:true,characterData:true,subtree:true});
+/* 体力：开一关扣 1（开局扣，不是胜利扣）。按关卡首次开局扣，重玩/重试同一关不重复扣。 */
+var chargedLevel=window.__game.state.level;
+/* 扣费成功才放行当前关；体力为 0 时只弹提示、不盖住玩法区，看广告恢复后再扣费放行。 */
+function staminaReady(){
+  if(SYS.stamina.consume()){chargedLevel=window.__game.state.level;return true;}
+  return false;
+}
+if(!staminaReady()){SYS.ui.showStaminaModal(staminaReady);}
+/* F 的 loadLevel() 无参数（按钮直接调 loadLevel()，关卡切换靠外层先改 level 再调它）：
+   指南模板里的 lvl 参数在此处恒为 undefined，必须用当前 state.level 当目标关，
+   否则每次重玩都会误判成“新关”重复扣体力。 */
+var _loadLevel=window.loadLevel;
+window.loadLevel=function(lvl){
+  var target=(typeof lvl==='number')?lvl:window.__game.state.level;
+  if(target!==chargedLevel){
+    if(SYS.stamina.consume()){chargedLevel=target;resetAttempt();}
+    else{SYS.ui.showStaminaModal(function(){if(staminaReady()){resetAttempt();_loadLevel();}});return;}
+  } else {
+    resetAttempt();
+  }
+  _loadLevel();
+};
+/* 胜利钩子：赢关 +30；完美奖励按落点完美比例折算（完美落点数 ÷ 总落点数 × 20，四舍五入，全完美得满 20）；幸运运动鞋 +10；记最佳成绩 */
+function onWin(){
+  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS;
+  var perfectBonus=jumpsMade>0?Math.round(SYS.constants.PERFECT_COINS*perfectCount/jumpsMade):0;
+  gain+=perfectBonus+bonus;
+  SYS.coins.add(gain,'通关奖励');
+  SYS.best.record({level:st.level,score:st.score});
+  SYS.ui.toast('通关！+'+gain+' 金币'+(perfectBonus?'（完美落点 +'+perfectBonus+'）':'')+(bonus?'（幸运运动鞋 +'+bonus+'）':''));
+  window.__mg3Perfect={perfect:perfectCount,jumps:jumpsMade,bonus:perfectBonus};
+}
+new MutationObserver(function(){
+  if(document.getElementById('winOv').classList.contains('show'))onWin();
+}).observe(document.getElementById('winOv'),{attributes:true,attributeFilter:['class']});
+/* 首次启动：合规横条（不弹窗）→ 当日签到每天最多自动弹一次 */
+SYS.compliance.showIfNeeded(function(){SYS.checkin.maybeAutoShow();});
+window.__mg3={sys:SYS};
+})();
 </script>
 </body>
 </html>

@@ -139,6 +139,13 @@ body{
 .card button{padding:11px 20px;font-size:15px}
 .stars{font-size:0;letter-spacing:6px;margin-bottom:4px}
 .stars i{display:inline-block;width:26px;height:26px;background:linear-gradient(180deg,#ffe066,#f5a623);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+/* ---- v3 系统层：皮肤 / 主题（商店装备后由胶水代码切 body 属性） ---- */
+body[data-skin="pearl"] .cup svg{filter:drop-shadow(0 0 10px rgba(255,240,200,.95)) drop-shadow(0 5px 5px rgba(90,58,32,.28))}
+body[data-skin="pearl"] .cup svg rect[fill="#ff7fa5"]{fill:#ffd700}
+body[data-skin="pearl"] .cup svg rect[fill="#d98aa5"]{fill:#e8c96a}
+body[data-theme="sakura"] .shop-sign{background:linear-gradient(180deg,#c97a9e 0%,#a85478 55%,#8f3f60 100%);border-color:#e8a8c0}
+body[data-theme="sakura"]{background:radial-gradient(120% 60% at 50% -10%, #fff0f5 0%, rgba(255,240,245,0) 60%),linear-gradient(180deg,#fdeef3 0%,#fbdcea 55%,#f6c3da 100%)}
+#mg3Bar{width:100%;max-width:430px}
 </style>
 </head>
 <body>
@@ -148,9 +155,20 @@ body{
   <div class="awning"></div>
 </header>
 <div id="hud"><span class="pill" id="levelLabel">第 1 关</span><span class="pill" id="moveLabel">步数 0</span><span class="btns"><button id="undoBtn">↩ 撤销</button> <button id="restartBtn">↻ 重玩</button></span></div>
+<!-- v3 系统层顶栏：金币 / 体力 / 商店 / 签到 / 排行 / 分享 / 广告 -->
+<div id="mg3Bar" class="mg3-topbar">
+  <span class="mg3-pill" id="mg3Coins">🪙 100</span>
+  <span class="mg3-pill" id="mg3Stamina">⚡ 10/10</span>
+  <button class="mg3-btn" id="mg3ShopBtn" title="商店">🛒</button>
+  <button class="mg3-btn" id="mg3CheckinBtn" title="每日签到">📅</button>
+  <button class="mg3-btn" id="mg3RankBtn" title="排行榜">🏆</button>
+  <button class="mg3-btn" id="mg3ShareBtn" title="分享">↗</button>
+</div>
 <div id="stage"><div id="fx"></div><div id="cups"></div><div class="counter"></div></div>
 <div id="tip">先点一杯奶茶，再点要倒进的那杯</div>
 <div id="legend"></div>
+<div id="mg3Banner"></div>
+<div id="mg3Footer"></div>
 <footer class="shop-foot"><div class="mini-cups">
 <svg width="20" height="26" viewBox="0 0 26 30"><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#e2574c"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#ff8fb3" stroke="#fff3da" stroke-width="1.2"/></svg>
 <svg width="24" height="31" viewBox="0 0 26 30"><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#f5a623"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#a8c686" stroke="#fff3da" stroke-width="1.2"/><circle cx="11" cy="25" r="1.6" fill="#3a2415"/><circle cx="16" cy="25.5" r="1.6" fill="#3a2415"/></svg>
@@ -165,7 +183,7 @@ body{
 <linearGradient id="lg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0aa6e"/><stop offset="1" stop-color="#8a5a2b"/></linearGradient>
 <linearGradient id="lg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe082"/><stop offset="1" stop-color="#f5a623"/></linearGradient>
 </defs></svg>
-<div class="overlay" id="winOv"><div class="card"><div class="stars"><i></i><i></i><i></i></div><h2><span class="grad">分好啦！</span></h2><p id="winText">每杯都是一种口味，客人很满意</p><div class="row"><button class="primary" id="nextBtn">下一关 →</button><button id="replayBtn">再玩一次</button></div></div></div>
+<div class="overlay" id="winOv"><div class="card"><div class="stars"><i></i><i></i><i></i></div><h2><span class="grad">分好啦！</span></h2><p id="winText">每杯都是一种口味，客人很满意</p><div class="row"><button class="primary" id="nextBtn">下一关 →</button><button id="replayBtn">再玩一次</button></div><div style="margin-top:12px;text-align:center"><button class="mg3-btn" id="mg3WinAdBtn">▶ 看广告 +50 金币</button></div></div></div>
 <div class="overlay" id="stuckOv"><div class="card"><h2><span class="grad">卡住啦</span></h2><p>没有能倒的地方了，撤销一步或者重玩这关</p><div class="row"><button class="primary" id="undoBtn2">↩ 撤销一步</button><button id="retryBtn">重玩这关</button></div></div></div>
 <script>
 const FLAVORS=[
@@ -390,7 +408,7 @@ function onCup(i){
  }
  if(selected===i){selected=-1;tip.textContent="已取消选择";render();return;}
  const ok=pour(selected,i);
- if(ok){moves++;selected=-1;render();afterMove();}
+ if(ok){selected=-1;render();afterMove();}
  else{tip.textContent="倒不进去：目标杯满了或顶层口味不一样";selected=-1;render();}
 }
 function pour(i,j){
@@ -402,6 +420,7 @@ function pour(i,j){
  const n=Math.min(run,CAP-dst.length);
  history.push(clone(cups));
  for(let t=0;t<n;t++){dst.push(src.pop());}
+ moves++; // 先计步再写提示：提示里的步数就是这一步之后的新步数
  const el=cupsEl.children[j];if(el){el.classList.add("pulse");setTimeout(()=>el.classList.remove("pulse"),320);}
  tip.textContent="倒了 "+n+" 层"+FLAVORS[top].name+"，步数 "+moves;
  return true;
@@ -431,7 +450,72 @@ document.getElementById("retryBtn").addEventListener("click",loadLevel);
 document.getElementById("nextBtn").addEventListener("click",()=>{level=Math.min(level+1,LEVELS.length-1);loadLevel();});
 document.getElementById("replayBtn").addEventListener("click",loadLevel);
 loadLevel();
-window.__game={get state(){return{level:level+1,cups:clone(cups),selected,moves,status,flavors:LEVELS[level].flavors,empty:LEVELS[level].empty}},pour:(i,j)=>{const s=selected;selected=i;const ok=pour(i,j);if(ok){moves++;}selected=-1;render();afterMove();return ok}};
+window.__game={get state(){return{level:level+1,cups:clone(cups),selected,moves,status,flavors:LEVELS[level].flavors,empty:LEVELS[level].empty}},pour:(i,j)=>{const s=selected;selected=i;const ok=pour(i,j);selected=-1;render();afterMove();return ok}};
+</script>
+<!-- v3 共享系统层（相对路径引入） -->
+<script src="../systems.js"></script>
+<script>
+/* ---- v3 胶水代码（照 A 的接线方式，玩法逻辑、关卡数据逐字未动） ---- */
+(function(){
+var SYS=window.MG3Systems;
+if(!SYS){console.error('MG3Systems 未加载');return;}
+/* 皮肤/主题应用：商店装备后回调；金吸管=每赢一关多 +10 金币 */
+function applySkin(id){
+  document.body.dataset.skin=(id==='pearl-cup')?'pearl':'';
+  document.body.dataset.theme=(id==='sakura-shop')?'sakura':'';
+  window.__mg3WinBonus=(id==='gold-straw')?10:0;
+}
+SYS.init({
+  gameId:'b', gameName:'奶茶店分杯',
+  theme:{primary:'#e8a85c',accent:'#cf7f2e',dark:'#5b3a1e',card:'#fffdf6',cardText:'#5b3a1e'},
+  shopItems:[
+    {id:'pearl-cup',name:'珍珠杯皮肤',desc:'奶茶杯泛起珍珠光泽，吸管变成金色。',price:80},
+    {id:'sakura-shop',name:'樱花店主题',desc:'店招与店面换成樱花粉主题。',price:150},
+    {id:'gold-straw',name:'金吸管',desc:'装备后每赢一关多得 +10 金币。',price:200}
+  ],
+  onEquip:applySkin
+});
+SYS.ui.bindTopbar('mg3Coins','mg3Stamina');
+SYS.ads.renderBanner(document.getElementById('mg3Banner'));
+SYS.compliance.renderFooter(document.getElementById('mg3Footer'));
+document.getElementById('mg3ShopBtn').addEventListener('click',function(){SYS.ui.showShop();});
+document.getElementById('mg3CheckinBtn').addEventListener('click',function(){SYS.ui.showCheckin();});
+document.getElementById('mg3RankBtn').addEventListener('click',function(){SYS.ui.showLeaderboard();});
+document.getElementById('mg3ShareBtn').addEventListener('click',function(){SYS.share.doShare({title:'奶茶店分杯 · 六个小游戏'});});
+document.getElementById('mg3WinAdBtn').addEventListener('click',function(){SYS.ads.showRewarded();});
+/* 体力：开一关扣 1（开局扣，不是胜利扣）。按关卡首次开局扣，重玩/重试同一关不重复扣。 */
+var chargedLevel=window.__game.state.level, failedThisAttempt=false;
+/* 扣费成功才放行当前关；体力为 0 时只弹提示、不盖住玩法区，看广告恢复后再扣费放行。 */
+function staminaReady(){
+  if(SYS.stamina.consume()){chargedLevel=window.__game.state.level;return true;}
+  return false;
+}
+if(!staminaReady()){SYS.ui.showStaminaModal(staminaReady);}
+var _render=window.render;
+window.render=function(){
+  var lvl=window.__game.state.level;
+  if(lvl!==chargedLevel){
+    if(SYS.stamina.consume()){chargedLevel=lvl;failedThisAttempt=false;}
+    else{SYS.ui.showStaminaModal(function(){if(staminaReady())_render();});return;} /* 体力不足：看广告恢复后自动开新关 */
+  }
+  _render();
+};
+/* 胜利钩子：赢关 +30，B 无失败弹窗、默认完美 +20，金吸管 +10；记最佳成绩 */
+function onWin(){
+  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS;
+  if(!failedThisAttempt)gain+=SYS.constants.PERFECT_COINS;
+  gain+=bonus;
+  SYS.coins.add(gain,'通关奖励');
+  SYS.best.record({level:st.level,score:st.level*100});
+  SYS.ui.toast('通关！+'+gain+' 金币'+(!failedThisAttempt?'（含完美 +20）':'')+(bonus?'（金吸管 +'+bonus+'）':''));
+}
+new MutationObserver(function(){
+  if(document.getElementById('winOv').classList.contains('show'))onWin();
+}).observe(document.getElementById('winOv'),{attributes:true,attributeFilter:['class']});
+/* 首次启动：合规横条（不弹窗）→ 当日签到每天最多自动弹一次 */
+SYS.compliance.showIfNeeded(function(){SYS.checkin.maybeAutoShow();});
+window.__mg3={sys:SYS};
+})();
 </script>
 </body>
 </html>
