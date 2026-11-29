@@ -6,39 +6,55 @@
 <title>挪车大师</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#2f3a4a;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px}
-h1{font-size:22px;margin:6px 0 2px}
-.sub{font-size:13px;color:#b9c4d4;margin-bottom:10px}
-#hud{width:100%;max-width:430px;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:10px;flex-wrap:wrap;gap:6px}
-#hud button{background:#4a6a8a;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
-#board{position:relative;width:330px;height:330px;background:#ecf0f1;border:4px solid #1c2733;border-radius:10px;touch-action:none}
-.cell{position:absolute;width:54px;height:54px;border:1px solid #d5dbdb}
-.car{position:absolute;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:0 3px 6px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.2);cursor:grab;touch-action:none;user-select:none;z-index:2;font-size:18px}
-.car.sel{outline:3px solid #ffd93b;z-index:3}
-.car.red{background:#e74c3c}
-.car.c1{background:#e67e22}.car.c2{background:#1abc9c}.car.c3{background:#9b59b6}.car.c4{background:#27ae60}.car.c5{background:#f1c40f;color:#7a5b00;text-shadow:none}.car.c6{background:#fd79a8}
-.car.blue{background:#3498db}
-.gate{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900}
-#gateRed{right:-4px;top:108px;width:8px;height:54px;background:#e74c3c;border-radius:4px}
-#gateBlue{top:-4px;height:8px;width:54px;background:#3498db;border-radius:4px;display:none}
-#tip{margin-top:12px;font-size:13px;color:#b9c4d4;text-align:center;min-height:18px;max-width:430px}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(120% 55% at 50% 0%,#2c3d5c 0%,#16202f 55%,#0b101b 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 12px 20px}
+h1{font-size:23px;margin:4px 0 2px;display:flex;align-items:center;gap:9px;letter-spacing:1px;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+h1 svg{width:34px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.sub{font-size:13px;color:#aebdd2;margin-bottom:12px}
+#hud{width:100%;max-width:430px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.pill{background:linear-gradient(180deg,#2e3d52,#1c2836);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+#hud button{background:linear-gradient(180deg,#ff9a3d,#e67e22);color:#fff;border:none;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(230,126,34,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+#hud button:active{transform:scale(.95)}
+#board{position:relative;width:330px;height:330px;background-color:#33383f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),radial-gradient(130% 130% at 50% 0%,rgba(255,255,255,.07),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.18));border:4px solid #131a23;border-radius:12px;touch-action:none;box-shadow:0 12px 32px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.07)}
+#board.shake{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.cell{position:absolute;width:54px;height:54px;border:1px solid rgba(255,255,255,.06)}
+.car{position:absolute;border-radius:10px;cursor:grab;touch-action:none;user-select:none;z-index:2;box-shadow:0 5px 10px rgba(0,0,0,.5)}
+.car svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.car.sel{outline:3px solid #ffd93b;outline-offset:1px;z-index:3;box-shadow:0 0 0 6px rgba(255,217,59,.28),0 0 18px rgba(255,217,59,.45),0 6px 14px rgba(0,0,0,.5)}
+.car.exit-r{transition:transform .34s ease-in,opacity .3s;transform:translateX(175px);opacity:0}
+.car.exit-b{transition:transform .34s ease-in,opacity .3s;transform:translateY(-175px);opacity:0}
+.gate{position:absolute;z-index:1}
+#gateRed{right:-7px;top:108px;width:12px;height:54px;border-radius:3px;background:repeating-linear-gradient(180deg,#e74c3c 0 8px,#f5f6fa 8px 16px);box-shadow:0 0 14px rgba(231,76,60,.85);animation:gatePulse 1.6s ease-in-out infinite alternate}
+#gateRed::after{content:"";position:absolute;right:-15px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:13px solid #ff6b5e;filter:drop-shadow(0 0 6px rgba(255,107,94,.95))}
+#gateBlue{top:-7px;height:12px;width:54px;border-radius:3px;background:repeating-linear-gradient(90deg,#3498db 0 8px,#f5f6fa 8px 16px);box-shadow:0 0 14px rgba(52,152,219,.85);display:none;animation:gatePulse 1.6s ease-in-out infinite alternate}
+#gateBlue::after{content:"";position:absolute;left:50%;top:-15px;margin-left:-9px;border:9px solid transparent;border-bottom:13px solid #5aa9e6;filter:drop-shadow(0 0 6px rgba(90,169,230,.95))}
+@keyframes gatePulse{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+.particle{position:absolute;width:7px;height:7px;border-radius:50%;z-index:5;pointer-events:none;animation:pfly .7s ease-out forwards}
+@keyframes pfly{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.float-score{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:6;font-size:28px;font-weight:900;color:#ffd93b;text-shadow:0 2px 8px rgba(0,0,0,.65);pointer-events:none;animation:frise 1s ease-out forwards;white-space:nowrap}
+@keyframes frise{0%{opacity:0;margin-top:12px}20%{opacity:1}100%{opacity:0;margin-top:-48px}}
+#tip{margin-top:14px;font-size:13px;color:#b9c4d4;text-align:center;min-height:18px;max-width:430px}
 #legend{margin-top:6px;font-size:12px;color:#b9c4d4;text-align:center}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin:0 3px;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:10}
 .overlay.show{display:flex}
-.card{background:#fff;color:#333;border-radius:16px;padding:24px 28px;text-align:center;max-width:300px}
+.card{background:linear-gradient(180deg,#ffffff,#f2f4f7);color:#333;border-radius:18px;padding:22px 28px 24px;text-align:center;max-width:300px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.card .badge{width:58px;height:58px;border-radius:50%;background:linear-gradient(180deg,#58d68d,#27ae60);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:0 4px 14px rgba(39,174,96,.55)}
+.card .stars{color:#f5b301;font-size:20px;letter-spacing:4px;margin-bottom:6px;text-shadow:0 1px 2px rgba(0,0,0,.15)}
 .card h2{font-size:22px;margin-bottom:8px}
 .card p{font-size:14px;color:#666;margin-bottom:16px}
-.card button{background:#e67e22;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:16px;cursor:pointer;margin:0 4px}
+.card button{background:linear-gradient(180deg,#ff9a3d,#e67e22);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 3px 8px rgba(230,126,34,.4)}
+.card button.ghost{background:#e8ecf1;color:#555;box-shadow:none}
 </style>
 </head>
 <body>
-<h1>🚗 挪车大师</h1>
+<h1><svg viewBox="0 0 34 22" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="6" width="32" height="11" rx="4" fill="#e5322b"/><rect x="7" y="8" width="9" height="6" rx="2" fill="#22303f"/><rect x="19" y="8" width="8" height="6" rx="2" fill="#22303f"/><rect x="31" y="10" width="2" height="4" rx="1" fill="#fff6c9"/><circle cx="9" cy="18" r="3.4" fill="#14161a"/><circle cx="9" cy="18" r="1.5" fill="#c9ced6"/><circle cx="25" cy="18" r="3.4" fill="#14161a"/><circle cx="25" cy="18" r="1.5" fill="#c9ced6"/></svg>挪车大师</h1>
 <div class="sub">停车场堵死了，拖动车辆让路，把红车开出右边的红门</div>
-<div id="hud"><span id="levelLabel">第 1 关</span><span id="moveLabel">步数 0</span><button id="restartBtn">↻ 重玩</button></div>
-<div id="board"><div class="gate" id="gateRed">🚪</div><div class="gate" id="gateBlue">🚪</div></div>
+<div id="hud"><span class="pill" id="levelLabel">第 1 关</span><span class="pill" id="moveLabel">步数 0</span><button id="restartBtn">↻ 重玩</button></div>
+<div id="board"><div class="gate" id="gateRed"></div><div class="gate" id="gateBlue"></div></div>
 <div id="tip">点一辆车选中，再点它那行/那列的空格子，就能滑过去；也可以直接拖</div>
-<div id="legend">🚗 红车 → 右边红门　·　L4/L5 蓝车 → 顶上蓝门</div>
-<div class="overlay" id="winOv"><div class="card"><h2>🎉 开出来啦！</h2><p id="winText">红车开出停车场</p><button id="nextBtn">下一关 →</button><button id="replayBtn">再玩一次</button></div></div>
+<div id="legend"><span class="dot" style="background:#e5322b"></span>红车 → 右边红门　·　<span class="dot" style="background:#2b7fd4"></span>蓝车 → 顶上蓝门（L4/L5）</div>
+<div class="overlay" id="winOv"><div class="card"><div class="badge">✓</div><div class="stars">★★★</div><h2>开出来啦！</h2><p id="winText">红车开出停车场</p><button id="nextBtn">下一关 →</button><button class="ghost" id="replayBtn">再玩一次</button></div></div>
 <script>
 const CELL=54,N=6;
 const LEVELS=[
@@ -67,6 +83,107 @@ function maxSlide(i,dir){
  if(dir>0){let s=0;while(c[2]+c[1]+s<N&&!occ.has((c[2]+c[1]+s)+","+c[3]))s++;return s;}
  let s=0;while(c[2]-1-s>=0&&!occ.has((c[2]-1-s)+","+c[3]))s++;return s;
 }
+/* ---------- 表现层：车身 SVG / 音效 / 粒子 / 抖动（不碰玩法逻辑） ---------- */
+const PAL={
+ red:['#ff8a70','#e5322b','#a01c13'],
+ blue:['#7cc4f5','#2b7fd4','#155a9e'],
+ c1:['#ffb25e','#ef8f1f','#b25f06'],
+ c2:['#5fd6c0','#17a98f','#0b6e5c'],
+ c3:['#c39bf5','#8e44ad','#5e2a78'],
+ c4:['#7ed491','#27ae60','#17693a'],
+ c5:['#ffe27a','#f1c40f','#a88700'],
+ c6:['#ffa8c8','#fd79a8','#c24a7c']};
+function carSVG(cls,o,len,w,h){
+ const p=PAL[cls]||PAL.c1,win='#22303f',hi='rgba(255,255,255,.35)';
+ if(o==='h'){
+  const rack=len>=3?'<rect x="'+(w/2-16)+'" y="4" width="32" height="8" rx="3" fill="#20242b"/><rect x="'+(w/2-20)+'" y="6" width="40" height="2" rx="1" fill="#454c56"/>':'';
+  return '<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'
+  +'<rect x="2" y="7" width="'+(w-4)+'" height="30" rx="11" fill="'+p[1]+'"/>'
+  +'<rect x="2" y="7" width="'+(w-4)+'" height="12" rx="6" fill="'+p[0]+'" opacity=".85"/>'
+  +'<rect x="2" y="29" width="'+(w-4)+'" height="8" rx="4" fill="'+p[2]+'" opacity=".55"/>'
+  +'<rect x="14" y="12" width="20" height="15" rx="4" fill="'+win+'"/>'
+  +'<rect x="'+(w-38)+'" y="12" width="22" height="15" rx="4" fill="'+win+'"/>'
+  +'<rect x="17" y="14" width="5" height="11" rx="2" fill="'+hi+'"/>'
+  +'<rect x="'+(w-35)+'" y="14" width="5" height="11" rx="2" fill="'+hi+'"/>'
+  +rack
+  +'<rect x="2" y="21" width="'+(w-4)+'" height="3" fill="rgba(255,255,255,.28)"/>'
+  +'<rect x="'+(w-7)+'" y="15" width="5" height="9" rx="2" fill="#fff6c9"/>'
+  +'<rect x="2" y="15" width="4" height="9" rx="2" fill="#ff5148"/>'
+  +'<circle cx="24" cy="39" r="8" fill="#14161a"/><circle cx="24" cy="39" r="3.6" fill="#c9ced6"/><circle cx="24" cy="39" r="1.4" fill="#7d838c"/>'
+  +'<circle cx="'+(w-24)+'" cy="39" r="8" fill="#14161a"/><circle cx="'+(w-24)+'" cy="39" r="3.6" fill="#c9ced6"/><circle cx="'+(w-24)+'" cy="39" r="1.4" fill="#7d838c"/>'
+  +'</svg>';
+ }
+ const rack=len>=3?'<rect x="19" y="'+(h/2-16)+'" width="12" height="32" rx="3" fill="#20242b"/><rect x="21" y="'+(h/2-20)+'" width="8" height="40" rx="2" fill="#454c56" opacity=".7"/>':'';
+ return '<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'
+ +'<rect x="8" y="2" width="34" height="'+(h-4)+'" rx="11" fill="'+p[1]+'"/>'
+ +'<rect x="8" y="2" width="12" height="'+(h-4)+'" rx="6" fill="'+p[0]+'" opacity=".8"/>'
+ +'<rect x="36" y="2" width="6" height="'+(h-4)+'" fill="'+p[2]+'" opacity=".4"/>'
+ +'<rect x="14" y="14" width="22" height="17" rx="4" fill="'+win+'"/>'
+ +'<rect x="14" y="'+(h-33)+'" width="22" height="17" rx="4" fill="'+win+'"/>'
+ +'<rect x="17" y="17" width="4" height="11" rx="2" fill="'+hi+'"/>'
+ +'<rect x="17" y="'+(h-30)+'" width="4" height="11" rx="2" fill="'+hi+'"/>'
+ +rack
+ +'<rect x="22" y="2" width="6" height="'+(h-4)+'" fill="rgba(255,255,255,.22)"/>'
+ +'<rect x="14" y="2" width="7" height="5" rx="2" fill="#fff6c9"/><rect x="29" y="2" width="7" height="5" rx="2" fill="#fff6c9"/>'
+ +'<circle cx="8" cy="26" r="7" fill="#14161a"/><circle cx="8" cy="26" r="3" fill="#c9ced6"/>'
+ +'<circle cx="42" cy="26" r="7" fill="#14161a"/><circle cx="42" cy="26" r="3" fill="#c9ced6"/>'
+ +'<circle cx="8" cy="'+(h-26)+'" r="7" fill="#14161a"/><circle cx="8" cy="'+(h-26)+'" r="3" fill="#c9ced6"/>'
+ +'<circle cx="42" cy="'+(h-26)+'" r="7" fill="#14161a"/><circle cx="42" cy="'+(h-26)+'" r="3" fill="#c9ced6"/>'
+ +'</svg>';
+}
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+document.addEventListener("pointerdown",()=>{ac();},{once:true});
+function tone(f0,f1,dur,type,vol,when){
+ const a=ac();if(!a)return;
+ when=when||0;
+ try{
+  const t=a.currentTime+when,o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.setValueAtTime(f0,t);
+  if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+0.03);
+ }catch(e){}
+}
+function sfxSlide(){tone(280,540,.12,'sine',.14);}
+function sfxBump(){tone(130,65,.12,'square',.16);}
+function sfxExit(){tone(523,523,.1,'triangle',.18);tone(659,659,.1,'triangle',.18,.09);tone(784,784,.16,'triangle',.18,.18);}
+function sfxWin(){[523,659,784,1047].forEach((f,i)=>tone(f,f,.16,'triangle',.18,i*.11));}
+function bumpFx(){sfxBump();board.classList.remove('shake');void board.offsetWidth;board.classList.add('shake');}
+function slideAnim(i,dir,steps){
+ const el=board.querySelector('[data-idx="'+i+'"]');
+ if(!el||!el.animate)return;
+ const c=cars[i];
+ const dx=c[0]==="h"?-dir*steps*CELL:0,dy=c[0]==="v"?-dir*steps*CELL:0;
+ el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0px,0px)'}],{duration:180,easing:'ease-out'});
+}
+function burst(x,y,color,n){
+ for(let k=0;k<n;k++){
+  const s=document.createElement('span');s.className='particle';s.style.background=color;
+  s.style.left=x+'px';s.style.top=y+'px';
+  const ang=Math.random()*Math.PI*2,dist=28+Math.random()*46;
+  s.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+  s.style.setProperty('--dy',Math.sin(ang)*dist+'px');
+  board.appendChild(s);setTimeout(()=>s.remove(),750);
+ }
+}
+function floatScore(txt){
+ const d=document.createElement('div');d.className='float-score';d.textContent=txt;
+ board.appendChild(d);setTimeout(()=>d.remove(),1050);
+}
+function exitFx(){
+ const re=board.querySelector('[data-idx="0"]');
+ if(re)re.classList.add('exit-r');
+ if(LEVELS[level].blue>=0){
+  const be=board.querySelector('[data-idx="'+LEVELS[level].blue+'"]');
+  if(be)be.classList.add('exit-b');
+  burst(cars[LEVELS[level].blue][3]*CELL+27,4,'#5aa9e6',12);
+ }
+ burst(326,135,'#ff5a4e',14);
+ floatScore('+100');
+ sfxExit();sfxWin();
+}
+/* ---------- 表现层结束 ---------- */
 function render(){
  levelLabel.textContent="第 "+(level+1)+" 关 · "+LEVELS[level].name;
  moveLabel.textContent="步数 "+moves;
@@ -80,12 +197,13 @@ function render(){
  else gb.style.display="none";
  cars.forEach((c,i)=>{
   const d=document.createElement("div");
-  d.className="car "+(i===0?"red":i===LEVELS[level].blue?"blue":COLORS[i%COLORS.length])+(selected===i?" sel":"");
+  const cls=i===0?"red":i===LEVELS[level].blue?"blue":COLORS[i%COLORS.length];
+  d.className="car "+cls+(selected===i?" sel":"");
   d.dataset.idx=i;
   const w=c[0]==="h"?c[1]*CELL-4:CELL-4,h=c[0]==="v"?c[1]*CELL-4:CELL-4;
   d.style.width=w+"px";d.style.height=h+"px";
   d.style.left=(c[3]*CELL+2)+"px";d.style.top=(c[2]*CELL+2)+"px";
-  d.textContent=(i===0?"🚗":i===LEVELS[level].blue?"🚙":c[0]==="h"?"↔":"↕");
+  d.innerHTML=carSVG(cls,c[0],c[1],w,h);
   d.addEventListener("pointerdown",e=>onDragStart(e,i,d));
   d.addEventListener("click",e=>{e.stopPropagation();if(Date.now()-lastPointerDown<500)return;onCar(i)});
   board.appendChild(d);
@@ -110,7 +228,7 @@ function onCell(r,c){
   const want=dir>0?c-(car[1]-1):c;
   const max=maxSlide(selected,dir);
   const steps=dir>0?Math.min(want-car[3],max):Math.min(car[3]-want,max);
-  if(steps<=0){tip.textContent="那边被堵住了，滑不过去";return;}
+  if(steps<=0){tip.textContent="那边被堵住了，滑不过去";bumpFx();return;}
   slide(selected,dir,steps);
  }else{
   if(r>=car[2]&&r<car[2]+car[1]){tip.textContent="点的是车身，占着呢";return;}
@@ -118,22 +236,23 @@ function onCell(r,c){
   const want=dir>0?r-(car[1]-1):r;
   const max=maxSlide(selected,dir);
   const steps=dir>0?Math.min(want-car[2],max):Math.min(car[2]-want,max);
-  if(steps<=0){tip.textContent="那边被堵住了，滑不过去";return;}
+  if(steps<=0){tip.textContent="那边被堵住了，滑不过去";bumpFx();return;}
   slide(selected,dir,steps);
  }
 }
 function slide(i,dir,steps){
  if(status!=="playing")return;
+ sfxSlide();
  const car=cars[i];
  if(car[0]==="h")car[3]+=dir*steps;else car[2]+=dir*steps;
- moves++;selected=-1;render();afterMove();
+ moves++;selected=-1;render();slideAnim(i,dir,steps);afterMove();
 }
 function afterMove(){
  const red=cars[0];
  const redOut=red[2]===2&&red[3]===4;
  let blueOut=true;
  if(LEVELS[level].blue>=0){blueOut=cars[LEVELS[level].blue][2]===0;}
- if(redOut&&blueOut){status="win";setTimeout(()=>{document.getElementById("winText").textContent=LEVELS[level].blue>=0?"红车和蓝车都开出来了":"红车开出停车场";document.getElementById("nextBtn").style.display=level===LEVELS.length-1?"none":"";document.getElementById("winOv").classList.add("show");},350);}
+ if(redOut&&blueOut){status="win";exitFx();setTimeout(()=>{document.getElementById("winText").textContent=LEVELS[level].blue>=0?"红车和蓝车都开出来了":"红车开出停车场";document.getElementById("nextBtn").style.display=level===LEVELS.length-1?"none":"";document.getElementById("winOv").classList.add("show");},350);}
  else if(redOut){tip.textContent="红车到门口了，蓝车还没顶到顶部门";}
  else tip.textContent="挪了 1 步，共 "+moves+" 步";
 }
@@ -163,9 +282,11 @@ board.addEventListener("pointermove",e=>{
 });
 board.addEventListener("pointerup",e=>{
  if(!drag)return;
- const {i,moved}=drag;drag=null;
+ const {i,moved}=drag;
+ const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+ drag=null;
  if(moved!==0){slide(i,moved>0?1:-1,Math.abs(moved));}
- else render();
+ else{if(Math.abs(dx)>14||Math.abs(dy)>14)bumpFx();render();}
 });
 function loadLevel(){
  cars=clone(LEVELS[level].cars);selected=-1;moves=0;status="playing";
