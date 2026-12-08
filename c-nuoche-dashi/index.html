@@ -6,19 +6,20 @@
 <title>挪车大师</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(120% 55% at 50% 0%,#2c3d5c 0%,#16202f 55%,#0b101b 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 12px 20px}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(120% 55% at 50% 0%,#16233A 0%,#0B1220 55%,#060A12 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 12px 20px}
 h1{font-size:23px;margin:4px 0 2px;display:flex;align-items:center;gap:9px;letter-spacing:1px;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 h1 svg{width:34px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 .sub{font-size:13px;color:#aebdd2;margin-bottom:12px}
 #hud{width:100%;max-width:430px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
 .pill{background:linear-gradient(180deg,#2e3d52,#1c2836);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.4)}
-#hud button{background:linear-gradient(180deg,#ff9a3d,#e67e22);color:#fff;border:none;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(230,126,34,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+#hud button{background:linear-gradient(180deg,#C97B3D,#A8662E);color:#fff;border:none;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(168,102,46,.45),inset 0 1px 0 rgba(255,255,255,.4)}
 #hud button:active{transform:scale(.95)}
-#board{position:relative;width:330px;height:330px;background-color:#33383f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),radial-gradient(130% 130% at 50% 0%,rgba(255,255,255,.07),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.18));border:4px solid #131a23;border-radius:12px;touch-action:none;box-shadow:0 12px 32px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.07)}
+#board{position:relative;width:330px;height:330px;background-color:#232D3D;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),radial-gradient(120px 90px at 100% 33%, rgba(255,150,60,.40), transparent 70%),radial-gradient(130% 130% at 50% 0%,rgba(255,255,255,.07),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.18));border:4px solid #0A0F18;border-radius:12px;touch-action:none;box-shadow:0 12px 32px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.07)}
 #board.shake{animation:shake .3s}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .cell{position:absolute;width:54px;height:54px;border:1px solid rgba(255,255,255,.06)}
 .car{position:absolute;border-radius:10px;cursor:grab;touch-action:none;user-select:none;z-index:2;box-shadow:0 5px 10px rgba(0,0,0,.5)}
+.car::after{content:"";position:absolute;left:8%;right:8%;bottom:-5px;height:9px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 70%);filter:blur(2px);z-index:-1}
 .car svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 .car.sel{outline:3px solid #ffd93b;outline-offset:1px;z-index:3;box-shadow:0 0 0 6px rgba(255,217,59,.28),0 0 18px rgba(255,217,59,.45),0 6px 14px rgba(0,0,0,.5)}
 .car.exit-r{transition:transform .34s ease-in,opacity .3s;transform:translateX(175px);opacity:0}
@@ -38,13 +39,13 @@ h1 svg{width:34px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 .dot{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin:0 3px;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:10}
 .overlay.show{display:flex}
-.card{background:linear-gradient(180deg,#ffffff,#f2f4f7);color:#333;border-radius:18px;padding:22px 28px 24px;text-align:center;max-width:300px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.card{background:linear-gradient(180deg,#16233A,#1B2A44);color:#DCE6F2;border-radius:18px;padding:22px 28px 24px;text-align:center;max-width:300px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .card .badge{width:58px;height:58px;border-radius:50%;background:linear-gradient(180deg,#58d68d,#27ae60);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:0 4px 14px rgba(39,174,96,.55)}
 .card .stars{color:#f5b301;font-size:20px;letter-spacing:4px;margin-bottom:6px;text-shadow:0 1px 2px rgba(0,0,0,.15)}
 .card h2{font-size:22px;margin-bottom:8px}
 .card p{font-size:14px;color:#666;margin-bottom:16px}
-.card button{background:linear-gradient(180deg,#ff9a3d,#e67e22);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 3px 8px rgba(230,126,34,.4)}
-.card button.ghost{background:#e8ecf1;color:#555;box-shadow:none}
+.card button{background:linear-gradient(180deg,#C97B3D,#A8662E);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 3px 8px rgba(168,102,46,.4)}
+.card button.ghost{background:#2A3A55;color:#B8C8D8;box-shadow:none}
 /* ---- v3 系统层：皮肤 / 主题（商店装备后由胶水代码切 body 属性） ---- */
 body[data-skin="gold"] .car.red svg rect:nth-of-type(1){fill:#f2c200}
 body[data-skin="gold"] .car.red svg rect:nth-of-type(2){fill:#ffe27a}
@@ -82,7 +83,9 @@ const LEVELS=[
  {name:"双门",cars:[["h",2,2,0],["v",2,1,3],["v",3,0,4],["h",2,4,1],["v",2,3,5],["v",2,3,0]],blue:5},
  {name:"终极堵局",cars:[["h",2,2,0],["v",3,0,3],["v",2,1,4],["h",2,4,0],["v",2,3,2],["h",2,5,3],["v",2,2,5]],blue:6}];
 const COLORS=["red","c1","c2","c3","c4","c5","c6"];
-let level=0,cars=[],selected=-1,moves=0,status="playing";
+let level=(window.MG3_STARS_ENABLED!==false)?(function(){try{var v=parseInt(localStorage.getItem('mg3_c_level')||'0',10);return (v>=0&&v<LEVELS.length)?v:0;}catch(e){return 0;}})():0,cars=[],selected=-1,moves=0,status="playing";
+var attempts=1,PAR=[5,4,6,6,7];
+function mg3StarsSuffix(g){if(window.MG3_STARS_ENABLED===false)return"";try{var m=JSON.parse(localStorage.getItem('mg3_'+g+'_stars')||'{}');var n=m[String(level+1)]||0;return n?' '+'★'.repeat(n)+'☆'.repeat(3-n):'';}catch(e){return"";}}
 const board=document.getElementById("board"),
  levelLabel=document.getElementById("levelLabel"),moveLabel=document.getElementById("moveLabel"),
  tip=document.getElementById("tip");
@@ -105,12 +108,12 @@ function maxSlide(i,dir){
 const PAL={
  red:['#ff8a70','#e5322b','#a01c13'],
  blue:['#7cc4f5','#2b7fd4','#155a9e'],
- c1:['#ffb25e','#ef8f1f','#b25f06'],
+ c1:['#D9AE72','#C97B3D','#8A5A24'],
  c2:['#5fd6c0','#17a98f','#0b6e5c'],
- c3:['#c39bf5','#8e44ad','#5e2a78'],
- c4:['#7ed491','#27ae60','#17693a'],
- c5:['#ffe27a','#f1c40f','#a88700'],
- c6:['#ffa8c8','#fd79a8','#c24a7c']};
+ c3:['#B8D4E8','#5B8DBF','#2A4A68'],
+ c4:['#7ED4C8','#17A98F','#0B6E5C'],
+ c5:['#FFE9A8','#E8B93C','#8A6D12'],
+ c6:['#C8D4E0','#8A9BA8','#4A5A6B']};
 function carSVG(cls,o,len,w,h){
  const p=PAL[cls]||PAL.c1,win='#22303f',hi='rgba(255,255,255,.35)';
  if(o==='h'){
@@ -203,7 +206,7 @@ function exitFx(){
 }
 /* ---------- 表现层结束 ---------- */
 function render(){
- levelLabel.textContent="第 "+(level+1)+" 关 · "+LEVELS[level].name;
+ levelLabel.textContent="第 "+(level+1)+" 关 · "+LEVELS[level].name+mg3StarsSuffix('c');
  moveLabel.textContent="步数 "+moves;
  board.querySelectorAll(".cell,.car").forEach(e=>e.remove());
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
@@ -312,9 +315,9 @@ function loadLevel(){
  tip.textContent="点一辆车选中，再点它那行/那列的空格子，就能滑过去；也可以直接拖";
  render();
 }
-document.getElementById("restartBtn").addEventListener("click",loadLevel);
-document.getElementById("nextBtn").addEventListener("click",()=>{level=Math.min(level+1,LEVELS.length-1);loadLevel();});
-document.getElementById("replayBtn").addEventListener("click",loadLevel);
+document.getElementById("restartBtn").addEventListener("click",()=>{attempts++;loadLevel();});
+document.getElementById("nextBtn").addEventListener("click",()=>{level=Math.min(level+1,LEVELS.length-1);attempts=1;try{localStorage.setItem('mg3_c_level',level)}catch(e){}loadLevel();});
+document.getElementById("replayBtn").addEventListener("click",()=>{attempts++;loadLevel();});
 loadLevel();
 window.__game={get state(){return{level:level+1,cars:clone(cars),selected,moves,status,blue:LEVELS[level].blue}}};
 </script>
@@ -333,7 +336,7 @@ function applySkin(id){
 }
 SYS.init({
   gameId:'c', gameName:'挪车大师',
-  theme:{primary:'#e67e22',accent:'#c85a17',dark:'#16202f',card:'#f2f4f7',cardText:'#333'},
+  theme:{primary:'#C97B3D',accent:'#A8662E',dark:'#0B1220',card:'#16233A',cardText:'#DCE6F2'},
   shopItems:[
     {id:'gold-paint',name:'鎏金车漆',desc:'红车喷上鎏金车漆，金光闪闪开出停车场。',price:80},
     {id:'night-lot',name:'夜色停车场',desc:'停车场换成深夜主题，灯光更冷、夜色更浓。',price:150},
@@ -366,14 +369,24 @@ window.render=function(){
   }
   _render();
 };
-/* 胜利钩子：赢关 +30，C 无失败弹窗、卡住可撤销或重玩，默认完美 +20；幸运车钥匙 +10；记最佳成绩 */
+/* 胜利钩子：赢关 +30，幸运车钥匙 +10；记最佳成绩；2026-12-09 加：星级（一次通关且步数≤par=3 星、一次通关超 par=2 星、重玩过=1 星；首次 3 星 +20，取代原来每关必得的“默认完美 +20”——C 本来输不掉，那个 +20 是白送的）、每日挑战（任意一关按 3 星步数通关 +50）。par 已用 Python BFS 校准：最优步数 L1=3、L2=2、L3=4、L4=4、L5=5，par=最优+2。 */
 function onWin(){
-  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS;
-  if(!failedThisAttempt)gain+=SYS.constants.PERFECT_COINS;
+  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS, M=SYS.meta;
+  var stars=0,isFirst3=false,dailyBonus=0;
+  if(M&&M.stars()){
+   stars=(attempts===1&&moves<=PAR[level])?3:(attempts===1?2:1);
+   var prev=M.setStars('c',st.level,stars);
+   isFirst3=(stars===3&&prev<3);
+   var se=document.querySelector('#winOv .stars');
+   if(se)se.textContent=M.starsText(stars);
+  }
+  if(isFirst3)gain+=SYS.constants.PERFECT_COINS;
   gain+=bonus;
+  if(M)dailyBonus=M.dailyClaim('c',moves<=PAR[level]);
+  gain+=dailyBonus;
   SYS.coins.add(gain,'通关奖励');
   SYS.best.record({level:st.level,score:st.level*100});
-  SYS.ui.toast('通关！+'+gain+' 金币'+(!failedThisAttempt?'（含完美 +20）':'')+(bonus?'（幸运车钥匙 +'+bonus+'）':''));
+  SYS.ui.toast('通关！+'+gain+' 金币'+(isFirst3?'（三星 +20）':'')+(bonus?'（幸运车钥匙 +'+bonus+'）':'')+(dailyBonus?'（今日挑战 +50）':''));
 }
 new MutationObserver(function(){
   if(document.getElementById('winOv').classList.contains('show'))onWin();

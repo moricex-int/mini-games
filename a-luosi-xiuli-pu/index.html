@@ -8,72 +8,72 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px;
  background:
-  radial-gradient(900px 420px at 50% -8%, rgba(255,190,110,.22), transparent 60%),
+  radial-gradient(900px 420px at 50% -8%, rgba(120,170,220,.14), transparent 60%),
   repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 2px, transparent 2px 92px),
   repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 3px, transparent 3px 26px),
-  linear-gradient(180deg,#4a3220 0%,#33241650 100%),
-  linear-gradient(180deg,#4a3220,#2b1d12);}
-h1{font-size:23px;margin:6px 0 2px;letter-spacing:2px;color:#ffe9c4;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 22px rgba(255,170,60,.25)}
+  linear-gradient(180deg,#1C2634 0%,#0E162650 100%),
+  linear-gradient(180deg,#1C2634,#0E1626);}
+h1{font-size:23px;margin:6px 0 2px;letter-spacing:2px;color:#DCE6F2;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 22px rgba(255,154,61,.35)}
 h1 .wrench{display:inline-block;vertical-align:-3px;margin-right:6px}
-.sub{font-size:13px;color:#e3cfa8;margin-bottom:10px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.sub{font-size:13px;color:#9FB0C8;margin-bottom:10px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 #hud{width:100%;max-width:420px;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:10px;gap:8px}
-#hud .pill{background:linear-gradient(180deg,#5d3d22,#3d2716);border:1px solid #8b5a2b;border-radius:999px;padding:6px 12px;box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);color:#ffe9c4;font-weight:600;white-space:nowrap}
-#hud button{background:linear-gradient(180deg,#f0a13e,#d97d16);color:#fff;border:1px solid #a85c08;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+#hud .pill{background:linear-gradient(180deg,#2A3A55,#16233A);border:1px solid #3A4A63;border-radius:999px;padding:6px 12px;box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);color:#DCE6F2;font-weight:600;white-space:nowrap}
+#hud button{background:linear-gradient(180deg,#C97B3D,#A8662E);color:#fff;border:1px solid #7A4A1E;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
 #hud button:active{transform:scale(.93)}
-#appliance{position:relative;width:100%;max-width:420px;height:300px;border-radius:18px;border:3px solid #a06a35;overflow:hidden;
+#appliance{position:relative;width:100%;max-width:420px;height:300px;border-radius:18px;border:3px solid #3A4A63;overflow:hidden;
  background:
-  radial-gradient(320px 130px at 50% 18%, rgba(255,220,150,.28), transparent 70%),
+  radial-gradient(320px 130px at 50% 18%, rgba(140,180,220,.22), transparent 70%),
   repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 2px, transparent 2px 74px),
-  linear-gradient(180deg,#8a5f36 0%,#6b4a2a 55%,#54371e 100%);
+  linear-gradient(180deg,#3A4A63 0%,#2A3448 55%,#1C2634 100%);
  box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -14px 28px rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.5)}
 #appliance .dev{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #appliance .dev svg{width:96%;height:auto;max-height:262px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
 #appliance .dev .name{display:none}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
 .particle{position:absolute;width:14px;height:14px;border-radius:50%;pointer-events:none;box-shadow:0 0 12px rgba(255,255,255,.95),0 0 5px rgba(255,255,255,.95)}
-.floatScore{position:absolute;font-size:24px;font-weight:900;color:#ffd94a;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 14px rgba(255,200,60,.9);pointer-events:none;white-space:nowrap}
+.floatScore{position:absolute;font-size:24px;font-weight:900;color:#C97B3D;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 14px rgba(217,174,114,.9);pointer-events:none;white-space:nowrap}
 /* ---- 金属螺丝 ---- */
 .screw{position:absolute;width:44px;height:44px;border-radius:50%;cursor:pointer;z-index:2;
  border:2px solid rgba(0,0,0,.45);
  box-shadow:0 4px 8px rgba(0,0,0,.55),inset 0 -4px 6px rgba(0,0,0,.35),inset 0 4px 6px rgba(255,255,255,.45),inset 0 0 0 2px rgba(255,255,255,.12);
  transition:transform .12s}
 .screw:active{transform:scale(.85) rotate(25deg)}
-.screw.red{background:radial-gradient(circle at 32% 26%,#ff9d8a,#e74c3c 42%,#a8231a 78%,#6e130c)}
-.screw.blue{background:radial-gradient(circle at 32% 26%,#9fd8ff,#3498db 42%,#1a6aa8 78%,#0d4066)}
-.screw.yellow{background:radial-gradient(circle at 32% 26%,#fff0a0,#f2c200 42%,#b8900a 78%,#7a5f00)}
-.screw.green{background:radial-gradient(circle at 32% 26%,#a5f2c4,#27ae60 42%,#157a3d 78%,#0a4d22)}
-.screw.purple{background:radial-gradient(circle at 32% 26%,#dcb6ff,#8e44ad 42%,#5e2478 78%,#3a1249)}
+.screw.red{background:radial-gradient(circle at 32% 26%,#F2A49A,#D95D4E 42%,#A83A30 78%,#6E2018)}
+.screw.blue{background:radial-gradient(circle at 32% 26%,#B8D8F0,#4A90C2 42%,#2A5A82 78%,#162F45)}
+.screw.yellow{background:radial-gradient(circle at 32% 26%,#F2E3B8,#D9B45A 42%,#A8872E 78%,#6B5312)}
+.screw.green{background:radial-gradient(circle at 32% 26%,#A8D8C8,#2E9E8A 42%,#1B6B5C 78%,#0F4238)}
+.screw.purple{background:radial-gradient(circle at 32% 26%,#C8D4E0,#8A9BA8 42%,#5B6B7D 78%,#2E3D4F)}
 .screw .cross{position:absolute;inset:0;transform:rotate(24deg);pointer-events:none}
 .screw .cross::before,.screw .cross::after{content:"";position:absolute;background:rgba(0,0,0,.5);border-radius:2px;box-shadow:inset 0 1px 1px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.25)}
 .screw .cross::before{left:50%;top:16%;width:5px;height:68%;margin-left:-2.5px}
 .screw .cross::after{top:50%;left:16%;height:5px;width:68%;margin-top:-2.5px}
 .screw.locked{filter:saturate(.75) brightness(.85)}
-.screw.locked .lock{position:absolute;top:-10px;right:-8px;width:16px;height:13px;background:linear-gradient(180deg,#ffd94a,#d99a06);border:2px solid #7a5200;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.screw.locked .lock{position:absolute;top:-10px;right:-8px;width:16px;height:13px;background:linear-gradient(180deg,#D9AE72,#A8662E);border:2px solid #6B4423;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.5)}
 .screw.locked .lock::before{content:"";position:absolute;left:2px;top:-8px;width:8px;height:8px;border:2.5px solid #8a8f98;border-bottom:none;border-radius:6px 6px 0 0}
-.screw.unlocked{outline:3px dashed #ffd94a;outline-offset:2px}
+.screw.unlocked{outline:3px dashed #C97B3D;outline-offset:2px}
 /* ---- 工具盒：分格收纳盒 ---- */
 #boxWrap{width:100%;max-width:420px;margin-top:14px}
-#boxWrap .label{font-size:14px;color:#e3cfa8;margin-bottom:6px;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-#box{display:flex;gap:6px;justify-content:center;background:linear-gradient(180deg,#4a3018,#2e1d0e);border:2px solid #8b5a2b;border-radius:14px;padding:10px 8px;box-shadow:inset 0 3px 10px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4)}
-.slot{width:44px;height:44px;border-radius:10px;background:#1d140d;border:2px solid #5d3d22;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 6px rgba(0,0,0,.8)}
-.slot.filled{border-color:#c98a3e;background:#241a0e}
+#boxWrap .label{font-size:14px;color:#9FB0C8;margin-bottom:6px;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#box{display:flex;gap:6px;justify-content:center;background:linear-gradient(180deg,#1C2634,#0E1626);border:2px solid #3A4A63;border-radius:14px;padding:10px 8px;box-shadow:inset 0 3px 10px rgba(0,0,0,.65),0 3px 8px rgba(0,0,0,.4)}
+.slot{width:44px;height:44px;border-radius:10px;background:#0B1220;border:2px solid #2A3A55;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 6px rgba(0,0,0,.8)}
+.slot.filled{border-color:#C97B3D;background:#16233A}
 .slot .mini{position:relative;width:34px;height:34px;border-radius:50%;border:2px solid rgba(0,0,0,.4);box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 -2px 4px rgba(0,0,0,.3),inset 0 2px 4px rgba(255,255,255,.4)}
-.mini.red{background:radial-gradient(circle at 32% 26%,#ff9d8a,#e74c3c 45%,#a8231a)}
-.mini.blue{background:radial-gradient(circle at 32% 26%,#9fd8ff,#3498db 45%,#1a6aa8)}
-.mini.yellow{background:radial-gradient(circle at 32% 26%,#fff0a0,#f2c200 45%,#b8900a)}
-.mini.green{background:radial-gradient(circle at 32% 26%,#a5f2c4,#27ae60 45%,#157a3d)}
-.mini.purple{background:radial-gradient(circle at 32% 26%,#dcb6ff,#8e44ad 45%,#5e2478)}
+.mini.red{background:radial-gradient(circle at 32% 26%,#F2A49A,#D95D4E 45%,#A83A30)}
+.mini.blue{background:radial-gradient(circle at 32% 26%,#B8D8F0,#4A90C2 45%,#2A5A82)}
+.mini.yellow{background:radial-gradient(circle at 32% 26%,#F2E3B8,#D9B45A 45%,#A8872E)}
+.mini.green{background:radial-gradient(circle at 32% 26%,#A8D8C8,#2E9E8A 45%,#1B6B5C)}
+.mini.purple{background:radial-gradient(circle at 32% 26%,#C8D4E0,#8A9BA8 45%,#5B6B7D)}
 .mini .cross{position:absolute;inset:0;transform:rotate(24deg);pointer-events:none}
 .mini .cross::before,.mini .cross::after{content:"";position:absolute;background:rgba(0,0,0,.5);border-radius:2px}
 .mini .cross::before{left:50%;top:18%;width:4px;height:64%;margin-left:-2px}
 .mini .cross::after{top:50%;left:18%;height:4px;width:64%;margin-top:-2px}
-#tip{margin-top:12px;font-size:13px;color:#e3cfa8;text-align:center;min-height:18px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#tip{margin-top:12px;font-size:13px;color:#9FB0C8;text-align:center;min-height:18px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:10}
 .overlay.show{display:flex}
-.card{background:linear-gradient(180deg,#fff8ea,#f3e2bd);color:#333;border-radius:18px;padding:26px 28px;text-align:center;max-width:300px;box-shadow:0 12px 32px rgba(0,0,0,.6);border:2px solid #c98a3e}
-.card h2{font-size:22px;margin-bottom:8px;color:#7a4a12}
-.card p{font-size:14px;color:#666;margin-bottom:16px}
-.card button{background:linear-gradient(180deg,#f0a13e,#d97d16);color:#fff;border:1px solid #a85c08;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.card{background:linear-gradient(180deg,#16233A,#1B2A44);color:#DCE6F2;border-radius:18px;padding:26px 28px;text-align:center;max-width:300px;box-shadow:0 12px 32px rgba(0,0,0,.6);border:2px solid #C97B3D}
+.card h2{font-size:22px;margin-bottom:8px;color:#C97B3D}
+.card p{font-size:14px;color:#9FB0C8;margin-bottom:16px}
+.card button{background:linear-gradient(180deg,#C97B3D,#A8662E);color:#fff;border:1px solid #7A4A1E;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .card button:active{transform:scale(.95)}
 /* ---- v3 系统层：皮肤 / 主题（商店装备后由胶水代码切 body 属性） ---- */
 body[data-skin="gold"] .screw{background:radial-gradient(circle at 32% 26%,#fff6c8,#f2c200 42%,#b8900a 78%,#7a5f00)}
@@ -84,7 +84,7 @@ body[data-theme="cherry"] #box{background:linear-gradient(180deg,#5e2a20,#3d1a12
 </style>
 </head>
 <body>
-<h1><svg class="wrench" width="24" height="24" viewBox="0 0 24 24"><path d="M21.7 18.3l-6.4-6.4a5.5 5.5 0 0 1-7.4-7.4l3.3 3.3 2.1-.6.6-2.1-3.3-3.3a5.5 5.5 0 0 1 7.4 7.4l6.4 6.4-2.7 2.7z" fill="#ffd94a" stroke="#a85c08" stroke-width="1"/></svg>螺丝修理铺</h1>
+<h1><svg class="wrench" width="24" height="24" viewBox="0 0 24 24"><path d="M21.7 18.3l-6.4-6.4a5.5 5.5 0 0 1-7.4-7.4l3.3 3.3 2.1-.6.6-2.1-3.3-3.3a5.5 5.5 0 0 1 7.4 7.4l6.4 6.4-2.7 2.7z" fill="#C97B3D" stroke="#7A4A1E" stroke-width="1"/></svg>螺丝修理铺</h1>
 <div class="sub">点螺丝拧进工具盒，三颗同色就消除，拆光这台旧电器过关</div>
 <div id="hud"><span class="pill" id="levelLabel">第 1 关 · 旧收音机</span><span class="pill" id="countLabel">剩余 6 颗</span><button id="restartBtn">↻ 重玩</button></div>
 <!-- v3 系统层顶栏：金币 / 体力 / 商店 / 签到 / 排行 / 分享 / 广告 -->
@@ -113,13 +113,14 @@ const LEVELS=[
 ];
 /* ---- 电器 SVG（表现层，与关卡数据一一对应） ---- */
 const DEV_SVG=[
-`<svg viewBox="0 0 360 240"><path d="M130 52 Q180 26 230 52" fill="none" stroke="#5d3a1e" stroke-width="9" stroke-linecap="round"/><rect x="52" y="58" width="256" height="150" rx="18" fill="#8a5a33" stroke="#5d3a1e" stroke-width="4"/><rect x="52" y="58" width="256" height="150" rx="18" fill="url(#g1)" opacity=".25"/><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><circle cx="118" cy="133" r="46" fill="#3a2a18" stroke="#2a1c0e" stroke-width="4"/><g fill="#c9a06a"><circle cx="100" cy="118" r="4"/><circle cx="118" cy="118" r="4"/><circle cx="136" cy="118" r="4"/><circle cx="100" cy="133" r="4"/><circle cx="118" cy="133" r="4"/><circle cx="136" cy="133" r="4"/><circle cx="100" cy="148" r="4"/><circle cx="118" cy="148" r="4"/><circle cx="136" cy="148" r="4"/></g><rect x="182" y="92" width="104" height="36" rx="7" fill="#f5e6c8" stroke="#5d3a1e" stroke-width="3"/><line x1="196" y1="110" x2="272" y2="110" stroke="#b8900a" stroke-width="2"/><line x1="232" y1="96" x2="232" y2="124" stroke="#c0392b" stroke-width="3"/><circle cx="212" cy="162" r="14" fill="#e8dcc0" stroke="#5d3a1e" stroke-width="3"/><circle cx="258" cy="162" r="14" fill="#e8dcc0" stroke="#5d3a1e" stroke-width="3"/><rect x="196" y="158" width="32" height="6" rx="3" fill="#5d3a1e"/><rect x="242" y="158" width="32" height="6" rx="3" fill="#5d3a1e"/></svg>`,
-`<svg viewBox="0 0 360 240"><line x1="180" y1="58" x2="128" y2="10" stroke="#8a8f98" stroke-width="5" stroke-linecap="round"/><line x1="180" y1="58" x2="232" y2="10" stroke="#8a8f98" stroke-width="5" stroke-linecap="round"/><circle cx="128" cy="10" r="5" fill="#c0392b"/><circle cx="232" cy="10" r="5" fill="#c0392b"/><rect x="46" y="58" width="268" height="152" rx="16" fill="#6e4a2f" stroke="#4a2f1a" stroke-width="4"/><rect x="64" y="74" width="176" height="120" rx="10" fill="#7cc4e8" stroke="#2a4a5a" stroke-width="4"/><circle cx="110" cy="108" r="20" fill="#ffd94a" opacity=".9"/><path d="M64 168 Q110 128 152 164 T240 164 V194 H64 Z" fill="#5da24a"/><path d="M64 180 Q120 150 180 176 T240 176 V194 H64 Z" fill="#3d7a34"/><circle cx="262" cy="100" r="13" fill="#e8dcc0" stroke="#4a2f1a" stroke-width="3"/><circle cx="262" cy="138" r="13" fill="#e8dcc0" stroke="#4a2f1a" stroke-width="3"/><g stroke="#3a2a18" stroke-width="3"><line x1="252" y1="168" x2="276" y2="168"/><line x1="252" y1="178" x2="276" y2="178"/><line x1="252" y1="188" x2="276" y2="188"/></g></svg>`,
-`<svg viewBox="0 0 360 240"><circle cx="180" cy="112" r="86" fill="none" stroke="#e8dcc0" stroke-width="7"/><circle cx="180" cy="112" r="66" fill="none" stroke="#e8dcc0" stroke-width="2" opacity=".6"/><circle cx="180" cy="112" r="46" fill="none" stroke="#e8dcc0" stroke-width="2" opacity=".6"/><g fill="#f0a13e" stroke="#b8741a" stroke-width="2"><ellipse cx="180" cy="62" rx="17" ry="40" transform="rotate(0 180 112)"/><ellipse cx="180" cy="62" rx="17" ry="40" transform="rotate(120 180 112)"/><ellipse cx="180" cy="62" rx="17" ry="40" transform="rotate(240 180 112)"/></g><circle cx="180" cy="112" r="17" fill="#8a5a33" stroke="#5d3a1e" stroke-width="3"/><circle cx="180" cy="112" r="6" fill="#e8dcc0"/><rect x="172" y="196" width="16" height="24" fill="#8a8f98" stroke="#5d3a1e" stroke-width="2"/><ellipse cx="180" cy="224" rx="72" ry="11" fill="#5d3a1e" stroke="#3d2716" stroke-width="3"/></svg>`,
-`<svg viewBox="0 0 360 240"><rect x="70" y="34" width="220" height="186" rx="14" fill="#e8e2d5" stroke="#b0a894" stroke-width="4"/><rect x="70" y="34" width="220" height="40" rx="14" fill="#cfc8b8"/><rect x="86" y="46" width="66" height="16" rx="4" fill="#2a4a5a"/><circle cx="180" cy="54" r="8" fill="#c0392b" stroke="#7a1f14" stroke-width="2"/><circle cx="206" cy="54" r="8" fill="#27ae60" stroke="#0f5c2e" stroke-width="2"/><circle cx="232" cy="54" r="8" fill="#e8dcc0" stroke="#8a8f98" stroke-width="2"/><circle cx="262" cy="54" r="8" fill="#e8dcc0" stroke="#8a8f98" stroke-width="2"/><circle cx="180" cy="142" r="54" fill="#2a6a8a" stroke="#f5f0e0" stroke-width="7"/><circle cx="180" cy="142" r="40" fill="#7cc4e8"/><path d="M148 150 Q164 138 180 150 T212 150" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M148 164 Q164 152 180 164 T212 164" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/><rect x="86" y="220" width="18" height="10" fill="#3d2716"/><rect x="256" y="220" width="18" height="10" fill="#3d2716"/></svg>`,
-`<svg viewBox="0 0 360 240"><rect x="96" y="18" width="168" height="206" rx="16" fill="#cfe3ea" stroke="#9fb8c2" stroke-width="4"/><line x1="96" y1="104" x2="264" y2="104" stroke="#9fb8c2" stroke-width="4"/><rect x="238" y="52" width="10" height="34" rx="5" fill="#8a8f98" stroke="#5d6a72" stroke-width="2"/><rect x="238" y="130" width="10" height="44" rx="5" fill="#8a8f98" stroke="#5d6a72" stroke-width="2"/><circle cx="130" cy="56" r="9" fill="#e74c3c" stroke="#a8231a" stroke-width="2"/><circle cx="158" cy="70" r="9" fill="#f2c200" stroke="#b8900a" stroke-width="2"/><circle cx="132" cy="84" r="9" fill="#3498db" stroke="#1a6aa8" stroke-width="2"/><rect x="112" y="220" width="16" height="10" fill="#3d2716"/><rect x="232" y="220" width="16" height="10" fill="#3d2716"/></svg>`
+`<svg viewBox="0 0 360 240"><path d="M130 52 Q180 26 230 52" fill="none" stroke="#2E3D4F" stroke-width="9" stroke-linecap="round"/><rect x="52" y="58" width="256" height="150" rx="18" fill="#5B6B7D" stroke="#2E3D4F" stroke-width="4"/><rect x="52" y="58" width="256" height="150" rx="18" fill="url(#g1)" opacity=".25"/><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><circle cx="118" cy="133" r="46" fill="#1C2634" stroke="#0E1626" stroke-width="4"/><g fill="#8A9BA8"><circle cx="100" cy="118" r="4"/><circle cx="118" cy="118" r="4"/><circle cx="136" cy="118" r="4"/><circle cx="100" cy="133" r="4"/><circle cx="118" cy="133" r="4"/><circle cx="136" cy="133" r="4"/><circle cx="100" cy="148" r="4"/><circle cx="118" cy="148" r="4"/><circle cx="136" cy="148" r="4"/></g><rect x="182" y="92" width="104" height="36" rx="7" fill="#DCE6F2" stroke="#2E3D4F" stroke-width="3"/><line x1="196" y1="110" x2="272" y2="110" stroke="#b8900a" stroke-width="2"/><line x1="232" y1="96" x2="232" y2="124" stroke="#c0392b" stroke-width="3"/><circle cx="212" cy="162" r="14" fill="#C8D4E0" stroke="#2E3D4F" stroke-width="3"/><circle cx="258" cy="162" r="14" fill="#C8D4E0" stroke="#2E3D4F" stroke-width="3"/><rect x="196" y="158" width="32" height="6" rx="3" fill="#2E3D4F"/><rect x="242" y="158" width="32" height="6" rx="3" fill="#2E3D4F"/></svg>`,
+`<svg viewBox="0 0 360 240"><line x1="180" y1="58" x2="128" y2="10" stroke="#8a8f98" stroke-width="5" stroke-linecap="round"/><line x1="180" y1="58" x2="232" y2="10" stroke="#8a8f98" stroke-width="5" stroke-linecap="round"/><circle cx="128" cy="10" r="5" fill="#c0392b"/><circle cx="232" cy="10" r="5" fill="#c0392b"/><rect x="46" y="58" width="268" height="152" rx="16" fill="#3A4A63" stroke="#1C2634" stroke-width="4"/><rect x="64" y="74" width="176" height="120" rx="10" fill="#7cc4e8" stroke="#2a4a5a" stroke-width="4"/><circle cx="110" cy="108" r="20" fill="#ffd94a" opacity=".9"/><path d="M64 168 Q110 128 152 164 T240 164 V194 H64 Z" fill="#2E9E8A"/><path d="M64 180 Q120 150 180 176 T240 176 V194 H64 Z" fill="#1B6B5C"/><circle cx="262" cy="100" r="13" fill="#C8D4E0" stroke="#1C2634" stroke-width="3"/><circle cx="262" cy="138" r="13" fill="#C8D4E0" stroke="#1C2634" stroke-width="3"/><g stroke="#1C2634" stroke-width="3"><line x1="252" y1="168" x2="276" y2="168"/><line x1="252" y1="178" x2="276" y2="178"/><line x1="252" y1="188" x2="276" y2="188"/></g></svg>`,
+`<svg viewBox="0 0 360 240"><circle cx="180" cy="112" r="86" fill="none" stroke="#C8D4E0" stroke-width="7"/><circle cx="180" cy="112" r="66" fill="none" stroke="#C8D4E0" stroke-width="2" opacity=".6"/><circle cx="180" cy="112" r="46" fill="none" stroke="#C8D4E0" stroke-width="2" opacity=".6"/><g fill="#C97B3D" stroke="#7A4A1E" stroke-width="2"><ellipse cx="180" cy="62" rx="17" ry="40" transform="rotate(0 180 112)"/><ellipse cx="180" cy="62" rx="17" ry="40" transform="rotate(120 180 112)"/><ellipse cx="180" cy="62" rx="17" ry="40" transform="rotate(240 180 112)"/></g><circle cx="180" cy="112" r="17" fill="#5B6B7D" stroke="#2E3D4F" stroke-width="3"/><circle cx="180" cy="112" r="6" fill="#C8D4E0"/><rect x="172" y="196" width="16" height="24" fill="#8a8f98" stroke="#2E3D4F" stroke-width="2"/><ellipse cx="180" cy="224" rx="72" ry="11" fill="#2E3D4F" stroke="#1C2634" stroke-width="3"/></svg>`,
+`<svg viewBox="0 0 360 240"><rect x="70" y="34" width="220" height="186" rx="14" fill="#C8D4E0" stroke="#7A8FA8" stroke-width="4"/><rect x="70" y="34" width="220" height="40" rx="14" fill="#9AA8B8"/><rect x="86" y="46" width="66" height="16" rx="4" fill="#2a4a5a"/><circle cx="180" cy="54" r="8" fill="#c0392b" stroke="#7a1f14" stroke-width="2"/><circle cx="206" cy="54" r="8" fill="#27ae60" stroke="#0f5c2e" stroke-width="2"/><circle cx="232" cy="54" r="8" fill="#C8D4E0" stroke="#8a8f98" stroke-width="2"/><circle cx="262" cy="54" r="8" fill="#C8D4E0" stroke="#8a8f98" stroke-width="2"/><circle cx="180" cy="142" r="54" fill="#2a6a8a" stroke="#f5f0e0" stroke-width="7"/><circle cx="180" cy="142" r="40" fill="#7cc4e8"/><path d="M148 150 Q164 138 180 150 T212 150" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M148 164 Q164 152 180 164 T212 164" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/><rect x="86" y="220" width="18" height="10" fill="#1C2634"/><rect x="256" y="220" width="18" height="10" fill="#1C2634"/></svg>`,
+`<svg viewBox="0 0 360 240"><rect x="96" y="18" width="168" height="206" rx="16" fill="#B8C8D8" stroke="#7A8FA8" stroke-width="4"/><line x1="96" y1="104" x2="264" y2="104" stroke="#7A8FA8" stroke-width="4"/><rect x="238" y="52" width="10" height="34" rx="5" fill="#8a8f98" stroke="#5d6a72" stroke-width="2"/><rect x="238" y="130" width="10" height="44" rx="5" fill="#8a8f98" stroke="#5d6a72" stroke-width="2"/><circle cx="130" cy="56" r="9" fill="#D95D4E" stroke="#A83A30" stroke-width="2"/><circle cx="158" cy="70" r="9" fill="#D9B45A" stroke="#A8872E" stroke-width="2"/><circle cx="132" cy="84" r="9" fill="#4A90C2" stroke="#2A5A82" stroke-width="2"/><rect x="112" y="220" width="16" height="10" fill="#1C2634"/><rect x="232" y="220" width="16" height="10" fill="#1C2634"/></svg>`
 ];
-let level=0, box=[], screwsLeft=0, status="playing";
+let level=(window.MG3_STARS_ENABLED!==false)?(function(){try{var v=parseInt(localStorage.getItem('mg3_a_level')||'0',10);return (v>=0&&v<LEVELS.length)?v:0;}catch(e){return 0;}})():0, box=[], screwsLeft=0, status="playing";
+var combo=0,maxCombo=0,lastElimAt=0;
 const app=document.getElementById("appliance"), boxEl=document.getElementById("box"),
  levelLabel=document.getElementById("levelLabel"), countLabel=document.getElementById("countLabel"),
  tip=document.getElementById("tip"), fx=document.getElementById("fx");
@@ -135,7 +136,7 @@ function beep(f){
 }
 function sfxWin(){[523,659,784,1047,1319].forEach((n,i)=>tone(n,i*.09,.22,"sine",.1));}
 /* ---- 粒子与飘分（表现层） ---- */
-const COLORS={red:"#e74c3c",blue:"#3498db",yellow:"#f2c200",green:"#27ae60",purple:"#8e44ad"};
+const COLORS={red:"#D95D4E",blue:"#4A90C2",yellow:"#D9B45A",green:"#2E9E8A",purple:"#8A9BA8"};
 function burst(x,y,color){
  for(let i=0;i<14;i++){
   const p=document.createElement("div");p.className="particle";
@@ -154,11 +155,13 @@ function flyToBox(d){
  const c=d.cloneNode(true);c.style.position="fixed";c.style.left=r.left+"px";c.style.top=r.top+"px";c.style.margin="0";c.style.zIndex="20";c.style.pointerEvents="none";document.body.appendChild(c);
  c.animate([{transform:"translate(0,0) scale(1) rotate(0deg)",opacity:1},{transform:`translate(${br.left+br.width/2-r.left-22}px,${br.top+br.height/2-r.top-22}px) scale(.55) rotate(300deg)`,opacity:.9}],{duration:220,easing:"ease-in"}).onfinish=()=>c.remove();
 }
+function mg3StarsSuffix(g){if(window.MG3_STARS_ENABLED===false)return"";try{var m=JSON.parse(localStorage.getItem('mg3_'+g+'_stars')||'{}');var n=m[String(level+1)]||0;return n?' '+'★'.repeat(n)+'☆'.repeat(3-n):'';}catch(e){return"";}}
 function render(){
  const L=LEVELS[level];
+ combo=0;maxCombo=0;lastElimAt=0;
  document.getElementById("devPic").innerHTML=DEV_SVG[level];
  document.getElementById("devName").textContent=L.name;
- levelLabel.textContent="第 "+(level+1)+" 关 · "+L.name;
+ levelLabel.textContent="第 "+(level+1)+" 关 · "+L.name+mg3StarsSuffix('a');
  app.querySelectorAll(".screw").forEach(e=>e.remove());
  box=[]; screwsLeft=L.screws.length; status="playing";
  countLabel.textContent="剩余 "+screwsLeft+" 颗";
@@ -192,18 +195,24 @@ function onScrew(d){
  const n=box.filter(c=>c===color).length;
  if(n===3){
   box=box.filter(c=>c!==color);
-  tip.textContent="三颗 "+{red:"红",blue:"蓝",yellow:"黄",green:"绿",purple:"紫"}[color]+"螺丝消除！";
+  var cBonus=0;
+  if(window.MG3_COMBO_ENABLED!==false){
+   var _now=performance.now();
+   combo=(_now-lastElimAt<=6000)?combo+1:1;lastElimAt=_now;maxCombo=Math.max(maxCombo,combo);
+   cBonus=combo>=2?Math.min(10*combo,50):0;
+  }
+  tip.textContent="三颗 "+{red:"红",blue:"蓝",yellow:"黄",green:"绿",purple:"铜"}[color]+"螺丝消除！"+(cBonus?"连击 x"+combo+" +"+cBonus:"");
   beep(880);
   const br=boxEl.getBoundingClientRect(),ar=app.getBoundingClientRect();
   burst(br.left-ar.left+br.width/2, br.top-ar.top-90, COLORS[color]);
-  floatScore(br.left-ar.left+br.width/2, br.top-ar.top-105, "+30");
+  floatScore(br.left-ar.left+br.width/2, br.top-ar.top-105, "+30"+(cBonus?" · 连击 x"+combo+" +"+cBonus:""));
  }
- else tip.textContent="已拧下 1 颗"+{red:"红",blue:"蓝",yellow:"黄",green:"绿",purple:"紫"}[color]+"螺丝";
+ else tip.textContent="已拧下 1 颗"+{red:"红",blue:"蓝",yellow:"黄",green:"绿",purple:"铜"}[color]+"螺丝";
  drawBox();
  if(screwsLeft===0){status="win";sfxWin();setTimeout(()=>{document.getElementById("winText").textContent=level===LEVELS.length-1?"五台旧电器全修好了，你是金牌修理工！":"这台"+LEVELS[level].name+"修好了";document.getElementById("nextBtn").style.display=level===LEVELS.length-1?"none":"";document.getElementById("winOv").classList.add("show");},250);return;}
  if(box.length>=7){status="fail";setTimeout(()=>document.getElementById("failOv").classList.add("show"),250);}
 }
-document.getElementById("nextBtn").addEventListener("click",()=>{document.getElementById("winOv").classList.remove("show");level=Math.min(level+1,LEVELS.length-1);render();});
+document.getElementById("nextBtn").addEventListener("click",()=>{document.getElementById("winOv").classList.remove("show");level=Math.min(level+1,LEVELS.length-1);try{localStorage.setItem('mg3_a_level',level)}catch(e){}render();});
 document.getElementById("replayBtn").addEventListener("click",()=>{document.getElementById("winOv").classList.remove("show");render();});
 document.getElementById("retryBtn").addEventListener("click",()=>{document.getElementById("failOv").classList.remove("show");render();});
 document.getElementById("restartBtn").addEventListener("click",render);
@@ -225,7 +234,7 @@ function applySkin(id){
 }
 SYS.init({
   gameId:'a', gameName:'螺丝修理铺',
-  theme:{primary:'#f0a13e',accent:'#d97d16',dark:'#4a3220',card:'#fff8ea',cardText:'#333'},
+  theme:{primary:'#C97B3D',accent:'#A8662E',dark:'#16233A',card:'#16233A',cardText:'#DCE6F2'},
   shopItems:[
     {id:'gold-screw',name:'金螺丝皮肤',desc:'螺丝全部变成金色，闪闪发光。',price:80},
     {id:'cherry-box',name:'樱桃木工具盒',desc:'电器台面与工具盒换成樱桃木红棕主题。',price:150},
@@ -243,6 +252,7 @@ document.getElementById('mg3ShareBtn').addEventListener('click',function(){SYS.s
 document.getElementById('mg3WinAdBtn').addEventListener('click',function(){SYS.ads.showRewarded();});
 /* 体力：开一关扣 1（开局扣，不是胜利扣）。按关卡首次开局扣，重玩/重试同一关不重复扣。 */
 var chargedLevel=window.__game.state.level, failedThisAttempt=false;
+var failCount=0;
 /* 扣费成功才放行当前关；体力为 0 时只弹提示、不盖住玩法区，看广告恢复后再扣费放行。 */
 function staminaReady(){
   if(SYS.stamina.consume()){chargedLevel=window.__game.state.level;return true;}
@@ -253,25 +263,38 @@ var _render=window.render;
 window.render=function(){
   var lvl=window.__game.state.level;
   if(lvl!==chargedLevel){
-    if(SYS.stamina.consume()){chargedLevel=lvl;failedThisAttempt=false;}
+    if(SYS.stamina.consume()){chargedLevel=lvl;failedThisAttempt=false;failCount=0;}
     else{SYS.ui.showStaminaModal(function(){if(staminaReady())_render();});return;} /* 体力不足：看广告恢复后自动开新关 */
   }
   _render();
 };
-/* 胜利钩子：赢关 +30，首尝试通关（完美）+20，幸运扳手 +10；记最佳成绩 */
+/* 胜利钩子：赢关 +30，首尝试通关（完美）+20，幸运扳手 +10；记最佳成绩；2026-12-09 加：星级（零失败=3 星）、连击金币（最高连击≥3 +10、≥5 +20）、每日挑战（零失败通关 +50） */
 function onWin(){
-  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS;
+  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS, M=SYS.meta;
   if(!failedThisAttempt)gain+=SYS.constants.PERFECT_COINS;
   gain+=bonus;
+  var comboBonus=0,dailyBonus=0;
+  if(M&&M.stars()){
+   var stars=failCount===0?3:(failCount===1?2:1);
+   M.setStars('a',st.level,stars);
+   var wt=document.getElementById('winText');
+   if(wt)wt.textContent+=' '+M.starsText(stars);
+  }
+  if(M&&M.combo()){
+   if(maxCombo>=5)comboBonus=20;else if(maxCombo>=3)comboBonus=10;
+   gain+=comboBonus;
+  }
+  if(M)dailyBonus=M.dailyClaim('a',!failedThisAttempt);
+  gain+=dailyBonus;
   SYS.coins.add(gain,'通关奖励');
   SYS.best.record({level:st.level,score:st.level*100});
-  SYS.ui.toast('通关！+'+gain+' 金币'+(!failedThisAttempt?'（含完美 +20）':'')+(bonus?'（幸运扳手 +'+bonus+'）':''));
+  SYS.ui.toast('通关！+'+gain+' 金币'+(!failedThisAttempt?'（含完美 +20）':'')+(bonus?'（幸运扳手 +'+bonus+'）':'')+(comboBonus?'（连击 +'+comboBonus+'）':'')+(dailyBonus?'（今日挑战 +50）':''));
 }
 new MutationObserver(function(){
   if(document.getElementById('winOv').classList.contains('show'))onWin();
 }).observe(document.getElementById('winOv'),{attributes:true,attributeFilter:['class']});
 new MutationObserver(function(){
-  if(document.getElementById('failOv').classList.contains('show'))failedThisAttempt=true;
+  if(document.getElementById('failOv').classList.contains('show')){failedThisAttempt=true;failCount++;}
 }).observe(document.getElementById('failOv'),{attributes:true,attributeFilter:['class']});
 /* 首次启动：合规横条（不弹窗）→ 当日签到每天最多自动弹一次 */
 SYS.compliance.showIfNeeded(function(){SYS.checkin.maybeAutoShow();});

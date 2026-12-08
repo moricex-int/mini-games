@@ -6,22 +6,22 @@
 <title>楼顶跳跳跳</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#1a1033 0%,#2e1a4e 55%,#3d2340 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px}
-h1{font-size:24px;margin:8px 0 2px;letter-spacing:2px;background:linear-gradient(90deg,#ffd97a,#ff8c42,#ff5a6e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 12px rgba(255,140,66,.35)}
-.sub{font-size:13px;color:#d9b8e8;margin-bottom:12px}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#0A1224 0%,#0E1B33 55%,#16233A 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px}
+h1{font-size:24px;margin:8px 0 2px;letter-spacing:2px;background:linear-gradient(90deg,#DCE6F2,#B8D4E8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 12px rgba(201,123,61,.25)}
+.sub{font-size:13px;color:#8FA3BC;margin-bottom:12px}
 #hud{width:100%;max-width:380px;display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:10px;gap:6px}
 #hud span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 10px;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap}
-#hud button{background:linear-gradient(180deg,#ff9a4d,#ff6a35);color:#fff;border:none;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(255,106,53,.45)}
+#hud button{background:linear-gradient(180deg,#C08245,#B25B2A);color:#fff;border:none;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(178,91,42,.45)}
 #hud button:active{transform:translateY(1px)}
 #wrap{position:relative;width:360px;height:520px}
-canvas{display:block;width:360px;height:520px;background:linear-gradient(180deg,#2e1a5e,#e2605a 70%,#ffb35c);border-radius:18px;border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 0 4px rgba(255,154,77,.15);touch-action:none}
-#tip{margin-top:12px;font-size:13px;color:#f2d8ff;text-align:center;min-height:18px;max-width:380px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 14px}
+canvas{display:block;width:360px;height:520px;background:linear-gradient(180deg,#0A1224,#1B2A44 55%,#2E3D55 82%,#A8662E);border-radius:18px;border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 0 4px rgba(201,123,61,.15);touch-action:none}
+#tip{margin-top:12px;font-size:13px;color:#B8C8D8;text-align:center;min-height:18px;max-width:380px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 14px}
 .overlay{position:fixed;inset:0;background:rgba(10,5,25,.68);display:none;align-items:center;justify-content:center;z-index:10;backdrop-filter:blur(3px)}
 .overlay.show{display:flex}
 .card{background:linear-gradient(180deg,#fffdf8,#ffe9d6);color:#333;border-radius:20px;padding:26px 28px;text-align:center;max-width:300px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .card h2{font-size:22px;margin-bottom:8px;color:#3a2a1a}
 .card p{font-size:14px;color:#7a6a5a;margin-bottom:18px}
-.card button{background:linear-gradient(180deg,#ff9a4d,#ff6a35);color:#fff;border:none;border-radius:12px;padding:11px 20px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 4px 12px rgba(255,106,53,.4)}
+.card button{background:linear-gradient(180deg,#C08245,#B25B2A);color:#fff;border:none;border-radius:12px;padding:11px 20px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 4px 12px rgba(178,91,42,.4)}
 .card button:active{transform:translateY(1px)}
 /* ---- v3 系统层：皮肤 / 主题（商店装备后由胶水代码切 body 属性） ---- */
 body[data-theme="neon"] canvas{box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 0 4px rgba(0,255,220,.35),0 0 28px rgba(255,0,180,.45)}
@@ -94,6 +94,7 @@ function releaseJump(){
  tip.textContent="跳！";
  chargeStop();sfx.jump();
 }
+var streak=0,maxStreak=0;
 function landCheck(){
  if(!player.air||player.vy<0)return;
  if(player.y>=ROOF_Y){
@@ -104,9 +105,14 @@ function landCheck(){
    if(bi>curIdx){
     const b=buildings[bi],center=b.x+b.w/2;
     const perfect=Math.abs(px-center)<12;
-    score+=perfect?2:1;
+    var _gain=1;
+    if(window.MG3_COMBO_ENABLED!==false){
+     if(perfect){streak++;maxStreak=Math.max(maxStreak,streak);_gain=1+streak;}
+     else{streak=0;}
+    }else if(perfect){_gain=2;}
+    score+=_gain;
     if(score>best){best=score;try{localStorage.setItem("lt_best",best)}catch(e){}}
-    tip.textContent=perfect?"完美落点！+2 栋":"落到楼顶了，+1 栋";
+    tip.textContent=perfect?("完美落点！+"+_gain+" 栋"+(streak>=2?" · 完美连击 x"+streak:"")):"落到楼顶了，+1 栋";
     if(perfect){sfx.perfect();spawnSpark(px,ROOF_Y);}else{sfx.land();}
     curIdx=bi;updateHud();
     if(score>=TARGETS[level]){
@@ -175,7 +181,7 @@ function spawnConfetti(){
  for(let i=0;i<60;i++)fxP.push({x:40+Math.random()*280,y:60+Math.random()*120,vx:(Math.random()-0.5)*120,vy:20+Math.random()*90,life:1.2+Math.random()*0.8,max:2,r:2.5+Math.random()*3,c:["255,140,90","255,214,90","120,220,160","140,180,255"][i%4]});
 }
 function hash(n){const h=Math.sin(n*127.1+311.7)*43758.5453;return h-Math.floor(h);}
-const FACADES=[["#4b4a72","#333152"],["#5d4a6e","#443659"],["#40607a","#2b4359"],["#6a4a56","#4c333e"],["#47586f","#31435a"],["#54486e","#3a3152"]];
+const FACADES=[["#2E3D55","#1C2634"],["#3A4A63","#232D3D"],["#33506B","#1F3049"],["#3D4A5E","#27323F"],["#46586E","#2E3D4F"],["#35415A","#1F2A3D"]];
 
 function drawSkyline(t,par,color,step,minH,maxH,seedOff){
  ctx.fillStyle=color;
@@ -310,11 +316,11 @@ function drawChargeBar(t){
  if(!charging)return;
  const bw=220,bx=(W-bw)/2,by=H-44;
  ctx.save();
- ctx.shadowColor="rgba(255,140,66,.9)";ctx.shadowBlur=10+8*Math.sin(t*12);
+ ctx.shadowColor="rgba(201,123,61,.9)";ctx.shadowBlur=10+8*Math.sin(t*12);
  ctx.fillStyle="rgba(18,8,40,.6)";rr(bx-4,by-4,bw+8,26,13);ctx.fill();
  ctx.restore();
  const grad=ctx.createLinearGradient(bx,0,bx+bw,0);
- grad.addColorStop(0,"#37e08a");grad.addColorStop(0.55,"#ffd23e");grad.addColorStop(0.85,"#ff5a3c");
+ grad.addColorStop(0,"#7FB8D8");grad.addColorStop(0.55,"#D9AE72");grad.addColorStop(0.85,"#C97B3D");
  ctx.fillStyle=grad;rr(bx,by,Math.max(10,bw*power),18,9);ctx.fill();
  ctx.fillStyle="rgba(255,255,255,.55)";
  for(let k=1;k<10;k++){const tx=bx+bw*k/10;ctx.fillRect(tx,by+2,1,14);}
@@ -350,15 +356,15 @@ function draw(){
  ctx.translate(0,fallY);
  /* 黄昏天空 */
  const sky=ctx.createLinearGradient(0,-240,0,H);
- sky.addColorStop(0,"#2e1a5e");sky.addColorStop(0.42,"#7a3b6e");sky.addColorStop(0.72,"#e2605a");sky.addColorStop(1,"#ffb35c");
+ sky.addColorStop(0,"#0A1224");sky.addColorStop(0.55,"#16233A");sky.addColorStop(0.85,"#2E3D55");sky.addColorStop(1,"#A8662E");
  ctx.fillStyle=sky;ctx.fillRect(0,-240,W,H+240);
  /* 落日 */
  const sg=ctx.createRadialGradient(288,150,4,288,150,90);
- sg.addColorStop(0,"rgba(255,214,140,.95)");sg.addColorStop(0.35,"rgba(255,160,90,.55)");sg.addColorStop(1,"rgba(255,140,80,0)");
+ sg.addColorStop(0,"rgba(220,235,250,.9)");sg.addColorStop(0.35,"rgba(180,205,235,.5)");sg.addColorStop(1,"rgba(160,190,230,0)");
  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(288,150,90,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#ffe9b0";ctx.beginPath();ctx.arc(288,150,24,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#E8F1F8";ctx.beginPath();ctx.arc(288,150,24,0,Math.PI*2);ctx.fill();
  /* 云 */
- ctx.fillStyle="rgba(255,190,150,.28)";
+ ctx.fillStyle="rgba(180,210,240,.25)";
  [[50,70],[180,46],[290,88],[120,120]].forEach(([cx0,cy],ci)=>{
   const cx=((cx0+t*(6+ci*2))%(W+180))-90;
   ctx.beginPath();
@@ -368,14 +374,14 @@ function draw(){
   ctx.fill();
  });
  /* 远景楼群剪影 */
- drawSkyline(t,0.22,"rgba(42,28,74,.85)",36,42,130,0);
- drawSkyline(t,0.45,"rgba(58,38,92,.9)",48,26,80,1000);
+ drawSkyline(t,0.22,"rgba(14,22,38,.85)",36,42,130,0);
+ drawSkyline(t,0.45,"rgba(22,35,58,.9)",48,26,80,1000);
  /* 楼 */
  buildings.forEach((b,i)=>drawBuilding(b,i,t));
  /* 玩家影子 */
  if(!player.air){
-  ctx.fillStyle="rgba(0,0,0,.28)";
-  ctx.beginPath();ctx.ellipse(player.x-camX,ROOF_Y+3,12,3.5,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="rgba(0,0,0,.35)";
+  ctx.beginPath();ctx.ellipse(player.x-camX,ROOF_Y+3,14,3.5,0,0,Math.PI*2);ctx.fill();
  }
  drawPlayer(player.x-camX,player.y,t);
  /* 粒子 */
@@ -438,7 +444,7 @@ function applySkin(id){
 }
 SYS.init({
   gameId:'f', gameName:'楼顶跳跳跳',
-  theme:{primary:'#ff9a4d',accent:'#ff6a35',dark:'#2e1a4e',card:'#fffdf8',cardText:'#333'},
+  theme:{primary:'#C97B3D',accent:'#A8662E',dark:'#0E1626',card:'#16233A',cardText:'#DCE6F2'},
   shopItems:[
     {id:'neon-roof',name:'霓虹楼顶主题',desc:'楼顶描上霓虹光边，夜色里更亮眼。',price:80},
     {id:'moon-night',name:'月夜皮肤',desc:'整个夜空换成深蓝月夜，小人影子更清晰。',price:150},
@@ -456,11 +462,11 @@ document.getElementById('mg3ShareBtn').addEventListener('click',function(){SYS.s
 document.getElementById('mg3WinAdBtn').addEventListener('click',function(){SYS.ads.showRewarded();});
 /* 完美落点计数：监听计分牌文本变化（+2=完美落点，+1=普通落点），只统计本关本尝试 */
 var perfectCount=0,jumpsMade=0,lastScore=0;
-function resetAttempt(){perfectCount=0;jumpsMade=0;lastScore=0;}
+function resetAttempt(){perfectCount=0;jumpsMade=0;lastScore=0;streak=0;maxStreak=0;}
 new MutationObserver(function(){
   var m=/(\d+)/.exec(document.getElementById('scoreLabel').textContent||'');
   var s=m?+m[1]:0;
-  if(s>lastScore){var d=s-lastScore;if(d===2)perfectCount++;jumpsMade++;}
+  if(s>lastScore){var d=s-lastScore;if(d>=2)perfectCount++;jumpsMade++;}
   lastScore=s;
 }).observe(document.getElementById('scoreLabel'),{childList:true,characterData:true,subtree:true});
 /* 体力：开一关扣 1（开局扣，不是胜利扣）。按关卡首次开局扣，重玩/重试同一关不重复扣。 */
@@ -485,14 +491,29 @@ window.loadLevel=function(lvl){
   }
   _loadLevel();
 };
-/* 胜利钩子：赢关 +30；完美奖励按落点完美比例折算（完美落点数 ÷ 总落点数 × 20，四舍五入，全完美得满 20）；幸运运动鞋 +10；记最佳成绩 */
+/* 胜利钩子：赢关 +30；完美奖励按落点完美比例折算（完美落点数 ÷ 总落点数 × 20，四舍五入，全完美得满 20）；幸运运动鞋 +10；记最佳成绩；2026-12-09 加：完美连击（连续完美落点每次多 +1 栋，第 2 个起 +3、第 3 个 +4；结算按最高连击 ≥3 +10、≥5 +20）、段位（单关完美落点 ≥3 铜、≥5 银、≥8 金）、每日挑战（单关内连续完美 ≥3 次 +50） */
 function onWin(){
-  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS;
+  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS, M=SYS.meta;
   var perfectBonus=jumpsMade>0?Math.round(SYS.constants.PERFECT_COINS*perfectCount/jumpsMade):0;
   gain+=perfectBonus+bonus;
+  var comboBonus=0,dailyBonus=0,medal=0;
+  if(M&&M.combo()){
+   if(maxStreak>=5)comboBonus=20;else if(maxStreak>=3)comboBonus=10;
+   gain+=comboBonus;
+  }
+  if(M&&M.stars()){
+   medal=perfectCount>=8?3:(perfectCount>=5?2:(perfectCount>=3?1:0));
+   if(medal>0){
+    M.setMedal('f',medal);
+    var wt=document.getElementById('winText');
+    if(wt)wt.textContent+=' · '+M.medalName(medal)+'段位';
+   }
+  }
+  if(M)dailyBonus=M.dailyClaim('f',maxStreak>=3);
+  gain+=dailyBonus;
   SYS.coins.add(gain,'通关奖励');
   SYS.best.record({level:st.level,score:st.score});
-  SYS.ui.toast('通关！+'+gain+' 金币'+(perfectBonus?'（完美落点 +'+perfectBonus+'）':'')+(bonus?'（幸运运动鞋 +'+bonus+'）':''));
+  SYS.ui.toast('通关！+'+gain+' 金币'+(perfectBonus?'（完美落点 +'+perfectBonus+'）':'')+(bonus?'（幸运运动鞋 +'+bonus+'）':'')+(comboBonus?'（完美连击 +'+comboBonus+'）':'')+(dailyBonus?'（今日挑战 +50）':''));
   window.__mg3Perfect={perfect:perfectCount,jumps:jumpsMade,bonus:perfectBonus};
 }
 new MutationObserver(function(){

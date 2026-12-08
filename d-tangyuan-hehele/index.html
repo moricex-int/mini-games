@@ -11,31 +11,31 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:
   radial-gradient(420px 220px at 12% -40px,rgba(255,120,40,.28),transparent 60%),
   radial-gradient(420px 220px at 88% -40px,rgba(255,120,40,.28),transparent 60%),
   radial-gradient(600px 300px at 50% 110%,rgba(255,80,30,.16),transparent 60%),
-  linear-gradient(180deg,#1c0d03 0%,#2a1408 45%,#3a1c0c 100%)}
+  linear-gradient(180deg,#0E1626 0%,#141B2E 45%,#1C2634 100%)}
 h1{font-size:24px;margin:4px 0 2px;letter-spacing:2px;
- background:linear-gradient(180deg,#fff3c4,#ffc93c 55%,#e8930c);
+ background:linear-gradient(180deg,#E8F1F8,#D9AE72 55%,#C97B3D);
  -webkit-background-clip:text;background-clip:text;color:transparent;
  text-shadow:0 2px 12px rgba(255,170,40,.25)}
-.sub{font-size:13px;color:#f0c98f;margin-bottom:12px;text-shadow:0 1px 4px rgba(0,0,0,.5);max-width:380px;text-align:center;line-height:1.5}
+.sub{font-size:13px;color:#B8C8D8;margin-bottom:12px;text-shadow:0 1px 4px rgba(0,0,0,.5);max-width:380px;text-align:center;line-height:1.5}
 #hud{width:100%;max-width:380px;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px}
-.pill{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,210,140,.35);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
-.pill b{color:#ffd76a}
+.pill{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(160,190,220,.35);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
+.pill b{color:#D9AE72}
 #nextChip{display:flex;align-items:center;gap:6px}
 #nextDot{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid rgba(0,0,0,.25);box-shadow:inset -2px -3px 4px rgba(0,0,0,.25),inset 2px 3px 4px rgba(255,255,255,.7)}
-#hud button{background:linear-gradient(180deg,#ffb03a,#e67e22);color:#fff;border:1px solid #ffcf7d;border-radius:999px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(230,126,34,.45),inset 0 1px 0 rgba(255,255,255,.5);white-space:nowrap;flex-shrink:0}
+#hud button{background:linear-gradient(180deg,#C99247,#A8662E);color:#fff;border:1px solid #D9AE72;border-radius:999px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(168,102,46,.45),inset 0 1px 0 rgba(255,255,255,.5);white-space:nowrap;flex-shrink:0}
 #hud button:active{transform:translateY(1px)}
 #wrap{position:relative;width:320px;height:480px;filter:drop-shadow(0 14px 28px rgba(0,0,0,.55))}
-canvas{display:block;width:320px;height:480px;border-radius:18px;border:4px solid #6e4218;box-shadow:inset 0 0 0 2px #a9743f,0 0 0 1px rgba(255,200,120,.25);touch-action:none}
-#tip{margin-top:12px;font-size:13px;color:#f0c98f;text-align:center;min-height:18px;max-width:380px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-#tiers{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;font-size:12px;color:#e8cfa8;max-width:380px}
+canvas{display:block;width:320px;height:480px;border-radius:18px;border:4px solid #2A3A55;box-shadow:inset 0 0 0 2px #5B6B7D,0 0 0 1px rgba(160,190,220,.25);touch-action:none}
+#tip{margin-top:12px;font-size:13px;color:#B8C8D8;text-align:center;min-height:18px;max-width:380px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#tiers{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;font-size:12px;color:#9FB0C8;max-width:380px}
 #tiers span{display:flex;align-items:center;gap:5px}
 #tiers i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1.5px solid rgba(0,0,0,.3);box-shadow:inset -1px -2px 3px rgba(0,0,0,.25),inset 1px 2px 3px rgba(255,255,255,.6)}
 .overlay{position:fixed;inset:0;background:rgba(10,4,0,.7);display:none;align-items:center;justify-content:center;z-index:10}
 .overlay.show{display:flex}
-.card{background:linear-gradient(180deg,#fffaf0,#ffeec9);color:#333;border-radius:18px;padding:26px 28px;text-align:center;max-width:300px;box-shadow:0 18px 40px rgba(0,0,0,.6);border:2px solid #e8b64c}
-.card h2{font-size:22px;margin-bottom:8px;color:#8a4b12}
-.card p{font-size:14px;color:#7a5b3a;margin-bottom:18px}
-.card button{background:linear-gradient(180deg,#ffb03a,#e67e22);color:#fff;border:none;border-radius:999px;padding:11px 24px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 4px 12px rgba(230,126,34,.5)}
+.card{background:linear-gradient(180deg,#16233A,#1B2A44);color:#DCE6F2;border-radius:18px;padding:26px 28px;text-align:center;max-width:300px;box-shadow:0 18px 40px rgba(0,0,0,.6);border:2px solid #C97B3D}
+.card h2{font-size:22px;margin-bottom:8px;color:#C97B3D}
+.card p{font-size:14px;color:#9FB0C8;margin-bottom:18px}
+.card button{background:linear-gradient(180deg,#C99247,#A8662E);color:#fff;border:none;border-radius:999px;padding:11px 24px;font-size:16px;font-weight:700;cursor:pointer;margin:0 4px;box-shadow:0 4px 12px rgba(168,102,46,.5)}
 /* ---- v3 系统层：皮肤 / 主题（商店装备后由胶水代码切 body 属性；仅表现层） ---- */
 body[data-skin="gold"] canvas{border-color:#d9a400;box-shadow:0 0 18px rgba(255,217,59,.55)}
 body[data-theme="lantern"] #wrap{filter:drop-shadow(0 0 22px rgba(255,150,50,.45))}
@@ -73,14 +73,15 @@ const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 const W=320,H=480,LINE_Y=140,GRAV=1500;
 const MAX_DROPS=60; // 一局最多掉 60 颗汤圆：步数上限，到点结算（自娱自乐版失败条件）
 const TIERS=[
- {name:"芝麻",r:14,color:"#f7f1de",edge:"#d8c9a3",txt:"芝麻",score:1},
- {name:"花生",r:20,color:"#f6d8a8",edge:"#d9a75f",txt:"花生",score:3},
- {name:"红豆",r:28,color:"#e07856",edge:"#b65438",txt:"红豆",score:6},
- {name:"绿豆",r:39,color:"#a8d5a2",edge:"#6da866",txt:"绿豆",score:10},
- {name:"黑芝麻",r:55,color:"#5b5b6b",edge:"#3a3a48",txt:"黑芝麻",score:15},
- {name:"汤圆王",r:77,color:"#ffd93b",edge:"#d9a400",txt:"汤圆王",score:25}];
+ {name:"芝麻",r:14,color:"#E8EEF5",edge:"#B8C4D0",txt:"芝麻",score:1},
+ {name:"花生",r:20,color:"#D8E4F0",edge:"#8A9BA8",txt:"花生",score:3},
+ {name:"红豆",r:28,color:"#C96A5A",edge:"#8A3A30",txt:"红豆",score:6},
+ {name:"绿豆",r:39,color:"#8FB8A8",edge:"#4A8A7A",txt:"绿豆",score:10},
+ {name:"黑芝麻",r:55,color:"#3A4454",edge:"#1C2634",txt:"黑芝麻",score:15},
+ {name:"汤圆王",r:77,color:"#D9AE72",edge:"#C97B3D",txt:"汤圆王",score:25}];
 let balls=[],score=0,best=0,status="playing",
     nextTier=randNext(),aimX=W/2,cool=0,overTimer=0,dropsLeft=MAX_DROPS,endTimer=0;
+var chain=0,maxChain=0,lastMergeAt=0;
 try{best=+(localStorage.getItem("ty_best")||0)}catch(e){}
 const scoreLabel=document.getElementById("scoreLabel"),bestLabel=document.getElementById("bestLabel"),
  tip=document.getElementById("tip"),leftLabel=document.getElementById("leftLabel");
@@ -108,13 +109,13 @@ function sfxOver(){tone(392,392,0.16,"triangle",0.20);tone(311,311,0.16,"triangl
 
 /* ---------- 视觉特效状态（不参与物理） ---------- */
 let parts=[],floats=[],shake=0;
-function burst(x,y,tier){
+function burst(x,y,tier,txt){
  const t=TIERS[tier];
  for(let i=0;i<16;i++){
   const a=Math.random()*Math.PI*2,sp=40+Math.random()*160;
   parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-60,life:0,max:0.5+Math.random()*0.35,r:2+Math.random()*3.5,c:Math.random()<0.5?t.color:"#ffffff"});
  }
- floats.push({x:x,y:y-8,life:0,max:0.9,txt:"+"+t.score+" 分"});
+ floats.push({x:x,y:y-8,life:0,max:0.9,txt:txt||("+"+t.score+" 分")});
  shake=Math.max(shake,5);
 }
 function updateFx(dt){
@@ -172,9 +173,14 @@ function step(dt){
     const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
     balls.splice(i,1);balls.splice(j,1);
     balls.push({x:mx,y:my,vx:0,vy:-40,r:t.r,tier:nt,over:0,sq:0,born:performance.now(),warned:false});
-    score+=t.score;if(score>best){best=score;try{localStorage.setItem("ty_best",best)}catch(e){}}
-    tip.textContent="合成"+t.name+"！+ "+t.score+" 分";
-    burst(mx,my,nt);sfxMerge();
+    var _mg=performance.now(),_mult=1,_gained=t.score;
+    if(window.MG3_COMBO_ENABLED!==false){
+     chain=(_mg-lastMergeAt<=3000)?chain+1:1;lastMergeAt=_mg;maxChain=Math.max(maxChain,chain);
+     _mult=Math.min(chain,3);_gained=t.score*_mult;
+    }
+    score+=_gained;if(score>best){best=score;try{localStorage.setItem("ty_best",best)}catch(e){}}
+    tip.textContent="合成"+t.name+"！+ "+_gained+" 分"+(_mult>1?" · 连锁 x"+_mult:"");
+    burst(mx,my,nt,"+"+_gained+" 分"+(_mult>1?" · 连锁 x"+_mult:""));sfxMerge();
     updateHud();return;
    }
   }
@@ -197,19 +203,19 @@ function easeOutBack(x){const c=1.70158;return 1+ (c+1)*Math.pow(x-1,3)+c*Math.p
 function drawScene(now){
  // 夜市暖色底
  let g=ctx.createLinearGradient(0,0,0,H);
- g.addColorStop(0,"#2a1408");g.addColorStop(0.45,"#4a2410");g.addColorStop(1,"#6b3413");
+ g.addColorStop(0,"#0E1626");g.addColorStop(0.45,"#1B2A44");g.addColorStop(1,"#2A3448");
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  // 木碗内壁
  let ig=ctx.createLinearGradient(0,0,0,H);
- ig.addColorStop(0,"#fff6dc");ig.addColorStop(0.6,"#ffedbe");ig.addColorStop(1,"#f3d894");
+ ig.addColorStop(0,"#E8EEF5");ig.addColorStop(0.6,"#C8D4E0");ig.addColorStop(1,"#9AA8B8");
  ctx.fillStyle=ig;
  roundRect(12,12,W-24,H-24,12);ctx.fill();
  // 内壁底部阴影
  let sg=ctx.createLinearGradient(0,H-90,0,H);
- sg.addColorStop(0,"rgba(120,70,20,0)");sg.addColorStop(1,"rgba(120,70,20,.18)");
+ sg.addColorStop(0,"rgba(10,18,32,0)");sg.addColorStop(1,"rgba(10,18,32,.45)");
  ctx.fillStyle=sg;roundRect(12,12,W-24,H-24,12);ctx.fill();
  // 木纹碗沿：左右+底部
- ctx.fillStyle="#8a5a2e";roundRect(4,4,W-8,H-8,16);ctx.stroke();
+ ctx.fillStyle="#5B6B7D";roundRect(4,4,W-8,H-8,16);ctx.stroke();
  drawWoodBar(4,4,10,H-8);drawWoodBar(W-14,4,10,H-8);drawWoodBar(4,H-14,W-8,10);
  // 碗口木沿（顶部两段，中间留开口）
  drawWoodBar(4,4,86,10);drawWoodBar(W-90,4,86,10);
@@ -239,9 +245,9 @@ function drawScene(now){
 }
 function drawWoodBar(x,y,w,h){
  const g=h>w?ctx.createLinearGradient(x,0,x+w,0):ctx.createLinearGradient(0,y,0,y+h);
- g.addColorStop(0,"#a9743f");g.addColorStop(0.5,"#8a5a2e");g.addColorStop(1,"#6e4218");
+ g.addColorStop(0,"#5B6B7D");g.addColorStop(0.5,"#3A4A63");g.addColorStop(1,"#1C2634");
  ctx.fillStyle=g;roundRect(x,y,w,h,5);ctx.fill();
- ctx.strokeStyle="rgba(60,30,5,.35)";ctx.lineWidth=1;
+ ctx.strokeStyle="rgba(10,18,32,.4)";ctx.lineWidth=1;
  ctx.beginPath();
  if(h>w){ctx.moveTo(x+w/2,y+4);ctx.lineTo(x+w/2,y+h-4);}
  else{ctx.moveTo(x+4,y+h/2);ctx.lineTo(x+w-4,y+h/2);}
@@ -374,6 +380,7 @@ function loop(now){
 }
 function restart(){
  balls=[];score=0;status="playing";nextTier=randNext();overTimer=0;parts=[];floats=[];shake=0;
+ chain=0;maxChain=0;lastMergeAt=0;
  dropsLeft=MAX_DROPS;endTimer=0;
  document.getElementById("overOv").classList.remove("show");
  document.querySelector("#overOv h2").textContent="堆到顶啦";
@@ -399,7 +406,7 @@ function applySkin(id){
 }
 SYS.init({
   gameId:'d', gameName:'汤圆合合乐',
-  theme:{primary:'#ffb03a',accent:'#e67e22',dark:'#2a1408',card:'#fff8ea',cardText:'#333'},
+  theme:{primary:'#C97B3D',accent:'#A8662E',dark:'#141B2E',card:'#16233A',cardText:'#DCE6F2'},
   shopItems:[
     {id:'gold-tangyuan',name:'金汤圆皮肤',desc:'汤圆全部变成金色，颗颗闪闪发光。',price:80},
     {id:'lantern-night',name:'暖夜灯笼主题',desc:'汤圆碗外多一圈暖夜灯笼光晕，夜市氛围更浓。',price:150},
@@ -438,10 +445,25 @@ document.getElementById('againBtn').addEventListener('click',window.restart);
 new MutationObserver(function(){
   if(!document.getElementById('overOv').classList.contains('show'))return;
   if(settledThisGame)return;settledThisGame=true;
-  var st=window.__game.state, r=SYS.best.record({level:1,score:st.score});
+  var st=window.__game.state, r=SYS.best.record({level:1,score:st.score}), M=SYS.meta;
   var gain=SYS.constants.WIN_COINS+(r.isNew?SYS.constants.PERFECT_COINS:0)+(window.__mg3WinBonus||0);
+  var comboBonus=0,dailyBonus=0,medal=0;
+  if(M&&M.combo()){
+   if(maxChain>=5)comboBonus=20;else if(maxChain>=3)comboBonus=10;
+   gain+=comboBonus;
+  }
+  if(M&&M.stars()){
+   medal=st.score>=1600?3:(st.score>=1200?2:(st.score>=800?1:0));
+   if(medal>0){
+    M.setMedal('d',medal);
+    var ot=document.getElementById('overText');
+    if(ot)ot.textContent+=' · '+M.medalName(medal)+'段位';
+   }
+  }
+  if(M)dailyBonus=M.dailyClaim('d',st.score>=1000);
+  gain+=dailyBonus;
   SYS.coins.add(gain,'结算奖励');
-  SYS.ui.toast('结算！+'+gain+' 金币'+(r.isNew?'（新纪录 +20）':'')+((window.__mg3WinBonus||0)?'（福气勺子 +'+window.__mg3WinBonus+'）':''));
+  SYS.ui.toast('结算！+'+gain+' 金币'+(r.isNew?'（新纪录 +20）':'')+((window.__mg3WinBonus||0)?'（福气勺子 +'+window.__mg3WinBonus+'）':'')+(comboBonus?'（连锁 +'+comboBonus+'）':'')+(dailyBonus?'（今日挑战 +50）':''));
 }).observe(document.getElementById('overOv'),{attributes:true,attributeFilter:['class']});
 /* 首次启动：合规横条（不弹窗）→ 当日签到每天最多自动弹一次 */
 SYS.compliance.showIfNeeded(function(){SYS.checkin.maybeAutoShow();});

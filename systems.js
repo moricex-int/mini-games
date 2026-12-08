@@ -80,7 +80,7 @@ function fmtCountdown(ms) {
 /* ---------- 配置与状态 ---------- */
 var cfg = {
   gameId: 'hub', gameName: '小游戏',
-  theme: { primary: '#f0a13e', accent: '#d97d16', dark: '#4a3220', card: '#fff8ea', cardText: '#333' },
+  theme: { primary: '#C97B3D', accent: '#A8662E', dark: '#16233A', card: '#16233A', cardText: '#DCE6F2' },
   shopItems: [], onEquip: null, onCoinsChange: null
 };
 var bound = { coinsEl: null, staminaEl: null };
@@ -413,33 +413,33 @@ function ensureStyle() {
     '.mg3-topbar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:nowrap;width:100%;max-width:420px;margin:0 auto 10px}',
     '.mg3-topbar .mg3-pill{padding:5px 9px;font-size:13px}',
     '.mg3-topbar .mg3-btn{padding:6px 8px;font-size:12px;white-space:nowrap}',
-    '.mg3-compbar{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;width:100%;max-width:420px;margin:0 auto 8px;background:#f3e2bd;border:1px solid #c98a3e;border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.5;color:#7a4a12;white-space:nowrap;overflow:hidden}',
+    '.mg3-compbar{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;width:100%;max-width:420px;margin:0 auto 8px;background:#16233A;border:1px solid #2A3A55;border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.5;color:#DCE6F2;white-space:nowrap;overflow:hidden}',
     '.mg3-compbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '.mg3-pill{background:linear-gradient(180deg,#5d3d22,#3d2716);border:1px solid #8b5a2b;border-radius:999px;padding:6px 12px;color:#ffe9c4;font-weight:700;font-size:14px;white-space:nowrap}',
+    '.mg3-pill{background:linear-gradient(180deg,#2A3A55,#16233A);border:1px solid #3A4A63;border-radius:999px;padding:6px 12px;color:#DCE6F2;font-weight:700;font-size:14px;white-space:nowrap}',
     '.mg3-pill small{font-weight:400;opacity:.8;font-size:11px}',
     '.mg3-btn{background:linear-gradient(180deg,var(--mg3-primary),var(--mg3-accent));color:#fff;border:1px solid rgba(0,0,0,.25);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}',
     '.mg3-btn:active{transform:scale(.94)}',
-    '.mg3-btn.ghost{background:#fff8ea;color:#7a4a12;border:1px solid #c98a3e}',
+    '.mg3-btn.ghost{background:#1B2A44;color:#DCE6F2;border:1px solid #2A3A55}',
     '.mg3-banner-real{width:100%;max-width:420px;margin:10px auto 0;background:#eee;text-align:center;font-size:12px;color:#888;padding:8px;border-radius:8px}',
-    '.mg3-footer{width:100%;max-width:420px;margin:16px auto 4px;text-align:center;font-size:11px;line-height:1.7;color:#b9a684}',
+    '.mg3-footer{width:100%;max-width:420px;margin:16px auto 4px;text-align:center;font-size:11px;line-height:1.7;color:#7E93B0}',
     '.mg3-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}',
-    '.mg3-card{background:var(--mg3-card);color:var(--mg3-cardtext);border-radius:18px;padding:22px 20px;width:100%;max-width:330px;box-shadow:0 12px 32px rgba(0,0,0,.6);border:2px solid #c98a3e;max-height:82vh;overflow-y:auto}',
-    '.mg3-card h2{font-size:19px;margin-bottom:10px;color:#7a4a12;text-align:center}',
+    '.mg3-card{background:var(--mg3-card);color:var(--mg3-cardtext);border-radius:18px;padding:22px 20px;width:100%;max-width:330px;box-shadow:0 12px 32px rgba(0,0,0,.6);border:2px solid #C97B3D;max-height:82vh;overflow-y:auto}',
+    '.mg3-card h2{font-size:19px;margin-bottom:10px;color:#C97B3D;text-align:center}',
     '.mg3-card p{font-size:14px;line-height:1.7;margin-bottom:8px}',
     '.mg3-card .mg3-btns{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}',
     '.mg3-card .mg3-btn{padding:9px 16px;font-size:15px}',
-    '.mg3-shop-item{display:flex;align-items:center;gap:10px;border:1px solid #e0c896;border-radius:12px;padding:10px;margin-bottom:8px;background:#fffdf7}',
+    '.mg3-shop-item{display:flex;align-items:center;gap:10px;border:1px solid #2A3A55;border-radius:12px;padding:10px;margin-bottom:8px;background:#1B2A44}',
     '.mg3-shop-item .info{flex:1}.mg3-shop-item .nm{font-weight:700;font-size:15px}.mg3-shop-item .ds{font-size:12px;color:#888;line-height:1.5;margin-top:2px}',
-    '.mg3-shop-item .pr{font-weight:700;color:#b8741a;white-space:nowrap}',
+    '.mg3-shop-item .pr{font-weight:700;color:#C97B3D;white-space:nowrap}',
     '.mg3-checkin-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}',
-    '.mg3-checkin-day{background:#f3e2bd;border-radius:10px;padding:8px 2px;text-align:center;font-size:12px;line-height:1.5}',
-    '.mg3-checkin-day.today{outline:3px solid var(--mg3-accent);background:#ffe9c4;font-weight:700}',
-    '.mg3-checkin-day.done{background:#d9ead3;color:#2e7d32}',
-    '.mg3-comp p{margin-bottom:10px}.mg3-comp-health{color:#7a4a12;background:#f3e2bd;border-radius:8px;padding:8px}.mg3-comp-license{font-size:12px;color:#888;text-align:center}',
+    '.mg3-checkin-day{background:#1B2A44;border-radius:10px;padding:8px 2px;text-align:center;font-size:12px;line-height:1.5}',
+    '.mg3-checkin-day.today{outline:3px solid var(--mg3-accent);background:#2A3A55;font-weight:700}',
+    '.mg3-checkin-day.done{background:#1F3A2E;color:#6FCF97}',
+    '.mg3-comp p{margin-bottom:10px}.mg3-comp-health{color:#DCE6F2;background:#1B2A44;border-radius:8px;padding:8px}.mg3-comp-license{font-size:12px;color:#888;text-align:center}',
     '.mg3-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:10000;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}',
     '.mg3-advideo{text-align:center;padding:10px 0}',
     '.mg3-advideo-tag{font-size:12px;color:#888;margin-bottom:14px}',
-    '.mg3-advideo-count{font-size:56px;font-weight:900;color:#b8741a}',
+    '.mg3-advideo-count{font-size:56px;font-weight:900;color:#C97B3D}',
     '.mg3-advideo-tip{font-size:13px;color:#666;margin-top:10px}',
     '.mg3-best-row{display:flex;justify-content:space-between;font-size:14px;padding:8px 4px;border-bottom:1px solid #eee}',
     '.mg3-note{font-size:12px;color:#888;text-align:center;margin-top:10px;line-height:1.6}'
@@ -636,6 +636,57 @@ function init(userCfg) {
   return window.MG3Systems;
 }
 
+/* ============ MG3 扩展玩法（2026-12-09 美术+玩法重做：连击/星级/每日挑战） ============
+   纯新增：不改上面任何常量与逻辑。各游戏结算钩子调用这里的读写函数。
+   三个总开关（默认开）：window.MG3_COMBO_ENABLED / MG3_STARS_ENABLED / MG3_DAILY_ENABLED，
+   任一设为 false 即关闭对应玩法，关掉后老玩法一字不改。 */
+function _lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+function _lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+var meta = {
+  combo: function () { return window.MG3_COMBO_ENABLED !== false; },
+  stars: function () { return window.MG3_STARS_ENABLED !== false; },
+  daily: function () { return window.MG3_DAILY_ENABLED !== false; },
+  /* 星级：mg3_<g>_stars = {"1":3,"2":2}，只保留更高星 */
+  getStars: function (g) { try { return JSON.parse(_lsGet('mg3_' + g + '_stars', '{}')) || {}; } catch (e) { return {}; } },
+  star: function (g, lvl) { return this.getStars(g)[String(lvl)] || 0; },
+  setStars: function (g, lvl, n) {
+    if (!this.stars()) return 0;
+    var s = this.getStars(g), k = String(lvl), prev = s[k] || 0;
+    if (n > prev) { s[k] = n; _lsSet('mg3_' + g + '_stars', JSON.stringify(s)); }
+    return prev;
+  },
+  starsText: function (n) { return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n)); },
+  totalStars: function (g) { var s = this.getStars(g), t = 0; for (var k in s) t += s[k]; return t; },
+  /* 段位（D/F）：0 无，1 铜，2 银，3 金，只保留更高 */
+  getMedal: function (g) { return +(_lsGet('mg3_' + g + '_medal', '0')) || 0; },
+  setMedal: function (g, m) {
+    if (!this.stars()) return 0;
+    var prev = this.getMedal(g);
+    if (m > prev) _lsSet('mg3_' + g + '_medal', String(m));
+    return prev;
+  },
+  medalName: function (m) { return ['', '铜', '银', '金'][m] || ''; },
+  medalEmoji: function (m) { return ['', '🥉', '🥈', '🥇'][m] || '—'; },
+  /* 持久进度：mg3_<g>_level（0 起），下一关时写 */
+  getLevel: function (g) { return +(_lsGet('mg3_' + g + '_level', '0')) || 0; },
+  setLevel: function (g, lvl) { _lsSet('mg3_' + g + '_level', String(lvl)); },
+  /* 每日挑战：周一 A、周二 B、周三 C、周四 D、周五 E、周六 F、周日任选 */
+  DAILY_GAME: ['any', 'a', 'b', 'c', 'd', 'e', 'f'],
+  DAILY_TEXT: { a: '任意一关零失败通关', b: '任意一关步数 ≤ 最优解+2', c: '任意一关按 3 星步数通关', d: '单局 ≥1000 分', e: '任意一关不用提示通关', f: '单关内连续完美 ≥3 次' },
+  DAILY_NAME: { a: '螺丝修理铺', b: '奶茶店分杯', c: '挪车大师', d: '汤圆合合乐', e: '收纳抽屉', f: '楼顶跳跳跳' },
+  todayGame: function () { return this.DAILY_GAME[new Date().getDay()]; },
+  dailyKey: function () { var d = new Date(); function p(n) { return (n < 10 ? '0' : '') + n; } return 'mg3_daily_done_' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); },
+  dailyDone: function () { return _lsGet(this.dailyKey(), '') === '1'; },
+  /* 结算时调：条件达成且今天未领，则标记完成并返回应发的 50 金币（不直接发，由调用方随结算一次发放，避免重复发币）；返回 0 表示没发 */
+  dailyClaim: function (g, ok) {
+    if (!this.daily() || !ok || this.dailyDone()) return 0;
+    var t = this.todayGame();
+    if (t !== 'any' && t !== g) return 0;
+    _lsSet(this.dailyKey(), '1');
+    return 50;
+  }
+};
+
 window.MG3Systems = {
   version: '3.0.0',
   init: init,
@@ -652,6 +703,7 @@ window.MG3Systems = {
   stamina: stamina,
   checkin: checkin,
   best: best,
+  meta: meta,
   share: share,
   ads: ads,
   compliance: compliance,

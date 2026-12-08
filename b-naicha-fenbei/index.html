@@ -8,51 +8,51 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
 body{
-  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#5b3a1e;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1C2E44;
   min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 12px 28px;
   background:
-    radial-gradient(120% 60% at 50% -10%, #fff8ea 0%, rgba(255,248,234,0) 60%),
-    linear-gradient(180deg,#fdeeda 0%,#fbe3c2 55%,#f6d3a4 100%);
+    radial-gradient(120% 60% at 50% -10%, #E8F1F8 0%, rgba(232,241,248,0) 60%),
+    linear-gradient(180deg,#DCE9F2 0%,#B8C8D8 55%,#8FA3BC 100%);
 }
 /* ---------- 店招 ---------- */
 .shop-sign{
   width:100%;max-width:430px;text-align:center;color:#fff8ea;
-  background:linear-gradient(180deg,#9c6b3f 0%,#7c4f27 55%,#6b4226 100%);
+  background:linear-gradient(180deg,#2E4A62 0%,#1F3448 55%,#16233A 100%);
   border-radius:16px;padding:12px 16px 10px;position:relative;
-  box-shadow:0 6px 0 #5a3a20,0 12px 24px rgba(90,58,32,.35);
-  border:2px solid #c99a63;
+  box-shadow:0 6px 0 #0B1220,0 12px 24px rgba(10,18,32,.35);
+  border:2px solid #3A4A63;
 }
 .shop-sign::before,.shop-sign::after{
   content:"";position:absolute;top:8px;width:8px;height:8px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#ffe9a8,#c98a2e 70%);box-shadow:0 1px 2px rgba(0,0,0,.4);
+  background:radial-gradient(circle at 35% 30%,#FFE3B8,#C97B3D 70%);box-shadow:0 1px 2px rgba(0,0,0,.4);
 }
 .shop-sign::before{left:12px}.shop-sign::after{right:12px}
 .shop-sign h1{font-size:23px;letter-spacing:3px;display:flex;align-items:center;justify-content:center;gap:8px;text-shadow:0 2px 3px rgba(0,0,0,.35)}
 .shop-sign h1 svg{flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.shop-sign .sub{font-size:12.5px;color:#f3ddba;margin-top:4px;letter-spacing:.5px}
+.shop-sign .sub{font-size:12.5px;color:#B8C8D8;margin-top:4px;letter-spacing:.5px}
 .shop-sign .awning{
   position:absolute;left:0;right:0;bottom:-11px;height:11px;border-radius:0 0 14px 14px;
-  background:repeating-linear-gradient(90deg,#fff3da 0 22px,#e2574c 22px 44px);
+  background:repeating-linear-gradient(90deg,#E8F1F8 0 22px,#3A5A7A 22px 44px);
   box-shadow:0 3px 6px rgba(90,58,32,.25);
 }
 /* ---------- HUD ---------- */
 #hud{width:100%;max-width:430px;display:flex;justify-content:space-between;align-items:center;gap:6px;margin:22px 0 4px;flex-wrap:wrap}
 .pill{
-  background:linear-gradient(180deg,#fffdf6,#ffefd6);border:1px solid #ecd3ac;border-radius:999px;
-  padding:7px 13px;font-size:13.5px;font-weight:700;color:#6b4226;
-  box-shadow:0 2px 6px rgba(122,84,40,.18), inset 0 1px 0 #fff;
+  background:linear-gradient(180deg,#FFFFFF,#DCE9F2);border:1px solid #B8C8D8;border-radius:999px;
+  padding:7px 13px;font-size:13.5px;font-weight:700;color:#1C2E44;
+  box-shadow:0 2px 6px rgba(28,46,68,.18), inset 0 1px 0 #fff;
 }
 #hud .btns{display:flex;gap:6px}
 #hud button,#winOv button,#stuckOv button{
-  background:linear-gradient(180deg,#e8a85c,#cf7f2e);color:#fff;border:none;border-radius:999px;
+  background:linear-gradient(180deg,#C97B3D,#A8662E);color:#fff;border:none;border-radius:999px;
   padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer;
-  box-shadow:0 3px 0 #a8651d,0 4px 8px rgba(122,84,40,.3);transition:transform .1s, box-shadow .1s;
+  box-shadow:0 3px 0 #7A4A1E,0 4px 8px rgba(28,46,68,.3);transition:transform .1s, box-shadow .1s;
 }
-#hud button:active,#winOv button:active,#stuckOv button:active{transform:translateY(2px);box-shadow:0 1px 0 #a8651d,0 2px 4px rgba(122,84,40,.3)}
-#hud button:disabled{opacity:.45;box-shadow:0 3px 0 #a8651d}
-#winOv button.primary,#stuckOv button.primary{background:linear-gradient(180deg,#f07f8a,#d94f63);box-shadow:0 3px 0 #a83a4b,0 4px 8px rgba(122,84,40,.3)}
+#hud button:active,#winOv button:active,#stuckOv button:active{transform:translateY(2px);box-shadow:0 1px 0 #7A4A1E,0 2px 4px rgba(28,46,68,.3)}
+#hud button:disabled{opacity:.45;box-shadow:0 3px 0 #7A4A1E}
+#winOv button.primary,#stuckOv button.primary{background:linear-gradient(180deg,#C97B3D,#A8662E);box-shadow:0 3px 0 #7A4A1E,0 4px 8px rgba(28,46,68,.3)}
 /* ---------- 舞台：木质柜台 ---------- */
-#stage{width:100%;max-width:430px;position:relative;margin-top:10px}
+#stage{width:100%;max-width:430px;position:relative;margin-top:10px;background:radial-gradient(60% 45% at 50% 72%, rgba(255,154,61,.38), transparent 70%)}
 #fx{position:absolute;inset:-40px 0 0 0;pointer-events:none;z-index:6;overflow:visible}
 #cups{
   display:flex;flex-wrap:wrap;gap:12px 10px;justify-content:center;align-items:flex-end;
@@ -66,8 +66,8 @@ body{
   height:30px;margin-top:-12px;border-radius:14px;position:relative;z-index:1;
   background:
     repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 2px, rgba(0,0,0,0) 2px 74px),
-    linear-gradient(180deg,#c98f56 0%,#a96f3a 45%,#8a5a2b 100%);
-  box-shadow:0 8px 16px rgba(90,58,32,.35), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.18);
+    linear-gradient(180deg,#5B7A99 0%,#3A4A63 45%,#2A3448 100%);
+  box-shadow:0 8px 16px rgba(10,18,32,.4), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.18);
 }
 .counter::after{
   content:"";position:absolute;left:0;right:0;top:9px;height:2px;
@@ -84,10 +84,10 @@ body{
 }
 .cup:active{transform:scale(.93)}
 .cup.sel{transform:translateY(-16px) scale(1.06);z-index:3}
-.cup.sel svg{filter:drop-shadow(0 10px 10px rgba(230,126,34,.4)) drop-shadow(0 0 0 rgba(0,0,0,0))}
+.cup.sel svg{filter:drop-shadow(0 10px 10px rgba(168,102,46,.4)) drop-shadow(0 0 0 rgba(0,0,0,0))}
 .cup.sel::before{
   content:"";position:absolute;left:50%;top:-16px;margin-left:-8px;
-  border:8px solid transparent;border-top:11px solid #e2574c;animation:bob .7s ease-in-out infinite alternate;z-index:4;
+  border:8px solid transparent;border-top:11px solid #C97B3D;animation:bob .7s ease-in-out infinite alternate;z-index:4;
 }
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(4px)}}
 .cup.tilt{animation:tilt .55s ease}
@@ -107,41 +107,42 @@ body{
 .burst{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:burst .75s cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
 .float-txt{
-  position:absolute;transform:translate(-50%,-50%);font-size:17px;font-weight:900;color:#d94f63;
+  position:absolute;transform:translate(-50%,-50%);font-size:17px;font-weight:900;color:#A8662E;
   text-shadow:0 1px 0 #fff,0 2px 6px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none;
   animation:rise 1s ease-out forwards;z-index:7;
 }
 @keyframes rise{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
 /* ---------- 提示与图例 ---------- */
 #tip{
-  margin-top:16px;font-size:13.5px;color:#6b4226;text-align:center;min-height:20px;max-width:430px;
-  background:rgba(255,253,246,.75);border:1px solid #ecd3ac;border-radius:999px;padding:7px 16px;
-  box-shadow:0 2px 6px rgba(122,84,40,.12);
+  margin-top:16px;font-size:13.5px;color:#1C2E44;text-align:center;min-height:20px;max-width:430px;
+  background:rgba(255,255,255,.85);border:1px solid #B8C8D8;border-radius:999px;padding:7px 16px;
+  box-shadow:0 2px 6px rgba(28,46,68,.12);
 }
-#legend{margin-top:12px;font-size:12.5px;color:#8a6a45;text-align:center;line-height:2;max-width:430px}
-#legend .note{color:#a08050}
-.chip{display:inline-flex;align-items:center;gap:5px;background:#fffdf6;border:1px solid #ecd3ac;border-radius:999px;padding:2px 9px 2px 4px;margin:0 3px;box-shadow:0 1px 3px rgba(122,84,40,.12);font-weight:600;color:#6b4226}
+#legend{margin-top:12px;font-size:12.5px;color:#3A4A63;text-align:center;line-height:2;max-width:430px}
+#legend .note{color:#5B6B7D}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #B8C8D8;border-radius:999px;padding:2px 9px 2px 4px;margin:0 3px;box-shadow:0 1px 3px rgba(28,46,68,.12);font-weight:600;color:#1C2E44}
 .chip .dot{width:15px;height:15px;border-radius:50%;box-shadow:inset -2px -3px 4px rgba(0,0,0,.22), inset 2px 3px 4px rgba(255,255,255,.5);border:1px solid rgba(0,0,0,.12)}
 /* ---------- 底部店面装饰 ---------- */
 .shop-foot{margin-top:auto;padding:34px 0 4px;text-align:center;opacity:.55}
 .shop-foot .mini-cups{display:flex;gap:14px;justify-content:center;align-items:flex-end;margin-bottom:8px}
 .shop-foot .mini-cups svg{filter:drop-shadow(0 2px 2px rgba(90,58,32,.25))}
-.shop-foot p{font-size:11px;letter-spacing:4px;color:#8a6a45;font-weight:700}
+.shop-foot p{font-size:11px;letter-spacing:4px;color:#3A4A63;font-weight:700}
 /* ---------- 结算弹层 ---------- */
 .overlay{position:fixed;inset:0;background:rgba(60,35,10,.55);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;z-index:10;padding:20px}
 .overlay.show{display:flex}
-.card{background:linear-gradient(180deg,#fffdf6,#ffefd6);color:#5b3a1e;border-radius:22px;padding:26px 26px 22px;text-align:center;max-width:320px;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid #e8c9a0;animation:cardIn .35s cubic-bezier(.34,1.56,.64,1)}
+.card{background:linear-gradient(180deg,#FFFFFF,#DCE9F2);color:#1C2E44;border-radius:22px;padding:26px 26px 22px;text-align:center;max-width:320px;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid #B8C8D8;animation:cardIn .35s cubic-bezier(.34,1.56,.64,1)}
 @keyframes cardIn{from{opacity:0;transform:scale(.85) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
 .card h2{font-size:23px;margin-bottom:6px}
-.card h2 .grad{background:linear-gradient(90deg,#e2574c,#f5a623);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card p{font-size:14px;color:#8a6a45;margin-bottom:18px;line-height:1.6}
+.card h2 .grad{background:linear-gradient(90deg,#C97B3D,#A8662E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card p{font-size:14px;color:#3A4A63;margin-bottom:18px;line-height:1.6}
 .card .row{display:flex;gap:10px;justify-content:center}
 .card button{padding:11px 20px;font-size:15px}
 .stars{font-size:0;letter-spacing:6px;margin-bottom:4px}
 .stars i{display:inline-block;width:26px;height:26px;background:linear-gradient(180deg,#ffe066,#f5a623);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.stars i.off{background:linear-gradient(180deg,#d8d8d8,#aeaeae);filter:none}
 /* ---- v3 系统层：皮肤 / 主题（商店装备后由胶水代码切 body 属性） ---- */
 body[data-skin="pearl"] .cup svg{filter:drop-shadow(0 0 10px rgba(255,240,200,.95)) drop-shadow(0 5px 5px rgba(90,58,32,.28))}
-body[data-skin="pearl"] .cup svg rect[fill="#ff7fa5"]{fill:#ffd700}
+body[data-skin="pearl"] .cup svg rect[fill="#C97A8E"]{fill:#ffd700}
 body[data-skin="pearl"] .cup svg rect[fill="#d98aa5"]{fill:#e8c96a}
 body[data-theme="sakura"] .shop-sign{background:linear-gradient(180deg,#c97a9e 0%,#a85478 55%,#8f3f60 100%);border-color:#e8a8c0}
 body[data-theme="sakura"]{background:radial-gradient(120% 60% at 50% -10%, #fff0f5 0%, rgba(255,240,245,0) 60%),linear-gradient(180deg,#fdeef3 0%,#fbdcea 55%,#f6c3da 100%)}
@@ -150,7 +151,7 @@ body[data-theme="sakura"]{background:radial-gradient(120% 60% at 50% -10%, #fff0
 </head>
 <body>
 <header class="shop-sign">
-  <h1><svg width="26" height="30" viewBox="0 0 26 30"><g><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#ff8fb3"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#d9a066" stroke="#fff3da" stroke-width="1.4"/><circle cx="10" cy="25" r="1.6" fill="#3a2415"/><circle cx="14" cy="26" r="1.6" fill="#3a2415"/><circle cx="17" cy="24.6" r="1.6" fill="#3a2415"/></g></svg>奶茶店分杯</h1>
+  <h1><svg width="26" height="30" viewBox="0 0 26 30"><g><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#C97A8E"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#D9C8A8" stroke="#fff3da" stroke-width="1.4"/><circle cx="10" cy="25" r="1.6" fill="#3a2415"/><circle cx="14" cy="26" r="1.6" fill="#3a2415"/><circle cx="17" cy="24.6" r="1.6" fill="#3a2415"/></g></svg>奶茶店分杯</h1>
   <div class="sub">奶茶做乱了，点一杯再点另一杯倒水，把每种口味倒回自己的杯子</div>
   <div class="awning"></div>
 </header>
@@ -170,18 +171,18 @@ body[data-theme="sakura"]{background:radial-gradient(120% 60% at 50% -10%, #fff0
 <div id="mg3Banner"></div>
 <div id="mg3Footer"></div>
 <footer class="shop-foot"><div class="mini-cups">
-<svg width="20" height="26" viewBox="0 0 26 30"><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#e2574c"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#ff8fb3" stroke="#fff3da" stroke-width="1.2"/></svg>
-<svg width="24" height="31" viewBox="0 0 26 30"><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#f5a623"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#a8c686" stroke="#fff3da" stroke-width="1.2"/><circle cx="11" cy="25" r="1.6" fill="#3a2415"/><circle cx="16" cy="25.5" r="1.6" fill="#3a2415"/></svg>
-<svg width="20" height="26" viewBox="0 0 26 30"><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#5b8def"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#c08a56" stroke="#fff3da" stroke-width="1.2"/></svg>
+<svg width="20" height="26" viewBox="0 0 26 30"><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#C97B3D"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#C97A8E" stroke="#fff3da" stroke-width="1.2"/></svg>
+<svg width="24" height="31" viewBox="0 0 26 30"><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#C97B3D"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#8FB8A8" stroke="#fff3da" stroke-width="1.2"/><circle cx="11" cy="25" r="1.6" fill="#3a2415"/><circle cx="16" cy="25.5" r="1.6" fill="#3a2415"/></svg>
+<svg width="20" height="26" viewBox="0 0 26 30"><rect x="14" y="0" width="5" height="14" rx="2.5" transform="rotate(14 16 7)" fill="#4A7AC2"/><rect x="3" y="9" width="20" height="4" rx="2" fill="#fff3da"/><path d="M4,13 L22,13 L20.5,26 Q20.3,28.5 17.5,28.5 L8.5,28.5 Q5.7,28.5 5.5,26 Z" fill="#9A8A9A" stroke="#fff3da" stroke-width="1.2"/></svg>
 </div><p>MILK TEA · FRESHLY BREWED</p></footer>
 <!-- SVG 渐变定义（共享） -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="lg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3c8"/><stop offset="1" stop-color="#ff5e8a"/></linearGradient>
-<linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2d996"/><stop offset="1" stop-color="#6da34a"/></linearGradient>
-<linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08a56"/><stop offset="1" stop-color="#5e3a1a"/></linearGradient>
-<linearGradient id="lg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab8f2"/><stop offset="1" stop-color="#5b6fd6"/></linearGradient>
-<linearGradient id="lg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0aa6e"/><stop offset="1" stop-color="#8a5a2b"/></linearGradient>
-<linearGradient id="lg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe082"/><stop offset="1" stop-color="#f5a623"/></linearGradient>
+<linearGradient id="lg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8B8C8"/><stop offset="1" stop-color="#A85A70"/></linearGradient>
+<linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8C8B8"/><stop offset="1" stop-color="#4A8A7A"/></linearGradient>
+<linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A8A9A"/><stop offset="1" stop-color="#4A3A48"/></linearGradient>
+<linearGradient id="lg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB0D8"/><stop offset="1" stop-color="#3A5A9E"/></linearGradient>
+<linearGradient id="lg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C8A8"/><stop offset="1" stop-color="#6B5A48"/></linearGradient>
+<linearGradient id="lg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A8"/><stop offset="1" stop-color="#C97B3D"/></linearGradient>
 </defs></svg>
 <div class="overlay" id="winOv"><div class="card"><div class="stars"><i></i><i></i><i></i></div><h2><span class="grad">分好啦！</span></h2><p id="winText">每杯都是一种口味，客人很满意</p><div class="row"><button class="primary" id="nextBtn">下一关 →</button><button id="replayBtn">再玩一次</button></div><div style="margin-top:12px;text-align:center"><button class="mg3-btn" id="mg3WinAdBtn">▶ 看广告 +50 金币</button></div></div></div>
 <div class="overlay" id="stuckOv"><div class="card"><h2><span class="grad">卡住啦</span></h2><p>没有能倒的地方了，撤销一步或者重玩这关</p><div class="row"><button class="primary" id="undoBtn2">↩ 撤销一步</button><button id="retryBtn">重玩这关</button></div></div></div>
@@ -196,7 +197,8 @@ const LEVELS=[
  {flavors:[0,1,2],empty:2,note:"多一个空杯，松口气"},
  {flavors:[0,1,2,3,4],empty:1,note:"新口味：蓝莓、珍珠"},
  {flavors:[0,1,2,3,5],empty:1,note:"新口味：布丁"}];
-let level=0,cups=[],selected=-1,moves=0,history=[],status="playing";
+let level=(window.MG3_STARS_ENABLED!==false)?(function(){try{var v=parseInt(localStorage.getItem('mg3_b_level')||'0',10);return (v>=0&&v<LEVELS.length)?v:0;}catch(e){return 0;}})():0,cups=[],selected=-1,moves=0,history=[],status="playing";
+var lastSolLen=0;
 const cupsEl=document.getElementById("cups"),tip=document.getElementById("tip");
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function clone(c){return c.map(x=>x.slice())}
@@ -232,6 +234,7 @@ function bfs(start,maxNodes){
 }
 function genLevel(li){
  const cfg=LEVELS[li];
+ lastSolLen=0;
  for(let extra=0;extra<2;extra++){
   const nempty=cfg.empty+extra;
   for(let seed=0;seed<80;seed++){
@@ -242,19 +245,19 @@ function genLevel(li){
    for(let e=0;e<nempty;e++)cs.push([]);
    if(solved(cs))continue;
    const sol=bfs(cs,100000);
-   if(sol&&sol.length>=4&&sol.length<=20)return cs;
+   if(sol&&sol.length>=4&&sol.length<=20){lastSolLen=sol.length;return cs;}
   }
  }
  return null;
 }
 /* ================= 纯视觉层：SVG 杯 / 音效 / 粒子（不碰游戏逻辑） ================= */
 const FLAVOR_ART=[
- {c1:"#ff8fb3",c2:"#ff5e8a",surf:"#ffd0de",ch:"草",dot:"#ff6b9d"},
- {c1:"#a8c686",c2:"#6da34a",surf:"#d8e8b8",ch:"抹",dot:"#7bc950"},
- {c1:"#a06b3f",c2:"#5e3a1a",surf:"#d9a86c",ch:"巧",dot:"#8b5a2b"},
- {c1:"#8fa8e8",c2:"#5b6fd6",surf:"#cdd6f7",ch:"蓝",dot:"#5b8def"},
- {c1:"#d9a066",c2:"#8a5a2b",surf:"#f0c795",ch:"珍",dot:"#b5773a"},
- {c1:"#ffd66b",c2:"#f5a623",surf:"#ffecb0",ch:"布",dot:"#ff9f1c"}];
+ {c1:"#C97A8E",c2:"#A85A70",surf:"#E8C8D0",ch:"草",dot:"#B86A80"},
+ {c1:"#8FB8A8",c2:"#4A8A7A",surf:"#C8DCE0",ch:"抹",dot:"#5AA88A"},
+ {c1:"#8A7A8A",c2:"#4A3A48",surf:"#C8B8C8",ch:"巧",dot:"#6B5A6B"},
+ {c1:"#7FA8D8",c2:"#3A5A9E",surf:"#C8D8E8",ch:"蓝",dot:"#4A7AC2"},
+ {c1:"#D9C8A8",c2:"#6B5A48",surf:"#E8DCC8",ch:"珍",dot:"#9A7A52"},
+ {c1:"#FFE3A8",c2:"#C97B3D",surf:"#FFEBC8",ch:"布",dot:"#C97B3D"}];
 const LAYER_H=34, CUP_TOP=40, CUP_BOT=176; // 液体区 y 40..176，每层 34
 function cupSVG(cup,idx){
  const clipId="clip-cup-"+idx+"-"+Math.random().toString(36).slice(2,7);
@@ -299,7 +302,7 @@ function cupSVG(cup,idx){
    +'<text x="50" y="113.5" text-anchor="middle" font-size="14" font-weight="700" fill="#6b4226" font-family="inherit">'+FLAVOR_ART[top].ch+'</text></g>';
  }
  const straw = cup.length
-  ? '<g transform="rotate(14 64 26)"><rect x="59" y="0" width="10" height="52" rx="5" fill="#ff7fa5"/>'
+  ? '<g transform="rotate(14 64 26)"><rect x="59" y="0" width="10" height="52" rx="5" fill="#C97A8E"/>'
     +'<rect x="59" y="7" width="10" height="5" fill="#fff" opacity=".85"/><rect x="59" y="19" width="10" height="5" fill="#fff" opacity=".85"/>'
     +'<rect x="59" y="31" width="10" height="5" fill="#fff" opacity=".85"/><rect x="59" y="43" width="10" height="5" fill="#fff" opacity=".85"/></g>'
   : '<g transform="rotate(14 64 26)"><rect x="59" y="0" width="10" height="52" rx="5" fill="#d98aa5"/>'
@@ -350,9 +353,10 @@ function burstAt(cupEl,color){
  t.style.left=cx+"px"; t.style.top=(cy-14)+"px"; fx.appendChild(t); setTimeout(()=>t.remove(),1050);
 }
 /* ================= render（只改画法；状态/胜负逻辑不动） ================= */
+function mg3StarsSuffix(g){if(window.MG3_STARS_ENABLED===false)return"";try{var m=JSON.parse(localStorage.getItem('mg3_'+g+'_stars')||'{}');var n=m[String(level+1)]||0;return n?' '+'★'.repeat(n)+'☆'.repeat(3-n):'';}catch(e){return"";}}
 function render(){
  const cfg=LEVELS[level];
- document.getElementById("levelLabel").textContent="第 "+(level+1)+" 关";
+ document.getElementById("levelLabel").textContent="第 "+(level+1)+" 关"+mg3StarsSuffix('b');
  document.getElementById("moveLabel").textContent="步数 "+moves;
  // 图例：色点芯片（不用 emoji）
  const lg=document.getElementById("legend");
@@ -447,7 +451,7 @@ document.getElementById("undoBtn").addEventListener("click",undo);
 document.getElementById("undoBtn2").addEventListener("click",undo);
 document.getElementById("restartBtn").addEventListener("click",loadLevel);
 document.getElementById("retryBtn").addEventListener("click",loadLevel);
-document.getElementById("nextBtn").addEventListener("click",()=>{level=Math.min(level+1,LEVELS.length-1);loadLevel();});
+document.getElementById("nextBtn").addEventListener("click",()=>{level=Math.min(level+1,LEVELS.length-1);try{localStorage.setItem('mg3_b_level',level)}catch(e){}loadLevel();});
 document.getElementById("replayBtn").addEventListener("click",loadLevel);
 loadLevel();
 window.__game={get state(){return{level:level+1,cups:clone(cups),selected,moves,status,flavors:LEVELS[level].flavors,empty:LEVELS[level].empty}},pour:(i,j)=>{const s=selected;selected=i;const ok=pour(i,j);selected=-1;render();afterMove();return ok}};
@@ -467,7 +471,7 @@ function applySkin(id){
 }
 SYS.init({
   gameId:'b', gameName:'奶茶店分杯',
-  theme:{primary:'#e8a85c',accent:'#cf7f2e',dark:'#5b3a1e',card:'#fffdf6',cardText:'#5b3a1e'},
+  theme:{primary:'#C97B3D',accent:'#A8662E',dark:'#16233A',card:'#FFFFFF',cardText:'#1C2E44'},
   shopItems:[
     {id:'pearl-cup',name:'珍珠杯皮肤',desc:'奶茶杯泛起珍珠光泽，吸管变成金色。',price:80},
     {id:'sakura-shop',name:'樱花店主题',desc:'店招与店面换成樱花粉主题。',price:150},
@@ -500,14 +504,24 @@ window.render=function(){
   }
   _render();
 };
-/* 胜利钩子：赢关 +30，B 无失败弹窗、默认完美 +20，金吸管 +10；记最佳成绩 */
+/* 胜利钩子：赢关 +30，金吸管 +10；记最佳成绩；2026-12-09 加：星级（步数≤最优解+2=3 星、+5=2 星，否则 1 星；首次 3 星 +20，取代原来每关必得的“默认完美 +20”——B 本来没有失败态，那个 +20 是白送的）、每日挑战（步数≤最优解+2 通关 +50）。最优解步数直接读 genLevel 已算出的 lastSolLen，不改 BFS。 */
 function onWin(){
-  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS;
-  if(!failedThisAttempt)gain+=SYS.constants.PERFECT_COINS;
+  var st=window.__game.state, bonus=window.__mg3WinBonus||0, gain=SYS.constants.WIN_COINS, M=SYS.meta;
+  var stars=0,isFirst3=false,dailyBonus=0,par=lastSolLen>0?lastSolLen:12;
+  if(M&&M.stars()){
+   stars=moves<=par+2?3:(moves<=par+5?2:1);
+   var prev=M.setStars('b',st.level,stars);
+   isFirst3=(stars===3&&prev<3);
+   var starEls=document.querySelectorAll('#winOv .stars i');
+   starEls.forEach(function(el,i){el.classList.toggle('off',i>=stars);});
+  }
+  if(isFirst3)gain+=SYS.constants.PERFECT_COINS;
   gain+=bonus;
+  if(M)dailyBonus=M.dailyClaim('b',moves<=par+2);
+  gain+=dailyBonus;
   SYS.coins.add(gain,'通关奖励');
   SYS.best.record({level:st.level,score:st.level*100});
-  SYS.ui.toast('通关！+'+gain+' 金币'+(!failedThisAttempt?'（含完美 +20）':'')+(bonus?'（金吸管 +'+bonus+'）':''));
+  SYS.ui.toast('通关！+'+gain+' 金币'+(isFirst3?'（三星 +20）':'')+(bonus?'（金吸管 +'+bonus+'）':'')+(dailyBonus?'（今日挑战 +50）':''));
 }
 new MutationObserver(function(){
   if(document.getElementById('winOv').classList.contains('show'))onWin();
